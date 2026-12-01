@@ -163,10 +163,15 @@ boundary and its host-only recovery are documented below.
   the T2 USB-network (`cdc_ncm`) interface used to reach BridgeXPC. Development
   used the t2linux patched kernels.
 - Kernel build headers for the running kernel
-  (`/lib/modules/$(uname -r)/build`), a C compiler, and `make`. The installer
-  builds `t2_sep_transport` and two small helper binaries.
-- `dkms` is optional but strongly recommended; without it, the installer must
-  be rerun by hand after every kernel upgrade.
+  (`/usr/lib/modules/$(uname -r)/build`), a C compiler, and `make`. The installer
+  builds `t2_sep_transport` and two small helper binaries. After that,
+  `/etc/pacman.d/hooks/t2-touchid-modules.hook` rebuilds `t2_sep_transport`
+  for each kernel pacman installs or upgrades. On a MacBookAir9,1 with
+  `T2_TOUCHID_MBA91_WARM_SEP=1` it also rebuilds the patched `applesmc`.
+  The hook does not unload either module. The new files are used on the
+  next boot. If that kernel's headers are missing, the hook warns and the
+  pacman transaction still succeeds.
+- `dkms` is optional. The pacman hook does not use it.
 
 **Userspace**
 
@@ -197,8 +202,9 @@ document. Read these first:
 - **PAM changes can lock you out.** Install the PAM templates only after both
   the positive and negative fingerprint controls pass, keep a root shell open
   while you test, and remember that `sudo tools/rollback-pam.sh` restores the
-  unchanged project-managed stacks and removes the project hook from
-  `system-auth` without discarding unrelated later edits. Backups are kept in
+  unchanged project-managed stacks. It also removes this project's old
+  `system-auth` gate and unlock hook when that exact pair is still present,
+  and leaves every other line in that file alone. Backups are kept in
   `/var/lib/t2-touchid/pam-backups`.
 - **Use `s2idle`, not `deep`.** The installer selects the live-proven mode with
   a systemd sleep drop-in. Deep-S3 resume still breaks T2 communication until
@@ -275,7 +281,9 @@ different state.
    accepts an already operational module and can safely replace an early
    observation-only instance; it never unloads an instance that registered SEP
    DMA. After `/dev/t2-aks` exists, do not unload the module: reboot before
-   rebuilding or replacing it. Re-run the installer after a kernel upgrade.
+   rebuilding or replacing it. A kernel upgrade drops the out-of-tree modules.
+   The pacman hook rebuilds them for the new kernel and leaves the resident
+   modules loaded. Reboot onto that kernel to use the new files.
 5. Place the extracted keybag at `/var/lib/t2-touchid/user.kb`, owned by root
    and mode `0600`. Provision the validated, root-private local Catacomb from
    the macOS export, then start `t2-keybag-load.service`:
@@ -343,9 +351,16 @@ different state.
    while pam_fprintd owns the sequential PAM transaction. The clamshell guard
    skips both the message and the fingerprint module when the laptop is closed.
 
-The installer is safe to rerun and replaces only project-managed files. When
-DKMS is available it registers the transport for kernel upgrades; otherwise it
-warns that the installer must be rerun after an upgrade.
+The installer is safe to rerun and replaces only project-managed files. It
+installs `/usr/local/sbin/t2-touchid-rebuild-modules` and
+`/etc/pacman.d/hooks/t2-touchid-modules.hook`. After pacman installs or
+upgrades `usr/lib/modules/*/vmlinuz`, the hook builds from
+`T2_TOUCHID_PROJECT_DIR` when that tree contains the module sources, and
+otherwise from the repo path recorded at install. It installs into
+`/lib/modules/<kver>/updates/` and runs `depmod -a` for that kernel. When
+DKMS is also installed it may build `t2_sep_transport` too. The hook is
+what rebuilds the MBA91 `applesmc` module, which DKMS does not package.
+Neither path unloads a resident module.
 
 If the desktop user's systemd user manager is already running, installation
 reloads it through that user's `/run/user/<uid>/bus`. If no user bus exists,
@@ -363,19 +378,35 @@ the environment, logs, or persistent storage. The helper reads the boot-specific
 handle recorded under `/run` by `t2-keybag-load.service` and always exits
 successfully, so a T2 failure cannot block password authentication.
 
-The PAM installer validates the known Arch `system-auth` ordering, then places
-a sudo-only gate and unlock hook after `pam_faillock.so authsucc`. It refuses to
-patch unfamiliar or administrator-modified stacks and preserves rollback state:
+The unlock helper is only on the sudo stack. `tools/install-pam.sh` installs
+`pam/sudo`, which runs this line immediately after `auth include system-auth`:
+
+```text
+auth optional pam_exec.so quiet seteuid /usr/local/sbin/t2-pam-unlock
+```
+
+`optional` keeps a helper failure from blocking password sudo. The line sits
+after the include, so the template's clamshell and fingerprint-ready skip
+counts still land on `system-auth`.
+
+Omarchy 4.6 logs in through greetd. greetd treats `PAM_IGNORE` from
+`pam_setcred` as a failed login. The previous installer appended this pair to
+`/etc/pam.d/system-auth`, which greetd includes:
 
 ```text
 auth [success=ignore default=1] pam_succeed_if.so quiet service = sudo
 auth optional pam_exec.so quiet seteuid /usr/local/sbin/t2-pam-unlock
 ```
 
-Omarchy uses SDDM autologin followed by separate unprivileged lock-screen PAM
-services, so the initial desktop password does not traverse `system-auth` and
-cannot execute the root-only keybag helper. Do not add this hook to
-`omarchy-lock-password`; use manual keybag unlock or the encrypted system
+`pam_succeed_if` returns `PAM_IGNORE` for `pam_sm_setcred`. That ignore failed
+every greetd login, including sessions that never called sudo. The sudo stack
+is not on the greetd path. Re-running `tools/install-pam.sh` removes that
+exact pair from `system-auth` when each line is present once, saves a backup
+first, and refuses a partial or duplicated pair. Other lines stay.
+
+Omarchy's lock-screen services are separate and unprivileged, so they still
+cannot execute the root-only helper. Do not add this hook to
+`omarchy-lock-password`. Use manual keybag unlock or the encrypted system
 credential described below. The supplied Omarchy password template preserves
 the stock password stack, while `omarchy-lock-fingerprint` provides the
 separate fingerprint path after the keybags are unlocked.
@@ -388,7 +419,7 @@ It cannot touch SEP after an incorrect Linux password. The helper also checks
 
 ### Unattended boot unlock
 
-For unattended keybag availability after SDDM autologin, provision an encrypted
+For unattended keybag availability at boot, provision an encrypted
 systemd credential:
 
 ```sh
@@ -518,8 +549,21 @@ sudo tools/rollback-pam.sh
 ```
 
 If you added the `pam_exec.so` line to `/etc/pam.d/system-auth` by hand, remove
-it by hand from your own backup; `rollback-pam.sh` only restores the templates
-installed by `tools/install-pam.sh`.
+it by hand from your own backup. `rollback-pam.sh` removes the exact pair
+this project installed, including a pair already removed by a later
+`install-pam.sh`, and does not rewrite other `system-auth` lines.
+
+**After a kernel upgrade.** The pacman hook rebuilds the out-of-tree modules
+for the new kernel. It does not unload `t2_sep_transport` or `applesmc`.
+Reboot to use the new files. A hook warning about missing headers means that
+kernel's modules were not rebuilt; install the headers and rerun the command
+in the warning.
+
+**After a macOS update, an empty Linux fingerprint list.** On the
+MacBookAir9,1, a macOS update can leave keybag unlock working while the
+Linux fingerprint list is empty. Boot macOS, unlock with Touch ID once, and
+reboot to Linux. Observed 2026-11-30 after bridgeOS `23P6068` became
+`24P6005`.
 
 **Recover after a failed suspend.** Reboot, unlock the keybags again, restart
 `fprintd.service` if needed, and repeat both controls. See

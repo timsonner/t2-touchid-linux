@@ -260,6 +260,29 @@ if [[ -S $target_runtime_dir/bus ]]; then
   fi
 fi
 
+install -d -o root -g root -m 0755 \
+  "$target_dir/src" "$target_dir/packaging/applesmc-t2-sep-boot" /etc/pacman.d/hooks
+install -o root -g root -m 0644 \
+  "$source_dir/src/Makefile" \
+  "$source_dir/src/t2_sep_transport.c" \
+  "$source_dir/src/t2_acm_lifecycle.h" \
+  "$source_dir/src/t2_aks_protocol.h" \
+  "$source_dir/src/t2_sep_transport_uapi.h" \
+  "$target_dir/src/"
+install -o root -g root -m 0644 \
+  "$source_dir/packaging/applesmc-t2-sep-boot/Makefile" \
+  "$source_dir/packaging/applesmc-t2-sep-boot/applesmc.c" \
+  "$source_dir/packaging/applesmc-t2-sep-boot/README.md" \
+  "$target_dir/packaging/applesmc-t2-sep-boot/"
+printf '%s\n' "$source_dir" >/var/lib/t2-touchid/rebuild-source-path
+chmod 0600 /var/lib/t2-touchid/rebuild-source-path
+install -o root -g root -m 0644 \
+  "$source_dir/packaging/pacman-hook/t2-touchid-modules.hook" \
+  /etc/pacman.d/hooks/t2-touchid-modules.hook
+install -o root -g root -m 0755 \
+  "$source_dir/packaging/pacman-hook/t2-touchid-rebuild-modules" \
+  /usr/local/sbin/t2-touchid-rebuild-modules
+
 if command -v dkms >/dev/null 2>&1; then
   dkms_source=/usr/src/t2-sep-transport-0.1.0
   dkms_stamp=$dkms_source/.source.sha256
@@ -293,7 +316,7 @@ if command -v dkms >/dev/null 2>&1; then
     chmod 0644 "$dkms_stamp"
   fi
 else
-  echo "Warning: dkms is unavailable; rerun this installer after kernel upgrades." >&2
+  echo "DKMS is not installed. The pacman hook rebuilds t2-touchid modules after a kernel upgrade." >&2
 fi
 
 echo "Core files installed. Follow README.md to provision the private keybag,"

@@ -91,6 +91,8 @@ elif [[ -d /Library/Catacomb ]]; then
   fi
   # Keep independently parseable source ownership/mode evidence alongside the
   # archive; older exports retained it only in their tar member headers.
+  # The redirect stays outside sudo so source-stat.txt is created by the caller.
+  # shellcheck disable=SC2024
   sudo find /Library/Catacomb -type f \
     \( -name master.cat -o -name biolockout.cat -o -name 'user_*.cat' \) \
     -exec stat -f '%Sp %Su:%Sg %z %m %N' {} \; > "$SOURCE_STAT"
