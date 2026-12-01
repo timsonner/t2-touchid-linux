@@ -11,7 +11,9 @@ T2_TOUCHID_USER=test .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python -m py_compile src/*.py tests/*.py
 tools/privacy-check.sh
 enrollment_research/scripts/check-public-tree.sh
-shellcheck install.sh uninstall.sh src/*.sh tools/*.sh tools/macos/*.sh
+shellcheck install.sh uninstall.sh src/*.sh tools/*.sh tools/macos/*.sh \
+  packaging/pacman-hook/t2-touchid-rebuild-modules \
+  tests/test_pam_install.sh tests/test_rebuild_modules.sh
 make -C src t2-aks-tool t2-pam-fingerprint-prompt
 ```
 
@@ -44,6 +46,10 @@ show only `right-index-finger`; that is a compatibility alias. Run
 the same command once without touching the sensor. That window must
 not print `verify-match`; expect `verify-no-match` or
 `verify-unknown-error`.
+
+After a macOS update, keybag unlock can succeed while the Linux
+fingerprint list is empty. Boot macOS, unlock with Touch ID once, and
+reboot to Linux. Observed 2026-11-30, bridgeOS `23P6068` to `24P6005`.
 
 **Enroll**
 

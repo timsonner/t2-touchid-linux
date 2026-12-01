@@ -20,6 +20,10 @@ A copy that is already loaded stays loaded. The next boot is what probes
 the new module. Do not unload it to force the transaction, and do not
 unload a pinned `t2_sep_transport`.
 
+`install.sh` also installs a pacman hook that rebuilds this module into
+`/lib/modules/<kver>/updates/` when a kernel is installed or upgraded and
+`T2_TOUCHID_MBA91_WARM_SEP=1`. That hook does not unload a resident copy.
+
 On 2026-09-26 the publication returned `response-received:1` for bridgeOS
 `23.16.16068.0.0,0`, epoch 1.0, and the following capabilities read
 returned `0x2`. The SEP service had been disabled and the module

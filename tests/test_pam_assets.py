@@ -14,11 +14,12 @@ class PamAssetTests(unittest.TestCase):
 
         self.assertIn("install_one omarchy-lock-password", installer)
         self.assertIn("install_one omarchy-lock-fingerprint", installer)
-        self.assertIn("install_system_auth_hook", installer)
+        self.assertIn("migrate_system_auth_hook", installer)
         self.assertIn("system-auth.original", installer)
-        self.assertIn("pam_faillock\\.so[[:space:]]+authfail", installer)
-        self.assertIn("pam_faillock\\.so[[:space:]]+authsucc", installer)
-        self.assertIn("authfail_line != unix_line + 1", installer)
+        self.assertIn("Refusing to repair a partial system-auth hook", installer)
+        self.assertIn("removed == 2", installer)
+        self.assertIn("expose_authtok seteuid /usr/local/sbin/t2-pam-unlock", installer)
+        self.assertNotIn("install_system_auth_hook", installer)
         self.assertIn("$1.installed", installer)
         self.assertIn("mv -f -- \"$tmp\" \"$target\"", installer)
         self.assertIn("$backup_dir/$1.absent", installer)
@@ -32,6 +33,8 @@ class PamAssetTests(unittest.TestCase):
         )
         self.assertIn("system-auth.original", rollback)
         self.assertIn("removed == 2", rollback)
+        self.assertIn("gate_count == 0", rollback)
+        self.assertIn("expose_authtok seteuid /usr/local/sbin/t2-pam-unlock", rollback)
         self.assertIn("$backup_dir/$name.absent", rollback)
         self.assertIn('rm -f -- "$target"', rollback)
         self.assertIn('rm -f -- "$backup" "$absent" "$installed"', rollback)
@@ -50,7 +53,16 @@ class PamAssetTests(unittest.TestCase):
         self.assertIn("[success=3 default=ignore]", sudo_stack)
         self.assertIn("[success=ignore default=2]", sudo_stack)
         self.assertIn("t2-pam-fingerprint-ready", sudo_stack)
-        self.assertNotIn("t2-pam-unlock", sudo_stack)
+        auth_lines = [
+            line for line in sudo_stack.splitlines() if line.startswith("auth")
+        ]
+        self.assertIn("include", auth_lines[4])
+        self.assertIn("system-auth", auth_lines[4])
+        self.assertIn(
+            "pam_exec.so quiet seteuid /usr/local/sbin/t2-pam-unlock",
+            auth_lines[5],
+        )
+        self.assertNotIn("pam_succeed_if", sudo_stack)
 
     def test_pam_unlock_prompts_separately_without_shell_storage(self):
         helper = (ROOT / "src/t2-pam-unlock.sh").read_text()

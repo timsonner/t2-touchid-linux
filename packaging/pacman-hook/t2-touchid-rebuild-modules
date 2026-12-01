@@ -1,0 +1,233 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
+# Missing headers and failed builds are logged and then ignored. A
+# post-transaction pacman hook must not report failure for those cases.
+set -euo pipefail
+
+if [[ ${T2_REBUILD_TEST:-} == 1 ]]; then
+  conf=${T2_TOUCHID_CONF:?}
+  source_path_file=${T2_REBUILD_SOURCE_PATH_FILE:?}
+  modules_prefix=${T2_MODULES_PREFIX:?}
+else
+  conf=/etc/t2-touchid.conf
+  source_path_file=/var/lib/t2-touchid/rebuild-source-path
+  modules_prefix=
+fi
+
+log() {
+  logger -t t2-touchid-rebuild-modules -p user.notice -- "$*" || true
+  printf '%s\n' "$*"
+}
+
+warn() {
+  logger -t t2-touchid-rebuild-modules -p user.warning -- "$*" || true
+  printf '%s\n' "$*" >&2
+}
+
+place() {
+  if [[ $EUID -eq 0 ]]; then
+    install -o root -g root "$@"
+  else
+    install "$@"
+  fi
+}
+
+read_conf() {
+  local key=$1
+  [[ -r $conf ]] || return 0
+  sed -n "s/^${key}=//p" "$conf" | tail -n 1
+}
+
+usable_source() {
+  local root=$1
+  [[ -n $root && $root == /* && $root != *$'\n'* ]] || return 1
+  [[ -f $root/src/Makefile && -f $root/src/t2_sep_transport.c ]]
+}
+
+resolve_source() {
+  local project fallback
+  project=$(read_conf T2_TOUCHID_PROJECT_DIR || true)
+  fallback=
+  if [[ -r $source_path_file ]]; then
+    IFS= read -r fallback <"$source_path_file" || fallback=
+  fi
+  if usable_source "$project"; then
+    printf '%s\n' "$project"
+    return 0
+  fi
+  if usable_source "$fallback"; then
+    printf '%s\n' "$fallback"
+    return 0
+  fi
+  return 1
+}
+
+kernel_from_target() {
+  local path=$1 kver
+  path=${path#/}
+  path=${path%$'\r'}
+  [[ $path =~ ^(usr/)?lib/modules/([^/]+)/vmlinuz$ ]] || return 1
+  kver=${BASH_REMATCH[2]}
+  [[ $kver =~ ^[A-Za-z0-9._+-]+$ && $kver != . && $kver != .. ]] || return 1
+  printf '%s\n' "$kver"
+}
+
+headers_for() {
+  local kver=$1 dir
+  local -a candidates=()
+  if [[ -n $modules_prefix ]]; then
+    candidates+=("$modules_prefix/usr/lib/modules/$kver/build" "$modules_prefix/lib/modules/$kver/build")
+  else
+    candidates+=("/usr/lib/modules/$kver/build" "/lib/modules/$kver/build")
+  fi
+  for dir in "${candidates[@]}"; do
+    if [[ -f $dir/Makefile ]]; then
+      printf '%s\n' "$dir"
+      return 0
+    fi
+  done
+  return 1
+}
+
+updates_dir() {
+  local kver=$1
+  if [[ -n $modules_prefix ]]; then
+    printf '%s\n' "$modules_prefix/lib/modules/$kver/updates"
+  else
+    printf '%s\n' "/lib/modules/$kver/updates"
+  fi
+}
+
+header_hint() {
+  local kver=$1
+  if [[ -n $modules_prefix ]]; then
+    printf '%s\n' "$modules_prefix/usr/lib/modules/$kver/build"
+  else
+    printf '%s\n' "/usr/lib/modules/$kver/build"
+  fi
+}
+
+journal_file() {
+  local file=$1 line
+  [[ -f $file ]] || return 0
+  while IFS= read -r line || [[ -n ${line:-} ]]; do
+    logger -t t2-touchid-rebuild-modules -p user.err -- "$line" || true
+  done <"$file"
+  cat -- "$file" >&2
+}
+
+copy_transport_sources() {
+  local root=$1 dest=$2 name
+  for name in Makefile t2_sep_transport.c t2_acm_lifecycle.h t2_aks_protocol.h t2_sep_transport_uapi.h; do
+    [[ -f $root/src/$name ]] || return 1
+    place -m 0644 "$root/src/$name" "$dest/$name" || return 1
+  done
+}
+
+rebuild_kernel() {
+  local target=$1 source_root=$2 warm=$3
+  local kver headers updates work smc hint build_log built=0
+  if ! kver=$(kernel_from_target "$target"); then
+    warn "Skipping unrecognized kernel target: $target"
+    return 0
+  fi
+  hint=$(header_hint "$kver")
+  if ! headers=$(headers_for "$kver"); then
+    warn "No kernel headers for $kver at $hint. Install the headers, then rerun: t2-touchid-rebuild-modules usr/lib/modules/$kver/vmlinuz"
+    return 0
+  fi
+  updates=$(updates_dir "$kver")
+  work=$(mktemp -d)
+  if ! copy_transport_sources "$source_root" "$work"; then
+    warn "Installed t2-touchid source under $source_root is missing a t2_sep_transport build file. Skipped $kver."
+    rm -rf -- "$work"
+    return 0
+  fi
+  build_log=$(mktemp)
+  if make -C "$work" KDIR="$headers" module >"$build_log" 2>&1 && [[ -f $work/t2_sep_transport.ko ]]; then
+    if ! place -d -m 0755 "$updates" ||
+      ! place -m 0644 "$work/t2_sep_transport.ko" "$updates/t2_sep_transport.ko"; then
+      warn "Could not install t2_sep_transport.ko for $kver into $updates."
+      rm -f -- "$build_log"
+      rm -rf -- "$work"
+      return 0
+    fi
+    built=1
+    log "Installed t2_sep_transport for $kver. The resident module stays loaded until the next boot."
+  else
+    warn "Failed to build t2_sep_transport for $kver."
+    journal_file "$build_log"
+  fi
+  rm -f -- "$build_log"
+  rm -rf -- "$work"
+
+  if [[ $warm == 1 ]]; then
+    if [[ ! -f $source_root/packaging/applesmc-t2-sep-boot/Makefile ||
+          ! -f $source_root/packaging/applesmc-t2-sep-boot/applesmc.c ]]; then
+      warn "T2_TOUCHID_MBA91_WARM_SEP=1 but the patched applesmc source is missing under $source_root. Skipped applesmc for $kver."
+    else
+      smc=$(mktemp -d)
+      build_log=$(mktemp)
+      if place -m 0644 \
+          "$source_root/packaging/applesmc-t2-sep-boot/Makefile" \
+          "$source_root/packaging/applesmc-t2-sep-boot/applesmc.c" \
+          "$smc/" &&
+        make -C "$smc" KERNELRELEASE="$kver" KDIR="$headers" >"$build_log" 2>&1 &&
+        [[ -f $smc/applesmc.ko ]] &&
+        place -d -m 0755 "$updates" &&
+        place -m 0644 "$smc/applesmc.ko" "$updates/applesmc.ko"; then
+        built=1
+        log "Installed patched applesmc for $kver. The resident module stays loaded until the next boot."
+      else
+        warn "Failed to build patched applesmc for $kver."
+        journal_file "$build_log"
+      fi
+      rm -f -- "$build_log"
+      rm -rf -- "$smc"
+    fi
+  fi
+
+  if [[ $built == 1 ]]; then
+    if ! depmod -a "$kver"; then
+      warn "depmod -a $kver failed. Module files for $kver are installed, but the dependency map was not refreshed."
+    fi
+  fi
+}
+
+if [[ ${T2_REBUILD_TEST:-} != 1 && $EUID -ne 0 ]]; then
+  warn "t2-touchid-rebuild-modules must run as root."
+  exit 1
+fi
+
+source_root=
+if ! source_root=$(resolve_source); then
+  warn "t2-touchid module source was not found in T2_TOUCHID_PROJECT_DIR or the repo path recorded at install. Kernel modules were not rebuilt."
+  exit 0
+fi
+
+warm=$(read_conf T2_TOUCHID_MBA91_WARM_SEP || true)
+[[ $warm == 1 ]] || warm=0
+
+targets=()
+if [[ $# -gt 0 ]]; then
+  targets=("$@")
+elif [[ -t 0 ]]; then
+  warn "Usage: t2-touchid-rebuild-modules usr/lib/modules/<kver>/vmlinuz ..."
+  exit 2
+else
+  while IFS= read -r line || [[ -n ${line:-} ]]; do
+    line=${line%$'\r'}
+    [[ -n $line ]] || continue
+    targets+=("$line")
+  done
+fi
+
+if [[ ${#targets[@]} -eq 0 ]]; then
+  log "No kernel targets. Nothing to rebuild."
+  exit 0
+fi
+
+for target in "${targets[@]}"; do
+  rebuild_kernel "$target" "$source_root" "$warm"
+done
+exit 0
