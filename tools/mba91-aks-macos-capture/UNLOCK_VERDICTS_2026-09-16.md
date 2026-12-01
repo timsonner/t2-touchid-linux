@@ -1,9 +1,9 @@
 # macOS unlock verdicts — capture answers 2026-09-16 (Sequoia 15.7.9)
 
-Boot `20260916T0557Z-62AAABB9-…` (post-reboot, daemon reinstalled same
+Boot `20260916T0557Z-<BOOT_UUID>` (post-reboot, daemon reinstalled same
 night, `INFO STREAM_LIVE PRIVATE_DATA`). Shapes/ordering/statuses only —
 no payload bytes, UUIDs, or keybag/catacomb contents. Raw logs in
-`~/Private/t2-aks-capture/` + USB only.
+`$T2_PRIVATE_DIR/t2-aks-capture/` + USB only.
 
 Login 23:58 was password (`clearPassword` logged, `82 → 84 → 39`, no
 match op). Three Touch ID ScreenLock unlocks, all successful, desktop

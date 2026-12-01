@@ -58,6 +58,8 @@ LOCAL_SOURCE = Path(__file__).resolve().parent
 if str(LOCAL_SOURCE) not in sys.path:
     sys.path.insert(0, str(LOCAL_SOURCE))
 
+from t2_private_dir import operator_private_root  # noqa: E402
+
 from t2_bridge_wire import (  # noqa: E402
     biometric_command,
 )
@@ -72,7 +74,6 @@ CONFIRM = "I_UNDERSTAND_THIS_STARTS_ONE_E1_ENROLL_START_WINDOW"
 AKS_TOOL = Path("/usr/local/sbin/t2-aks-tool")
 ENROLL_OPCODE = 0x03
 ENROLL_VERSION = 2
-PRIVATE_ROOT = Path("/home/tim/Private")
 
 
 def _load_helpers():
@@ -192,7 +193,11 @@ def main() -> int:
     private_path = None
     if args.private_json:
         private_path = Path(args.private_json)
-        if PRIVATE_ROOT not in private_path.resolve().parents:
+        try:
+            private_root = operator_private_root()
+        except ValueError as exc:
+            return fail(str(exc))
+        if private_root not in private_path.resolve().parents:
             return fail("raw JSON must stay under operator-private storage")
 
     helpers = _load_helpers()

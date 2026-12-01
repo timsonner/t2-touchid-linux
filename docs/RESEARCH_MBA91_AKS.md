@@ -21,12 +21,12 @@ This file is the EP7 mute scoreboard from 2026-09-06. Do not read it as
 
 | Item | Value |
 | --- | --- |
-| Machine | MacBookAir9,1 (MBA91-OMARCHY) |
+| Machine | MacBookAir9,1 (this Air) |
 | iBridge / bridgeOS | `23.16.16068` |
 | Host (Linux park) | Omarchy / Arch, kernel `7.1.8-arch1-Watanare-T2-3-t2` |
 | PCI SEP | `106b:1802` BAR4 (`04:00.2`) — **not** audio `04:00.3` / `106b:1803` |
 | Upstream proof | MacBookPro16,2 + bridgeOS `23P1072` only |
-| Host (macOS capture) | macOS 15.7.9 (24G830), boot session `2489129E-...` |
+| Host (macOS capture) | macOS 15.7.9 (24G830), boot session `<BOOT_UUID>` |
 | Keybags / catacomb | Prior Linux-era exports private; fresh post-enroll export optional; **not** on this branch |
 
 ## Final scoreboard
@@ -119,7 +119,7 @@ until reboot.
 
 ```bash
 # Install the lab binary somewhere writable (any username):
-LAB="$HOME/Private/t2-touchid/t2-sep-lab"
+LAB="$T2_PRIVATE_DIR/t2-touchid/t2-sep-lab"
 tools/build-t2-sep-lab.sh "$LAB"
 sudo "$LAB" status
 sudo "$LAB" aks --op 0x4d --ver 2 --zero-time --timeout-ms 5000
@@ -182,7 +182,7 @@ Canonical flow: install daemon → `chmod 755` / `chmod a+r` on
 growing `*.logstream.log` → install `EnablePrivateLogging.mobileconfig` via
 System Settings → General → Device Management → confirm
 `sudo log config --status` shows `PRIVATE_DATA` → cold reboot → re-chmod if
-needed → enroll + lock-screen unlock → copy logs to `~/Private/` →
+needed → enroll + lock-screen unlock → copy logs to `$T2_PRIVATE_DIR/` →
 uninstall + remove profile.
 
 ESP `FDRData`: **skip on this Air** (absent after wipe; not required for T2 Touch ID here).
@@ -204,12 +204,12 @@ see [`VERIFIED_SESSION_2026-09-06.md`](../tools/mba91-aks-macos-capture/VERIFIED
 
 | Step | Result |
 | --- | --- |
-| Cold-boot LaunchDaemon + `log stream` | New boot UUID `2489129E-…`; stream grew (MB-class) |
+| Cold-boot LaunchDaemon + `log stream` | New boot UUID `<BOOT_UUID>`; stream grew (MB-class) |
 | `PRIVATE_DATA` | Device Management profile (CLI `private_data:on` dead) |
 | Non-root log read | Need `chmod 755` + `a+r` on `/var/log/t2-aks-capture` |
 | Touch ID enroll (right index) | Captured: `biometrickitd` → Mesa / BridgeTransport / BridgeXPC |
 | Lock-screen unlock | Captured: AKS lock-state; `getEnabledForUnlock→1`; catacomb `master.cat` save/confirm |
-| Private log copy | `~/Private/t2-aks-capture/` (do this **before** EFI work) |
+| Private log copy | `$T2_PRIVATE_DIR/t2-aks-capture/` (do this **before** EFI work) |
 
 Raw logs / FDR / keybags are **not** on this branch.
 
@@ -227,7 +227,7 @@ Mounted `disk0s1` EFI after the verified capture session:
 
 **Takeaway:** T1Bridge’s “preserve ESP FDR” gate does **not** apply as a hard requirement on this T2 Sequoia Air. Post-wipe macOS did not recreate the Apple EFI FDR path; biometric state observed in-capture is Mesa/BridgeXPC + catacomb (`master.cat`), not ESP FDR. Installing Omarchy/Linux will **not** regenerate Apple FDR — only dual-boot lab value.
 
-Private capture logs remain under `~/Private/t2-aks-capture/` (not in git).
+Private capture logs remain under `$T2_PRIVATE_DIR/t2-aks-capture/` (not in git).
 
 ## Backup + teardown
 
@@ -245,7 +245,7 @@ Next A/B without dual-boot: cold reboot **with** enrollment present and compare
 
 ### Enrolled reboot A/B (done)
 
-Boot `28BE7F9F-…`: `restoreAndSyncTemplates identities 1`, hash len=32, identity `7C66170E-…`. Catacomb dir UUID == Hardware UUID. Details in `CATACOMB_BRIDGE_SEQUENCE.md` Phase A′.
+Boot `<BOOT_UUID>`: `restoreAndSyncTemplates identities 1`, hash len=32, identity `<IDENTITY_UUID>`. Catacomb dir UUID == Hardware UUID. Details in `CATACOMB_BRIDGE_SEQUENCE.md` Phase A′.
 
 ## EP7 wake from macOS?
 

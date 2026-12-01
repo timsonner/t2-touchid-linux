@@ -41,8 +41,8 @@ growing before proceeding.
 2. Open Touch ID settings; add fingerprint. Touch **slowly and discretely**
    (lift fully between touches, ~2 s apart) so `0x0e` continues separate.
 3. Finish enroll, then one lock-screen (Ctrl+Cmd+Q) Touch ID unlock.
-4. Checkpoint again: `mkdir -p ~/Private/t2-aks-capture && rsync -a
-   /var/log/t2-aks-capture/ ~/Private/t2-aks-capture/` (re-chmod a+r
+4. Checkpoint again: `mkdir -p $T2_PRIVATE_DIR/t2-aks-capture && rsync -a
+   /var/log/t2-aks-capture/ $T2_PRIVATE_DIR/t2-aks-capture/` (re-chmod a+r
    first on Permission denied). Copy the catacomb tree + keybag export
    per `BACKUP_AND_TEARDOWN.md` if either changed.
 
@@ -65,4 +65,4 @@ added (or not), slots free.
 - `0x0e` input-size sequence across the N continues (the missing datum).
 - Confirm `0x03` input size (bare vs token) and `0x65` args.
 - Sanitize before anything touches git (`sanitize-bridgexpc-log.py`,
-  `tools/privacy-check.sh`). Raw logs stay in `~/Private` + USB only.
+  `tools/privacy-check.sh`). Raw logs stay in `$T2_PRIVATE_DIR` + USB only.

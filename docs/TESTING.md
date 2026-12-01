@@ -77,4 +77,6 @@ enrollment_research/scripts/check-public-tree.sh
 ```
 
 These must pass before a pull request. They reject tracked keybags,
-Catacomb files, pcaps, and some identifier patterns.
+Catacomb files, pcaps, canonical UUIDs, UUID prefixes, home paths, and
+project hostnames outside `tools/privacy-allowlist.txt`. Placeholders
+such as `<HW_UUID>` are the form that stays in the notes.

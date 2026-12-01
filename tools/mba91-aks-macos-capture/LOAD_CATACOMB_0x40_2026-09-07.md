@@ -4,7 +4,7 @@ Public-safe. No LTFC/CFTL bytes, no identity UUIDs.
 
 ## Inputs
 
-USB: `mba91-backup-20260906/catacomb/64FFD0F9-…/`
+USB: `mba91-backup-20260906/catacomb/<HW_UUID>/`
 
 | Source | Extract | Notes |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ USB: `mba91-backup-20260906/catacomb/64FFD0F9-…/`
 | `master.cat` | `master.ltfc` len **244**, uid field `0xffffffff` | Private extract only |
 
 Extract via `t2_catacomb_codec` (`decode_user_catacomb` / `MasterCatacomb`).  
-Stored under `$HOME/Private/t2-aks-research/cftl-extract/` mode 0600 — **not** in git.
+Stored under `$T2_PRIVATE_DIR/t2-aks-research/cftl-extract/` mode 0600 — **not** in git.
 
 ## Procedure (deliberately non-destructive)
 

@@ -20,8 +20,8 @@ procedurally irrelevant that the hardware bears vendor trademarks.
 
 | Record | Location | Covers |
 | --- | --- | --- |
-| Hardware ownership / device serial | `~/Private/t2-touchid/` | Ownership chain of custody |
-| Enrolled identity — operator's own fingerprints | `~/Private/` | Biometric material is operator-owned |
+| Hardware ownership / device serial | `$T2_PRIVATE_DIR/t2-touchid/` | Ownership chain of custody |
+| Enrolled identity — operator's own fingerprints | `$T2_PRIVATE_DIR/` | Biometric material is operator-owned |
 | Explicit written authorization to proceed with SEP/Mesa/catacomb research on this hardware | on file (operator) | Scope of the research |
 
 The **operator's written authorization**, not the vendor's, is the

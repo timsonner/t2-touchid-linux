@@ -86,10 +86,11 @@ These are OK before Tim approves a live match:
 # 0) Beep + list bags / session (READ-ONLY). ONE recommended next command.
 printf '\a'
 echo 'NEED SUDO: read-only bag/session discovery for match canary prep'
-sudo bash -lc 'ls -la /var/lib/t2-touchid/*.kb /var/lib/t2-touchid/biometric-port /run/t2-touchid/ 2>&1; /home/tim/Projects/t2-touchid-linux/tools/mba91-aks-macos-capture/warm-bringup-mba91.sh --check'
+sudo bash -lc 'ls -la /var/lib/t2-touchid/*.kb /var/lib/t2-touchid/biometric-port /run/t2-touchid/ 2>&1'
+sudo "$T2_TOUCHID_PROJECT_DIR/tools/mba91-aks-macos-capture/warm-bringup-mba91.sh" --check
 
 # 1) Harness refuse path (no ACM open — LIVE_F1_ENABLED False)
-cd /home/tim/Projects/t2-touchid-linux
+cd "$T2_TOUCHID_PROJECT_DIR"
 python3 src/bridge-xpc-match-f1-authorized.py \
   --host fe80::aede:48ff:fe33:4455 --port 49183 \
   --interface enp116s0f1u1 --macos-user-id 501
@@ -143,7 +144,7 @@ Confirms one-finger sensor path before spending an ACM context:
 ```bash
 printf '\a'
 echo 'NEED SUDO: token-free match canary (unlocked bags; no ACM)'
-cd /home/tim/Projects/t2-touchid-linux/src
+cd "$T2_TOUCHID_PROJECT_DIR/src"
 sudo python3 bridge-xpc-probe.py \
   --host fe80::aede:48ff:fe33:4455 --port 49183 \
   --interface enp116s0f1u1 --macos-user-id 501 \
@@ -172,13 +173,13 @@ built into the probe path after stop-on-result.
 ```bash
 printf '\a'
 echo 'NEED SUDO: ONE password-bound F1 match window (operator-approved)'
-cd /home/tim/Projects/t2-touchid-linux/src
+cd "$T2_TOUCHID_PROJECT_DIR/src"
 sudo python3 bridge-xpc-match-f1-authorized.py \
   --host fe80::aede:48ff:fe33:4455 --port 49183 \
   --interface enp116s0f1u1 --macos-user-id 501 \
   --match-seconds 30 \
   --confirm-live I_UNDERSTAND_THIS_STARTS_ONE_AUTHORIZED_F1_MATCH_WINDOW
-# optional: --private-json /home/tim/Private/t2-touchid/f1-onefinger-YYYYMMDD.json
+# optional: --private-json "$T2_PRIVATE_DIR/t2-touchid/f1-onefinger-YYYYMMDD.json"
 ```
 
 3. Immediately restore `LIVE_F1_ENABLED = False` and the count gate (or leave

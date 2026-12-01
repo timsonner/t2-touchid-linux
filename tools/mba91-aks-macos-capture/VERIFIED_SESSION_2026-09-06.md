@@ -1,13 +1,13 @@
 # Verified MBA91 session — 2026-09-06 (MT) / 2026-09-07 UTC
 
 Status: **capture path verified** through cold boot → Touch ID enroll → lock-screen unlock.
-Raw logs stay private (`~/Private/t2-aks-capture/`); nothing sensitive in git.
+Raw logs stay private (`$T2_PRIVATE_DIR/t2-aks-capture/`); nothing sensitive in git.
 
 | Item | Value |
 | --- | --- |
 | Machine | MacBookAir9,1 |
 | macOS | 15.7.9 (24G830) |
-| Cold boot session | `2489129E-9BD5-4664-BB45-17368482CDA9` |
+| Cold boot session | `<BOOT_UUID>` |
 | Capture files | `20260907T030054Z-2489129E-*.{boot.txt,snapshot.log,logstream.log}` |
 | Daemon | `com.timsonner.t2-aks-boot-capture` — running from boot (`runs=1`) |
 | Private data | Device Management profile → `PRIVATE_DATA` in `log config --status` |
@@ -21,7 +21,7 @@ Raw logs stay private (`~/Private/t2-aks-capture/`); nothing sensitive in git.
 5. Confirm **new** boot UUID + growing `*.logstream.log`
 6. Enroll right index finger (~21:10 MT)
 7. Lock-screen Touch ID unlock (~21:14 MT)
-8. Copy logs to `~/Private/t2-aks-capture/` (done before ESP check)
+8. Copy logs to `$T2_PRIVATE_DIR/t2-aks-capture/` (done before ESP check)
 
 ## Observed signals (sanitized)
 
@@ -89,8 +89,8 @@ See [MESA_OPCODE_ANNOTATIONS.md](MESA_OPCODE_ANNOTATIONS.md) for verified call-s
 Backed up to `/Volumes/NO NAME/mba91-backup-20260906/`:
 
 - `t2-aks-capture/` (cold-boot stream, logshow backfill, notes)
-- `catacomb/64FFD0F9-9014-5F6F-BC5B-265A589D0570/`
+- `catacomb/<HW_UUID>/`
 - `keybags/t2-keybags.tar.gz` (export wrote `/private/tmp/` first; copied to USB)
-- Private mirror: `~/Private/t2-keybags/t2-keybags-20260906.tar.gz`
+- Private mirror: `$T2_PRIVATE_DIR/t2-keybags/t2-keybags-20260906.tar.gz`
 
 Procedure: [BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md).

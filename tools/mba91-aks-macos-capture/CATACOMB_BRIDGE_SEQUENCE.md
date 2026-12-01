@@ -1,7 +1,7 @@
 # MBA91 catacomb + Bridge/Mesa sequence (mined 2026-09-06 capture)
 
-Public-safe notes from cold-boot session `2489129E-9BD5-4664-BB45-17368482CDA9`
-(macOS 15.7.9 on MacBookAir9,1). Raw logs stay under `$HOME/Private` / USB only.
+Public-safe notes from cold-boot session `<BOOT_UUID>`
+(macOS 15.7.9 on MacBookAir9,1). Raw logs stay under `$T2_PRIVATE_DIR` / USB only.
 
 ## On-disk layout (example UUID is machine-specific)
 
@@ -13,7 +13,7 @@ Public-safe notes from cold-boot session `2489129E-9BD5-4664-BB45-17368482CDA9`
   prepare/user_<uid_hex>.cat  # staging during save (seen in enroll)
 ```
 
-This Air: dir UUID `64FFD0F9-9014-5F6F-BC5B-265A589D0570`.
+This Air: dir UUID `<HW_UUID>`.
 Logged *content* UUID for user 501 is a **different** value (os_log redacts to
 `18BE***` after enroll; cold boot showed `0000***` / hash len=0). Treat directory
 UUID and catacomb-content UUID as separate namespaces.
@@ -89,7 +89,7 @@ Also: `saveCatacombForIdentity` with a new identity UUID after first template.
 ## Mysteries still open
 
 1. **Load-with-templates cold boot** — re-capture after enroll survives reboot: does Mesa get a catacomb *push* cluster, or still mostly filesystem load + `restoreAndSyncTemplates`?
-2. **Directory UUID vs content UUID** — who mints `64FFD0F9-…` vs the redacted `18BE…` user catacomb UUID?
+2. **Directory UUID vs content UUID** — who mints `<HW_UUID>` vs the redacted `18BE…` user catacomb UUID?
 3. **MSRk / calibration blobs** — `loadMSRkData` / `loadCalibrationData` before catacomb; needed for sensor bring-up independently of templates.
 4. **Bridge ↔ SEP mailbox** — still no raw EP7 bytes in os_log; first-txn hunt (lane D) if we need wire proof.
 
@@ -100,7 +100,7 @@ payload decode around `performGetIdentityRecordsCommand`, or lane D raw first-tx
 
 ## Phase A′ — enrolled cold reboot (2026-09-06 ~22:14 MT)
 
-Boot session: `28BE7F9F-FE93-4874-9349-C5714D382E2F`  
+Boot session: `<BOOT_UUID>`  
 Files: `20260907T041436Z-28BE7F9F-*.{boot,snapshot,logstream}` + Private
 `logshow-enrolled-boot-28BE7F9F-*.log` (live stream dropped early lines; logshow
 recovered them).
@@ -111,14 +111,14 @@ Same bring-up order as empty Phase A, but **non-empty** store:
 2. `loadCatacomb`
    - Master component → 0
    - User 501 → `user_000001f5.cat` → `unarchiveCatacombData…` → 0
-   - `addIdentityObjects:` identity UUID `7C66170E-39D3-44EB-8DEF-9173BF839790`
+   - `addIdentityObjects:` identity UUID `<IDENTITY_UUID>`
      (same UUID minted at first enroll)
    - `logCatacombUUIDForUser:501 → 18BE***` (redacted; **not** `0000***`)
    - `logCatacombHashForUser:501 → b9e3*** (len=32)` (**not** len=0)
 3. **`restoreAndSyncTemplates identities 1:`** (was `identities 0: ()` when empty)
 4. Mesa `performGetIdentityRecordsCommand`; Bridge reply payload includes the
    identity UUID bytes (`7c66170e…`)
-5. `bridgeBootUUID` → `9E70089C-5D62-4BEA-B791-B43C2561970C` (unchanged vs empty boot)
+5. `bridgeBootUUID` → `<BRIDGE_BOOT_UUID>` (unchanged vs empty boot)
 6. `serviceMatch initialized`
 
 Later: password unlock at login, then lock-screen **fingerprint** unlock succeeded
@@ -132,14 +132,14 @@ post-unlock Master save again.
 | Catacomb UUID log | `0000***` | `18BE***` |
 | Catacomb hash | len=0 | len=32 |
 | `restoreAndSyncTemplates` | identities **0** | identities **1** |
-| `addIdentityObjects` | none | `7C66170E-…` |
+| `addIdentityObjects` | none | `<IDENTITY_UUID>` |
 | `user_*.cat` unarchive | n/a / empty | success |
-| `bridgeBootUUID` | `9E70089C-…` | same |
+| `bridgeBootUUID` | `<BRIDGE_BOOT_UUID>` | same |
 
 ### Solved: directory UUID
 
 `/Library/Catacomb/<DIR_UUID>/` **DIR_UUID equals Hardware UUID / Provisioning
-UDID** on this Air (`64FFD0F9-9014-5F6F-BC5B-265A589D0570`). Content/user catacomb
+UDID** on this Air (`<HW_UUID>`). Content/user catacomb
 UUID (`18BE…`) remains a separate namespace.
 
 ### Still open

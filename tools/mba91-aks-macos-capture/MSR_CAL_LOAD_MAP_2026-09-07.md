@@ -1,7 +1,7 @@
 # MBA91 MSR / calibration load map (offline + read-only Omarchy)
 
 Public-safe. No FDR blob bytes / full hashes in git. Private meta:
-`$HOME/Private/t2-aks-research/FDR_CAL_BLOB_META.txt` on the Air.
+`$T2_PRIVATE_DIR/t2-aks-research/FDR_CAL_BLOB_META.txt` on the Air.
 
 ## What macOS does (already mined)
 

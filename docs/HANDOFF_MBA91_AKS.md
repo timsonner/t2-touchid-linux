@@ -62,7 +62,7 @@ raw SEP mailbox OOL.
 
 Cold boot + enroll + lock-screen unlock captured on MBA91 with
 `tools/mba91-aks-macos-capture/`. Private logs under Tim’s
-`~/Private/t2-aks-capture/` (not in git). ESP FDR backup was attempted next; path was absent and is not required on this T2 Air. Details:
+`$T2_PRIVATE_DIR/t2-aks-capture/` (not in git). ESP FDR backup was attempted next; path was absent and is not required on this T2 Air. Details:
 [`VERIFIED_SESSION_2026-09-06.md`](../tools/mba91-aks-macos-capture/VERIFIED_SESSION_2026-09-06.md).
 
 
@@ -79,4 +79,4 @@ Catacomb load/save + Bridge/Mesa ordering documented in
 `tools/mba91-aks-macos-capture/CATACOMB_BRIDGE_SEQUENCE.md`.
 Recommended next: enrolled cold-boot reload capture (still on macOS).
 
-Enrolled cold-reboot A/B (`28BE7F9F-…`) confirms non-empty load vs empty Phase A; see `CATACOMB_BRIDGE_SEQUENCE.md` Phase A′.
+Enrolled cold-reboot A/B (`<BOOT_UUID>`) confirms non-empty load vs empty Phase A; see `CATACOMB_BRIDGE_SEQUENCE.md` Phase A′.

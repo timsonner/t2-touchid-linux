@@ -117,10 +117,10 @@ bridge with handle 2 / `-501` already as standing state:
 
 ```bash
 # Read-only. Record statuses/lengths only — no payloads to git.
-cd /home/tim/Projects/t2-touchid-linux
+cd "$T2_TOUCHID_PROJECT_DIR"
 sudo python3 src/bridge-xpc-probe.py \
   --initialize --full-inventory --macos-user-id 501 \
-  --private-inventory-output /home/tim/Private/t2-touchid/status1-inv-501.json
+  --private-inventory-output "$T2_PRIVATE_DIR/t2-touchid/status1-inv-501.json"
 ```
 
 Minimum targeted reads if full inventory is inconvenient: `0x42`

@@ -1,6 +1,6 @@
 # Sequoia MSR/cal opcode confirm (2026-09-07 late)
 
-Public-safe. Boot UUID `6B52DA57-…` stream `20260908T053855Z-6B52DA57-…`
+Public-safe. Boot UUID `<BOOT_UUID>` stream `20260908T053855Z-<BOOT_UUID>`
 (+ prior PRIVATE_DATA boots). No finger scans this boot.
 
 ## This boot (no Touch ID)

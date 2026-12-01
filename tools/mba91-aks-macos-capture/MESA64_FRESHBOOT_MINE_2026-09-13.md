@@ -46,12 +46,12 @@ enroll).
 
 ## 2b.4 — exports
 
-- Current-boot triple copied to `~/Private/t2-aks-capture/` and to
+- Current-boot triple copied to `$T2_PRIVATE_DIR/t2-aks-capture/` and to
   `mba91-backup-<date>/` on USB (logstream ~3 MB at copy time).
 - Catacomb UUID tree (`master.cat`, per-user `.cat`, `biolockout.cat`)
   copied to both destinations.
 - `macos-export-keybags.sh` run; dated `t2-keybags` archive kept in
-  `~/Private/t2-keybags/` and on USB. ESP FDR skipped (absent/N/A on
+  `$T2_PRIVATE_DIR/t2-keybags/` and on USB. ESP FDR skipped (absent/N/A on
   this Air).
 - USB verified then ejected.
 

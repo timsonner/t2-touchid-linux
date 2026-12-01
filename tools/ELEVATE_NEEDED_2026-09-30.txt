@@ -7,7 +7,7 @@ Diagnosis done:
 - User-built both .kos for current kernel under .build/
 
 Ready script (install + enable inventory oneshot + reboot):
-  sudo /home/tim/Projects/t2-touchid-linux/.build/install-modules.sh
+  sudo "$T2_TOUCHID_PROJECT_DIR/.build/install-modules.sh"
 
 A floating Omarchy terminal is already open waiting for sudo -v.
 Or run the command above in any terminal.

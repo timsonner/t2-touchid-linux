@@ -29,7 +29,7 @@ Path: `/System/Library/KernelCollections/BootKernelExtensions.kc`
 ### Proper extract (2026-09-07)
 
 Used `ipsw kernel extract` (v3.1.713) → standalone Mach-O **AppleKeyStore**
-(847280 bytes). Binary stays under `$HOME/Private/t2-aks-research/kc/extracted/`
+(847280 bytes). Binary stays under `$T2_PRIVATE_DIR/t2-aks-research/kc/extracted/`
 only (not in git).
 
 `otool` on `AppleKeyStore::init_sep_endpoint` (Sequoia **1827.120.2.703.1**):
@@ -102,4 +102,4 @@ pre-`0x4d` userspace dance visible in biometric logs.
 
 ## Private artifacts (not in git)
 
-`$HOME/Private/t2-aks-research/` — KC copy, `ipsw` extract, FINDINGS.txt, catacomb/CFTL extracts.
+`$T2_PRIVATE_DIR/t2-aks-research/` — KC copy, `ipsw` extract, FINDINGS.txt, catacomb/CFTL extracts.

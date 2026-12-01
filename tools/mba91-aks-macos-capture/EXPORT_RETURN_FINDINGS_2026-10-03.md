@@ -14,8 +14,8 @@ The stick directory `t2-touchid-export-20261001` held both archives:
 
 | Archive | Size | SHA-256 |
 | --- | ---: | --- |
-| `t2-keybags.tar.gz` | 12561 | `2219c8087c84cada1759ef9092094f914ae9ef3873d6755c2ff8123b75eb18f4` |
-| `t2-touchid-catacomb.tar.gz` | 23665 | `3a9c6dce463e20cb4c2bc4c685cc7a24b5ea19d2f808b6443f7f4e98c31705db` |
+| `t2-keybags.tar.gz` | 12561 | `<ARCHIVE_SHA256>` |
+| `t2-touchid-catacomb.tar.gz` | 23665 | `<ARCHIVE_SHA256>` |
 
 The keybag archive had 29 candidates. Two were named `user.kb`, one via
 the Data volume and one via the `/Users` firmlink. They were the same

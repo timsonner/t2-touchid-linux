@@ -2,7 +2,7 @@
 
 Public-safe. No identity UUIDs, catacomb bytes, keybags, or raw Mesa payloads.
 
-**Host:** MacBookAir9,1 (T2) · Omarchy hostname `MBA19-OMARCHY` · T2 NCM
+**Host:** MacBookAir9,1 (T2) · this Air · T2 NCM
 `enp116s0f1u1` (PCI `0000:74:00.1`, MAC `ac:de:48:00:11:22`).  
 **Peer HELO:** `bkremoted` / BridgeXPC **39** / OSBuild **23P6068**.  
 **EP7 AKS:** parked on this date only. Not current; the transport has

@@ -5,14 +5,14 @@ Paths below use `$HOME` / `~` so any macOS or Linux username works. Set `KIT` to
 After cold-boot capture → enroll → lock-screen unlock, back up artifacts
 **before** uninstalling the LaunchDaemon / removing `PRIVATE_DATA`.
 
-Sensitive: keybags + catacomb. Keep off git/iCloud. Prefer USB + `~/Private`.
+Sensitive: keybags + catacomb. Keep off git/iCloud. Prefer USB + `$T2_PRIVATE_DIR`.
 
 ## What to back up
 
 | Artifact | Source | Notes |
 | --- | --- | --- |
-| Capture logs | `/var/log/t2-aks-capture/` and/or `~/Private/t2-aks-capture/` | Cold-boot `*.logstream.log`, logshow backfill, Mesa notes |
-| Catacomb | `/Library/Catacomb/<UUID>/` | On this Air: `64FFD0F9-9014-5F6F-BC5B-265A589D0570/` — `master.cat`, `user_000001f5.cat` (uid 501), `biolockout.cat` |
+| Capture logs | `/var/log/t2-aks-capture/` and/or `$T2_PRIVATE_DIR/t2-aks-capture/` | Cold-boot `*.logstream.log`, logshow backfill, Mesa notes |
+| Catacomb | `/Library/Catacomb/<UUID>/` | On this Air: `<HW_UUID>/` — `master.cat`, `user_000001f5.cat` (uid 501), `biolockout.cat` |
 | Keybags | `macos-export-keybags.sh` output | Script may write `/private/tmp/t2-keybags.tar.gz` even if you pass a path — copy onto USB yourself |
 | ESP FDR | `disk0s1` | **N/A on this wiped Air** — path absent; skip |
 
@@ -25,15 +25,15 @@ USB volume was `/Volumes/NO NAME` (msdos). Destination used:
 ```bash
 USB="/Volumes/NO NAME"
 DEST="$USB/mba91-backup-$(date +%Y%m%d)"
-CAT="/Library/Catacomb/64FFD0F9-9014-5F6F-BC5B-265A589D0570"
+CAT="/Library/Catacomb/<HW_UUID>"
 
 mkdir -p "$DEST/t2-aks-capture" "$DEST/catacomb" "$DEST/keybags"
 
 # 1) capture logs (from Private copy preferred)
-rsync -a ~/Private/t2-aks-capture/ "$DEST/t2-aks-capture/"
+rsync -a $T2_PRIVATE_DIR/t2-aks-capture/ "$DEST/t2-aks-capture/"
 
 # 2) catacomb UUID tree
-rsync -a "$CAT/" "$DEST/catacomb/64FFD0F9-9014-5F6F-BC5B-265A589D0570/"
+rsync -a "$CAT/" "$DEST/catacomb/<HW_UUID>/"
 
 # 3) keybags — export then copy (script often ignores DEST and writes /tmp)
 cd /tmp
@@ -49,9 +49,9 @@ sudo chown "$(whoami)" "$DEST/keybags/t2-keybags.tar.gz"
 chmod 600 "$DEST/keybags/t2-keybags.tar.gz"
 
 # optional Private mirror
-mkdir -p ~/Private/t2-keybags
-cp -p "$DEST/keybags/t2-keybags.tar.gz" ~/Private/t2-keybags/t2-keybags-$(date +%Y%m%d).tar.gz
-chmod 600 ~/Private/t2-keybags/t2-keybags-*.tar.gz
+mkdir -p $T2_PRIVATE_DIR/t2-keybags
+cp -p "$DEST/keybags/t2-keybags.tar.gz" $T2_PRIVATE_DIR/t2-keybags/t2-keybags-$(date +%Y%m%d).tar.gz
+chmod 600 $T2_PRIVATE_DIR/t2-keybags/t2-keybags-*.tar.gz
 
 # 4) quick verify
 ls -lh "$DEST/keybags/t2-keybags.tar.gz"

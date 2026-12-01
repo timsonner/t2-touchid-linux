@@ -37,6 +37,8 @@ LOCAL_SOURCE = Path(__file__).resolve().parent
 if str(LOCAL_SOURCE) not in sys.path:
     sys.path.insert(0, str(LOCAL_SOURCE))
 
+from t2_private_dir import operator_private_root  # noqa: E402
+
 import importlib.util as _importlib_util
 
 from t2_bridge_wire import (  # noqa: E402
@@ -69,7 +71,6 @@ CONFIRM = "I_UNDERSTAND_THIS_STARTS_ONE_BOUNDED_MATCH74_WINDOW"
 WARM_SKS_STATE = 0x10
 MATCH74_OPCODE = 74
 MATCH_RESULT_ORDINAL = 0xE3FF8002
-PRIVATE_ROOT = Path("/home/tim/Private")
 
 
 def fail(message: str) -> int:
@@ -109,7 +110,11 @@ def main() -> int:
     private_path = None
     if args.private_json:
         private_path = Path(args.private_json)
-        if PRIVATE_ROOT not in private_path.resolve().parents:
+        try:
+            private_root = operator_private_root()
+        except ValueError as exc:
+            return fail(str(exc))
+        if private_root not in private_path.resolve().parents:
             return fail("raw JSON must stay under operator-private storage")
 
     scope_id = socket.if_nametoindex(args.interface)

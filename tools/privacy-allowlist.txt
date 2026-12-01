@@ -1,0 +1,73 @@
+# Privacy allowlist for tools/privacy-check.sh.
+# This file is ignored by the scan. Do not put machine identifiers here
+# except the hostname needles the checker must reject.
+#
+# Placeholders use the form <TOKEN> (uppercase, underscores), for example
+# <HW_UUID>, <IDENTITY_UUID>, <BOOT_UUID>, <BRIDGE_BOOT_UUID>, and
+# <ARCHIVE_SHA256>. That form is not a canonical UUID, so it needs no
+# exact entry.
+#
+# The nil-output sentinel is not listed here. The scanner reads
+# BIOMETRIC_NIL_OUTPUT_SENTINEL and NIL_OUTPUT_SENTINEL from the two
+# protocol files and allows that one value. Both assignments must match.
+# It is a protocol constant, not a hardware or identity UUID.
+#
+# SHA-256 is not scanned as a class. Private keybag and Catacomb archive
+# digests are written as <ARCHIVE_SHA256>. These stay as public digests:
+# the t2touch applesmc publisher source hash in
+# packaging/applesmc-t2-sep-boot/README.md and the same sentence in
+# tools/mba91-aks-macos-capture/NEXT_STEPS.md, the kernelcache digest in
+# EP7_FROM_MACOS_NOTES.md, and Apple-binary digests in the protocol ledger.
+#
+# Standard T2 NCM link-local addresses and the universal T2 NCM MAC are
+# the same on every T2. They are not scanned. t2-touchid.conf.example
+# uses a replace-with host placeholder. T2_TOUCHID_HOST=fe80:: followed
+# by a hex digit is still rejected by the shell check.
+
+# Absent catacomb UUID and the built-in group UUID. Not a machine id.
+exact-uuid 00000000-0000-0000-0000-000000000000
+
+# Synthetic fixtures. Canonical UUIDs and UUID prefixes under this
+# directory are allowed. Home paths and hostnames are not.
+uuid-dir tests
+
+# Configuration-profile payload identifiers, not hardware or biometric ids.
+uuid-file tools/mba91-aks-macos-capture/EnablePrivateLogging.mobileconfig
+
+# Apple image / Mach-O / dyld-cache / kernelcache / AKS SOURCE_VERSION
+# lines. A UUID or UUID prefix is allowed in these files when a context
+# word appears on the same line or within the nearby lines the scanner
+# checks. The same words on the same line are also allowed in other files
+# so an AKS SOURCE_VERSION prefix can stay without allowlisting the file.
+context-file docs/FINDINGS.md
+context-file enrollment_research/PROTOCOL_LEDGER.md
+context-file tools/mba91-aks-macos-capture/BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md
+context-file tools/mba91-aks-macos-capture/GENERIC_STATE_SELECTORS_2026-10-03.md
+context-file tools/mba91-aks-macos-capture/STATUS80_HANDOFF_2026-10-03.md
+context-file tools/mba91-aks-macos-capture/STATUS80_LINUX_HANDOFF_2026-10-03.md
+context-file tools/mba91-aks-macos-capture/STATUS80_SELECTOR_2026-10-03.md
+context-file tools/mba91-aks-macos-capture/EP7_FROM_MACOS_NOTES.md
+context-file tools/mba91-aks-macos-capture/LEVERS_2026-09-07.md
+
+context-word image uuid
+context-word mach-o
+context-word dyld
+context-word lc_uuid
+context-word kc uuid
+context-word source_version
+context-word lc_source_version
+context-word srcver
+context-word cache uuid
+context-word x86_64 uuid
+context-word applekeystored
+context-word payloaduuid
+
+# Personal hostnames. A tracked file that still contains one of these fails.
+forbid-hostname MBA19-OMARCHY
+forbid-hostname MBA91-OMARCHY
+forbid-hostname tims-MacBook-Air.local
+
+# Never scan the checker or this list. A committed scrub plan is skipped
+# by name in the scanner as well.
+ignore tools/privacy-check.sh
+ignore tools/privacy-allowlist.txt
