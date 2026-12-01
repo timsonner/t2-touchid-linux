@@ -67,4 +67,4 @@ inside the CFTL body (SEP-sealed).
 - It does **not** unmute AKS EP7 and does **not** replace BridgeXPC/Mesa.
 - Do not commit raw `.cat` / CFTL binaries to git.
 
-Private extracts (hashes only in public notes): `$HOME/Private/t2-aks-research/cftl-extract/`.
+Private extracts (hashes only in public notes): `$T2_PRIVATE_DIR/t2-aks-research/cftl-extract/`.

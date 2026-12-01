@@ -41,9 +41,9 @@ script. Copy the scripts into the output directory, then run them
 from there.
 
 ```bash
-mkdir -p "$HOME/Private/t2-touchid-export-20261001"
-chmod 700 "$HOME/Private/t2-touchid-export-20261001"
-cd "$HOME/Private/t2-touchid-export-20261001"
+mkdir -p "$T2_PRIVATE_DIR/t2-touchid-export-20261001"
+chmod 700 "$T2_PRIVATE_DIR/t2-touchid-export-20261001"
+cd "$T2_PRIVATE_DIR/t2-touchid-export-20261001"
 curl -fsSL -o macos-export-keybags.sh \
   https://raw.githubusercontent.com/timsonner/t2-touchid-linux/research/mba91-aks-ep7/tools/macos/macos-export-keybags.sh
 curl -fsSL -o macos-export-touchid-catacomb.sh \
@@ -105,7 +105,7 @@ result to bring back, not a reason to enroll again.
 
 ## Done
 
-Leave both archives in `$HOME/Private/t2-touchid-export-20261001`,
+Leave both archives in `$T2_PRIVATE_DIR/t2-touchid-export-20261001`,
 mode `600`, owned by the console user. Tell Tim the two paths, the
 two sizes, the candidate count, and whether `user.kb` and
 `user_*.cat` or `TemplateList.cat` were present.

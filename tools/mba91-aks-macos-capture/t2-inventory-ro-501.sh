@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Read-only full inventory for macos uid 501. No enroll/create/0x21/second bag.
 set -euo pipefail
-REPO=/home/tim/Projects/t2-touchid-linux
+if [[ -n ${T2_TOUCHID_PROJECT_DIR:-} ]]; then
+  REPO=$T2_TOUCHID_PROJECT_DIR
+else
+  REPO=$(cd -- "$(dirname -- "$0")/../.." && pwd)
+fi
 STAMP=/run/t2-touchid/inventory-ro-501.done
 OUT_DIR=/var/lib/t2-touchid/inventory-journals
 NOTE_DIR=$REPO/tools/mba91-aks-macos-capture

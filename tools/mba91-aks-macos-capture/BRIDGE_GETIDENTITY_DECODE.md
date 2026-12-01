@@ -27,7 +27,7 @@ Same 40-byte pattern on enrolled reboot BridgeConnection reply immediately befor
 
 ## 40-byte identity record (partial layout)
 
-Logged identity: `userID:501`, UUID `7C66170E-39D3-44EB-8DEF-9173BF839790`,
+Logged identity: `userID:501`, UUID `<IDENTITY_UUID>`,
 accessory `type:1 uuid:0 flags:0x6`.
 
 | Offset | Bytes (hex) | Decode |
@@ -89,7 +89,7 @@ not an AKS EP7 mailbox frame.
 
 ```text
 Bridge v3 → MSR/calibration → loadCatacomb Master+User
-  unarchive user_000001f5.cat → addIdentityObjects (7C66170E-…)
+  unarchive user_000001f5.cat → addIdentityObjects (<IDENTITY_UUID>)
   → Mesa opcode 8 GetIdentityRecords → 40-byte record (uid+UUID…)
   → opcode 17 getNodeTopology (when clients ask)
   → restoreAndSyncTemplates identities 1

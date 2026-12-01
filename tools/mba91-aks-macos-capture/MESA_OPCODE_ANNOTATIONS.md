@@ -3,7 +3,7 @@
 > Canonical merged table: [`docs/OPCODES.md`](../../docs/OPCODES.md).
 > This note is the dated evidence behind it.
 
-Source: private cold-boot capture `2489129E-…` (2026-09-06 MT), mined from
+Source: private cold-boot capture `<BOOT_UUID>` (2026-09-06 MT), mined from
 `biometrickitd` `Daemon-Mesa` / BridgeXPC logs.
 
 **Method:** for each `performCommand:version:inValue:… <opcode> …` call site,
@@ -97,7 +97,7 @@ is superseded for 65 only; the rest stay low-confidence single samples.
 
 ## Files
 
-- Full tagged timeline (private): `~/Private/t2-aks-capture/mesa-bridge-timeline.txt`
+- Full tagged timeline (private): `$T2_PRIVATE_DIR/t2-aks-capture/mesa-bridge-timeline.txt`
 - Earlier histogram: [MESA_BRIDGE_OPCODE_NOTES.md](MESA_BRIDGE_OPCODE_NOTES.md)
 
 ## Follow-up mining (2026-09-06 evening)

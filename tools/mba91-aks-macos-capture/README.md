@@ -44,7 +44,7 @@ Cold boot → enroll → lock-screen unlock **confirmed** with growing
 [VERIFIED_SESSION_2026-09-06.md](VERIFIED_SESSION_2026-09-06.md) and
 [CHECKLIST.md](CHECKLIST.md).
 
-**Checkpoint rule:** copy `/var/log/t2-aks-capture/` to `~/Private/` (and USB) before any ESP experiments.
+**Checkpoint rule:** copy `/var/log/t2-aks-capture/` to `$T2_PRIVATE_DIR/` (and USB) before any ESP experiments.
 
 **ESP FDR on MBA91 (2026-09-06):** `disk0s1` had **no** `EFI/APPLE/EMBEDDEDOS/FDRData` after full-disk wipe + macOS reinstall; Touch ID still worked. T1-style FDR backup is **N/A** here — do not install Omarchy expecting it to recreate Apple FDR. Details in VERIFIED_SESSION_2026-09-06.md.
 
@@ -121,12 +121,12 @@ Re-apply `chmod a+r` after each reboot if new files are still root-only
 (or copy out):
 
 ```bash
-sudo mkdir -p ~/Private/t2-aks-capture
-sudo cp -a /var/log/t2-aks-capture/. ~/Private/t2-aks-capture/
-sudo chown -R "$(whoami)" ~/Private/t2-aks-capture
+sudo mkdir -p $T2_PRIVATE_DIR/t2-aks-capture
+sudo cp -a /var/log/t2-aks-capture/. $T2_PRIVATE_DIR/t2-aks-capture/
+sudo chown -R "$(whoami)" $T2_PRIVATE_DIR/t2-aks-capture
 ```
 
-Then verify (you or the agent on `tims-MacBook-Air.local`):
+Then verify (you or the agent on this Air):
 
 ```bash
 ls -lt /var/log/t2-aks-capture/
@@ -197,7 +197,7 @@ sudo ls -lt /var/log/t2-aks-capture/
 
 ### 5. Collect artifacts off-machine
 
-**Checkpoint:** copy capture logs to `~/Private/t2-aks-capture/` (and USB) before teardown or disk experiments.
+**Checkpoint:** copy capture logs to `$T2_PRIVATE_DIR/t2-aks-capture/` (and USB) before teardown or disk experiments.
 
 ```bash
 ls -lt /var/log/t2-aks-capture/
@@ -219,7 +219,7 @@ Then (when ready for Linux research): export keybags / catacomb per
 
 See **[BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md)** for the verified USB layout (capture + catacomb + keybags) and uninstall steps.
 
-Short version: copy `~/Private/t2-aks-capture/`, `/Library/Catacomb/<UUID>/`, and `t2-keybags.tar.gz` to USB; then eject; `sudo ./uninstall.sh`; remove Device Management profile; delete `/tmp` keybag archives. ESP FDR is N/A on this wiped Air.
+Short version: copy `$T2_PRIVATE_DIR/t2-aks-capture/`, `/Library/Catacomb/<UUID>/`, and `t2-keybags.tar.gz` to USB; then eject; `sudo ./uninstall.sh`; remove Device Management profile; delete `/tmp` keybag archives. ESP FDR is N/A on this wiped Air.
 
 ### 7. Tear down (after copies are safe)
 

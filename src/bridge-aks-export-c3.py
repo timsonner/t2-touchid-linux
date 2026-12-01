@@ -54,13 +54,14 @@ LOCAL_SOURCE = Path(__file__).resolve().parent
 if str(LOCAL_SOURCE) not in sys.path:
     sys.path.insert(0, str(LOCAL_SOURCE))
 
+from t2_private_dir import operator_private_root  # noqa: E402
+
 LIVE_C3_ENABLED = False
 CONFIRM = "I_UNDERSTAND_THIS_EXPORTS_ONE_TEST_KEYBAG"
 AKS_TOOL = Path("/usr/local/sbin/t2-aks-tool")
 LAB_DEVICE = Path("/dev/t2-sep-lab")
 EXPORT_OP = 0x02
 EXPORT_VERSION = 1
-PRIVATE_ROOT = Path("/home/tim/Private")
 
 _LAB_AKS_FORMAT = "<BBBBB3sIIIIQQb3s4ii"
 _LAB_IOC_MAGIC = 0xA8
@@ -152,7 +153,11 @@ def main() -> int:
     if not LIVE_C3_ENABLED or args.confirm_live != CONFIRM:
         return fail("live C3 probe is disabled in source; refusing")
     private_path = Path(args.private_json)
-    if PRIVATE_ROOT not in private_path.resolve().parents:
+    try:
+        private_root = operator_private_root()
+    except ValueError as exc:
+        return fail(str(exc))
+    if private_root not in private_path.resolve().parents:
         return fail("journal must stay under operator-private storage")
     out_path = Path(args.out_keybag)
     if out_path.exists():

@@ -3,7 +3,7 @@
 ## Setup
 
 - Script: `capture-en3-bridgexpc.sh` (90s window)
-- Output dir (Private): `~/Private/t2-bridgexpc-research/capture-20260907T044748Z/`
+- Output dir (Private): `$T2_PRIVATE_DIR/t2-bridgexpc-research/capture-20260907T044748Z/`
 - Operator: locked + Touch ID unlocked **twice** during the window
 
 ## Results

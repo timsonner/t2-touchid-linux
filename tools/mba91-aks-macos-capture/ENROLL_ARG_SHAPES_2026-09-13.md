@@ -1,11 +1,11 @@
 # Enroll v2 arg shapes (2026-09-13 capture trip)
 
-Source: private enroll-phase capture, boot `62D1A28F-…`
+Source: private enroll-phase capture, boot `<BOOT_UUID>`
 (`20260913T092455Z`), macOS 15.7.9. Pre-enroll 8564 lines →
 post-enroll 28002 → final 30983. New finger enrolled (finger 2),
 then one lock-screen Touch ID unlock with the new finger (verified
 `MATCH` uid 501, `getEnabledForUnlock → 1`). Raw logs, catacomb, and
-keybags stay in `~/Private` + USB only — shapes below, no payloads.
+keybags stay in `$T2_PRIVATE_DIR` + USB only — shapes below, no payloads.
 
 Trip note: [ENROLL_CAPTURE_TRIP_2026-09-13.md](ENROLL_CAPTURE_TRIP_2026-09-13.md).
 Opcode annotations: [MESA_OPCODE_ANNOTATIONS.md](MESA_OPCODE_ANNOTATIONS.md).

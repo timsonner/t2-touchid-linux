@@ -3,7 +3,7 @@
 > Canonical merged table: [`docs/OPCODES.md`](../../docs/OPCODES.md).
 > This note is the dated evidence behind it.
 
-Public-safe. Raw streams under `~/Private/t2-aks-capture/` and
+Public-safe. Raw streams under `$T2_PRIVATE_DIR/t2-aks-capture/` and
 `/var/log/t2-aks-capture/`. No full UUID dumps / catacomb hashes in git.
 
 ## Setup
@@ -13,7 +13,7 @@ Public-safe. Raw streams under `~/Private/t2-aks-capture/` and
 | OS | Sequoia **15.7.9** (24G830) |
 | Capture | LaunchDaemon `com.timsonner.t2-aks-boot-capture` + `log show --last boot` |
 | Logging | `System mode = INFO STREAM_LIVE **PRIVATE_DATA**` |
-| Boot UUID | `668BFA9C-…` (stream `20260908T051731Z-668BFA9C-…`) |
+| Boot UUID | `<BOOT_UUID>` (stream `20260908T051731Z-<BOOT_UUID>`) |
 | Note | Accidental Omarchy boot-menu hit before Sequoia; this still looks like a clean macOS boot + two Touch ID unlocks |
 
 Live stream dropped some boot-init lines (`Messages dropped during live

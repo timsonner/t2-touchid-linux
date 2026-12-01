@@ -1,6 +1,6 @@
 # MBA91 Sequoia accessory contrast (2026-09-07 cold boot)
 
-Public-safe. Raw logs stay under `~/Private/t2-aks-capture/`. No UUIDs / hashes / LTFC.
+Public-safe. Raw logs stay under `$T2_PRIVATE_DIR/t2-aks-capture/`. No UUIDs / hashes / LTFC.
 
 ## Setup
 

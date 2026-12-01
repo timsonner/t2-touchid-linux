@@ -1,7 +1,7 @@
 # Module trial verdict: their generation is warm-safe (2026-09-20)
 
 Branch: `research/mba91-aks-ep7`. No repo changes (trial used
-their tree at `/home/tim/t2touch-ref`, outside git).
+their tree at a local reference checkout, outside git).
 
 ## Verdict
 

@@ -72,6 +72,8 @@ LOCAL_SOURCE = Path(__file__).resolve().parent
 if str(LOCAL_SOURCE) not in sys.path:
     sys.path.insert(0, str(LOCAL_SOURCE))
 
+from t2_private_dir import operator_private_root  # noqa: E402
+
 from t2_bridge_wire import (  # noqa: E402
     TYPE_HELO,
     biometric_command,
@@ -97,7 +99,6 @@ MATCH_OPCODE = 4
 MATCH_FLAG_FOR_UNLOCK = 0x0001
 MATCH_FLAG_FOR_CREDENTIAL_SET = 0x0008
 MATCH_FLAG_SELECTED_IDENTITIES = 0x4000
-PRIVATE_ROOT = Path("/home/tim/Private")
 
 
 def _load_helpers():
@@ -318,7 +319,11 @@ def main() -> int:
     private_path = None
     if args.private_json:
         private_path = Path(args.private_json)
-        if PRIVATE_ROOT not in private_path.resolve().parents:
+        try:
+            private_root = operator_private_root()
+        except ValueError as exc:
+            return fail(str(exc))
+        if private_root not in private_path.resolve().parents:
             return fail("raw JSON must stay under operator-private storage")
 
     helpers = _load_helpers()

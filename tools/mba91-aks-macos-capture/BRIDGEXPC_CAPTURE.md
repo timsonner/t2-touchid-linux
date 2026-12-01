@@ -20,7 +20,7 @@ chmod +x capture-en3-bridgexpc.sh
 ./capture-en3-bridgexpc.sh
 ```
 
-Default output: `~/Private/t2-bridgexpc-research/capture-<UTC>/` (mode `700`).
+Default output: `$T2_PRIVATE_DIR/t2-bridgexpc-research/capture-<UTC>/` (mode `700`).
 
 When it says waiting: **lock + Touch ID unlock** (best), or
 `sudo killall biometrickitd`. Window defaults to **90s**

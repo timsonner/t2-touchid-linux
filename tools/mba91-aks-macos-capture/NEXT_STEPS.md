@@ -5,7 +5,7 @@ Current narrative for humans and agents:
 operator standing. Dated notes below this standing block are the
 evidence log.
 
-Branch: `research/mba91-aks-ep7`. Host: MacBookAir9,1 · Omarchy `MBA19-OMARCHY` ·
+Branch: `research/mba91-aks-ep7`. Host: MacBookAir9,1 · this Air ·
 bridgeOS **23P6068** · BridgeXPC **39**.  
 Fingerprint path = **BridgeXPC** (`BRIDGEXPC_PATH.md`). This work is
 conducted under **Track A** — independent ownership research
@@ -149,7 +149,7 @@ written, so `t2-touchid-enroll` could not start.
 | Both keybag unlocks | status 0, `response_length` 16. `/run/t2-touchid/keybags-unlocked` is mode 0600 |
 | `fprintd-verify -f any tim` | `verify-match`. Daemon log: `mba91-fprintd: verify verify-match` |
 | PAM | `tools/install-pam.sh`. Originals in `/var/lib/t2-touchid/pam-backups`. Fingerprint `sudo` succeeded |
-| Export stick, remounted 2026-10-03 | Catacomb archive still 23665 bytes, SHA-256 `3a9c6dce463e20cb4c2bc4c685cc7a24b5ea19d2f808b6443f7f4e98c31705db`. Keybag archive still 12561 bytes |
+| Export stick, remounted 2026-10-03 | Catacomb archive still 23665 bytes, SHA-256 `<ARCHIVE_SHA256>`. Keybag archive still 12561 bytes |
 
 The next steps written with this block were: install that Catacomb
 archive as the sole private backup, confirm a typed password at
@@ -372,7 +372,7 @@ Kit procedure: `README.md` + `CHECKLIST.md`; exports/teardown:
    host-side unarchive).
 3. Enroll one finger, lock-screen unlock once; confirm both succeed.
 4. Export newest capture set + `/Library/Catacomb/<UUID>/` +
-   `t2-keybags.tar.gz` to `~/Private/` and USB. **Skip ESP FDR** (absent/N/A).
+   `t2-keybags.tar.gz` to `$T2_PRIVATE_DIR/` and USB. **Skip ESP FDR** (absent/N/A).
 5. `sudo ./uninstall.sh`; remove the Device Management profile.
 6. Warm reboot to Omarchy (no sensor reset) to restore `0x42=1`.
 7. Report back: `sw_vers`, `PRIVATE_DATA` state, enroll/unlock success,
@@ -522,7 +522,7 @@ EP7 AKS stays muted (separate transport dead-end); fingerprint path is BridgeXPC
   raw enroll log is gone, only its histogram survives). No further
   `0x0e` windows until arg shapes are recovered.
 - Enroll arg shapes recovered (2026-09-13 enroll-phase trip, boot
-  `62D1A28F-…` `20260913T092455Z`, macOS 15.7.9 — new finger enrolled,
+  `<BOOT_UUID>` `20260913T092455Z`, macOS 15.7.9 — new finger enrolled,
   then one lock-screen unlock verified `MATCH` uid 501): see
   `ENROLL_ARG_SHAPES_2026-09-13.md`. Sweep over the enroll minute:
   `3` ×1 (ver 2, inValue 0, **68 B token**), `14` ×**8** (ver 1,

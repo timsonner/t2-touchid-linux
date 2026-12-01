@@ -36,7 +36,7 @@ method-3. No `loadCatacomb`, save/ConfirmSave, enroll, or sensor reset.
   discriminator to chase in codec notes.
 - `0x54` first_byte remaining 0 matches bent’s post-reset Linux observation and
   is **orthogonal** to warm `0x42` survival on this Air.
-- Omarchy install has **no** `~/Private` catacomb `.cat` tree; bounded `0x40`
+- Omarchy install has **no** `$T2_PRIVATE_DIR` catacomb `.cat` tree; bounded `0x40`
   load needs a USB/macOS copy of `/Library/Catacomb/<UUID>/` (see
   `BACKUP_AND_TEARDOWN.md`) — do not commit raw `.cat`.
 

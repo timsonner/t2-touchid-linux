@@ -23,8 +23,8 @@ sudo log config --status                # expect PRIVATE_DATA
 # then lock-screen Touch ID unlock (match path)
 
 # CHECKPOINT — copy logs BEFORE EFI/FDR work
-mkdir -p ~/Private/t2-aks-capture
-rsync -a /var/log/t2-aks-capture/ ~/Private/t2-aks-capture/
+mkdir -p $T2_PRIVATE_DIR/t2-aks-capture
+rsync -a /var/log/t2-aks-capture/ $T2_PRIVATE_DIR/t2-aks-capture/
 # (re-chmod a+r first if Permission denied)
 
 # EFI FDR — on MBA91 after wipe: path was ABSENT (empty ESP). Skip unless
@@ -34,7 +34,7 @@ rsync -a /var/log/t2-aks-capture/ ~/Private/t2-aks-capture/
 # sudo diskutil unmount /Volumes/EFI
 
 # prefer a second copy of capture logs to USB
-# rsync -a ~/Private/t2-aks-capture /Volumes/USBNAME/mba91-backup-$(date +%Y%m%d)/
+# rsync -a $T2_PRIVATE_DIR/t2-aks-capture /Volumes/USBNAME/mba91-backup-$(date +%Y%m%d)/
 
 sudo ./uninstall.sh
 # Device Management → remove the private-data profile
@@ -53,10 +53,10 @@ Full write-up: [BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md).
 # after enroll+unlock, with USB mounted e.g. "/Volumes/NO NAME"
 USB="/Volumes/NO NAME"
 DEST="$USB/mba91-backup-$(date +%Y%m%d)"
-CAT="/Library/Catacomb/64FFD0F9-9014-5F6F-BC5B-265A589D0570"
+CAT="/Library/Catacomb/<HW_UUID>"
 mkdir -p "$DEST/t2-aks-capture" "$DEST/catacomb" "$DEST/keybags"
-rsync -a ~/Private/t2-aks-capture/ "$DEST/t2-aks-capture/"
-rsync -a "$CAT/" "$DEST/catacomb/64FFD0F9-9014-5F6F-BC5B-265A589D0570/"
+rsync -a $T2_PRIVATE_DIR/t2-aks-capture/ "$DEST/t2-aks-capture/"
+rsync -a "$CAT/" "$DEST/catacomb/<HW_UUID>/"
 
 # keybags: script may write /private/tmp/t2-keybags.tar.gz
 cd /tmp && curl -fsSL -o macos-export-keybags.sh \

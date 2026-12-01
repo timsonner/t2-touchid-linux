@@ -49,8 +49,8 @@ growing before proceeding.
 3. Wait ~2 min (idle desktop; do not open Touch ID settings).
 4. Lock → Touch ID unlock #2, confirm desktop returns. Note time +
    success.
-5. Checkpoint again: `mkdir -p ~/Private/t2-aks-capture && rsync -a
-   /var/log/t2-aks-capture/ ~/Private/t2-aks-capture/` (re-chmod a+r
+5. Checkpoint again: `mkdir -p $T2_PRIVATE_DIR/t2-aks-capture && rsync -a
+   /var/log/t2-aks-capture/ $T2_PRIVATE_DIR/t2-aks-capture/` (re-chmod a+r
    first on Permission denied). Copy the catacomb tree + keybag export
    per `BACKUP_AND_TEARDOWN.md` only if either changed (expected:
    unchanged — match does not mint state).
@@ -72,7 +72,7 @@ Shapes and ordering only — opcodes + `(version, inValue, inSize)`,
 counts, status codes, event kinds. Never payload bytes, UUIDs, or
 keybag/catacomb contents. Sanitize before anything touches git
 (`sanitize-bridgexpc-log.py`, `tools/privacy-check.sh`). Raw logs stay
-in `~/Private` + USB only.
+in `$T2_PRIVATE_DIR` + USB only.
 
 Per unlock minute, in order:
 

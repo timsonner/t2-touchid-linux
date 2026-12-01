@@ -72,7 +72,7 @@ A pass does not authorize Stage 4. It only rules out the schema.
 
 ```sh
 stamp=$(date +%Y%m%d-%H%M%S)
-backup="$HOME/Private/catacomb-backup-$stamp"
+backup="$T2_PRIVATE_DIR/catacomb-backup-$stamp"
 sudo ditto /Library/Catacomb "$backup"
 sudo shasum -a 256 /Library/Catacomb/*/*.cat "$backup"/*/*.cat
 ```

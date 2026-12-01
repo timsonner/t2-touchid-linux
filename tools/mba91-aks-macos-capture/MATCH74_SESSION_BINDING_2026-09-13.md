@@ -1,9 +1,9 @@
 # Fork B match-74 verdict: session-binding (2026-09-13 capture)
 
-Source: private match-traffic capture, boot `82F1CBFC-…`, macOS 15.7.9.
+Source: private match-traffic capture, boot `<BOOT_UUID>`, macOS 15.7.9.
 785 lines pre → 8964 post. Two lock-screen Touch ID unlocks (~2 min
 apart, 05:16 + 05:18 local, both ok), no enroll, no settings edits.
-Raw logs + catacomb stay in `~/Private` (+USB for the enroll trip) —
+Raw logs + catacomb stay in `$T2_PRIVATE_DIR` (+USB for the enroll trip) —
 shapes below, no payloads.
 
 Trip note: [FORKB_MATCH_TRAFFIC_TRIP_2026-09-13.md](FORKB_MATCH_TRAFFIC_TRIP_2026-09-13.md).

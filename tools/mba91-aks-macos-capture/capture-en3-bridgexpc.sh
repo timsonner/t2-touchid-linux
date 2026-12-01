@@ -22,7 +22,11 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 if (( $# >= 1 )); then
   capture_dir=$1
 else
-  capture_dir=$HOME/Private/t2-bridgexpc-research/capture-$stamp
+  if [[ -z ${T2_PRIVATE_DIR:-} ]]; then
+    echo "T2_PRIVATE_DIR is unset or empty; pass an output directory or set it to operator-private storage" >&2
+    exit 2
+  fi
+  capture_dir=$T2_PRIVATE_DIR/t2-bridgexpc-research/capture-$stamp
 fi
 
 if [[ -e $capture_dir ]]; then

@@ -61,6 +61,8 @@ LOCAL_SOURCE = Path(__file__).resolve().parent
 if str(LOCAL_SOURCE) not in sys.path:
     sys.path.insert(0, str(LOCAL_SOURCE))
 
+from t2_private_dir import operator_private_root  # noqa: E402
+
 from t2_acm_device import (  # noqa: E402
     ACMDevice,
     ACMDeviceError,
@@ -76,7 +78,6 @@ CREATE_OP = 0x01
 CREATE_VERSION = 5
 INTERNAL_FLAGS = 0x4100
 ORIGINAL_FLAGS = 6
-PRIVATE_ROOT = Path("/home/tim/Private")
 
 # struct t2_sep_lab_ioc_aks, 64 bytes native-packed (see
 # src/t2_sep_transport_uapi.h).
@@ -186,7 +187,11 @@ def main() -> int:
     if not LIVE_C1_ENABLED or args.confirm_live != CONFIRM:
         return fail("live C1 probe is disabled in source; refusing")
     private_path = Path(args.private_json)
-    if PRIVATE_ROOT not in private_path.resolve().parents:
+    try:
+        private_root = operator_private_root()
+    except ValueError as exc:
+        return fail(str(exc))
+    if private_root not in private_path.resolve().parents:
         return fail("journal must stay under operator-private storage")
     if not LAB_DEVICE.exists() or not ACM_DEVICE.exists():
         return fail("lab/ACM devices absent; load the module first")
