@@ -1,7 +1,14 @@
-# Handoff: MacBookAir9,1 AKS EP7 mute (for upstream / bent agents)
+# Handoff: MacBookAir9,1 AKS endpoint 7 (for upstream / bent agents)
 
-**Branch:** https://github.com/timsonner/t2-touchid-linux/tree/research/mba91-aks-ep7  
-**Doc:** [`RESEARCH_MBA91_AKS.md`](RESEARCH_MBA91_AKS.md) (EP7 mailbox mute). Live Touch ID: [`FINDINGS.md`](FINDINGS.md).  
+Status: historical. The September silence was a cold-boot precondition
+(the SMC boot record had not been published), not a service-level
+silence. Endpoint 7 answers after the boot-state publication
+(`6f74efa`). Live state: [`FINDINGS.md`](FINDINGS.md) and the status
+line in [`RESEARCH_MBA91_AKS.md`](RESEARCH_MBA91_AKS.md). The body
+below is the 2026-09 handoff and is not the live result.
+
+**Branch:** https://github.com/timsonner/t2-touchid-linux/tree/research/mba91-aks-ep7
+**Doc:** [`RESEARCH_MBA91_AKS.md`](RESEARCH_MBA91_AKS.md) (historical scoreboard). Live Touch ID: [`FINDINGS.md`](FINDINGS.md).
 **Machine:** MacBookAir9,1 · bridgeOS `23.16.16068` / `23P6068` · SEP PCI `106b:1802`  
 **Intent:** EP7 negative result for other agents. Air Touch ID via BridgeXPC is proven separately (2026-10-04).
 
@@ -14,7 +21,7 @@ boundaries, and the future-agent due-diligence checklist.
 
 BridgeXPC verify, PAM, and a Linux-enrolled finger on this Air are
 documented in [`FINDINGS.md`](FINDINGS.md). The rest of this handoff is
-the EP7 mute result only.
+the September scoreboard only.
 
 ## What works on Air (EP7 / mailbox)
 

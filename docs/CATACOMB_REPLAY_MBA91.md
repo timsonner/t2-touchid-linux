@@ -158,8 +158,11 @@ should say which stage failed.
 
 ## Do nots
 
-- No `loadCatacomb` or `0x40` from Linux as a shortcut; that path has
-  cleared identities here and has no equivalent backup story.
+- No `loadCatacomb` or `0x40` from Linux as a shortcut. On this Air,
+  `0x40` alone preserved state (status 257) and
+  `no_catacomb(0xffffffff)` is what dropped the `0x42` count
+  (`RESET_THEN_LOAD40_2026-09-07.md`, `LOAD_CATACOMB_0x40_2026-09-07.md`).
+  There is no equivalent backup story.
 - No replace of `master.cat`, `biolockout.cat`, or the directory.
 - No second Apple UID, no new identity, no `recover-observed`.
 - No commit of the staged component, the backup, or the journal.

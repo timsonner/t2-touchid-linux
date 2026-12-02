@@ -1,6 +1,8 @@
-# Linux handoff — identity 2 after the macOS boot delete (2026-10-04)
+# Linux handoff, identity 2 after the macOS boot delete (2026-10-04)
 
-Status: superseded — see IDENTITY2_NEXT_HANDOFF
+Status: superseded, see IDENTITY2_NEXT_HANDOFF
+
+Banner: the line below that says the decoder gate is still closed is the 2026-10-04 reading. Cross-OS persistence was reopened the same day it was closed (`f4c6a57`, 2026-10-24). See `IDENTITY2_NEXT_HANDOFF_2026-10-04.md`.
 
 **Confirm completed.** Result:
 [`MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md`](MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md).

@@ -1,5 +1,8 @@
 # MBA91 research
 
+The machine is a MacBookAir9,1. Use that name in prose. MBA91 is the
+shorthand, and the form used in paths and file names.
+
 Index only. The narrative is [`../../FINDINGS.md`](../../FINDINGS.md).
 The documentation map is [`../../README.md`](../../README.md).
 

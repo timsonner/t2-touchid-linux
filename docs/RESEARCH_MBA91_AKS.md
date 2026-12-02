@@ -1,21 +1,25 @@
 # Research: MacBookAir9,1 AKS endpoint-7 bring-up
 
-Branch: `research/mba91-aks-ep7`  
-Status: **EP7 mailbox mute; BridgeXPC Touch ID proven** (updated 2026-10-04)
+Branch: `research/mba91-aks-ep7`
+Status: **historical scoreboard, superseded for the live state** by the
+SMC boot-state publication (`6f74efa`, 2026-09-26). BridgeXPC Touch ID
+is proven separately (updated 2026-10-04).
 
-Linux Touch ID on this Air works over **BridgeXPC**, not EP7. Current
-narrative: [`FINDINGS.md`](FINDINGS.md). Operator standing:
+The September silence was a cold-boot precondition (the SMC boot record
+had not been published), not a service-level silence. With the patched
+`applesmc` publishing the boot state first, endpoint 7 answers. Current
+narrative: [`FINDINGS.md`](FINDINGS.md). Operator log:
 [`docs/research/mba91/notes/NEXT_STEPS.md`](research/mba91/notes/NEXT_STEPS.md).
-This file is the EP7 mute scoreboard from 2026-09-06. Do not read it as
-"Air has no Touch ID."
+This file keeps the 2026-09-03/04 scoreboard as history. Do not read it
+as "Air has no Touch ID."
 
 | Track | Status |
 | --- | --- |
-| Linux AKS EP7 mailbox | **PARKED** (2026-09-03/04) — mute under documented + bent-exact framing |
-| BridgeXPC verify + Linux enroll | **DONE** (2026-10-04) — see `FINDINGS.md` |
-| macOS os_log / Mesa / BridgeXPC capture | **DONE** (2026-09-06) — cold boot + enroll + unlock; see kit docs below |
-| ESP `FDRData` | **N/A** on this Air after wipe — absent; Touch ID still worked |
-| Raw SEP mailbox first-txn bytes | **Still open** — os_log is not mailbox OOL capture |
+| Linux AKS EP7 mailbox | **Historical** (2026-09-03/04): silent under documented and bent-exact framing before the boot-state publication. Superseded for the live state by `6f74efa`. |
+| BridgeXPC verify + Linux enroll | **DONE** (2026-10-04). See `FINDINGS.md` |
+| macOS os_log / Mesa / BridgeXPC capture | **DONE** (2026-09-06): cold boot + enroll + unlock; see kit docs below |
+| ESP `FDRData` | **N/A** on this Air after wipe: absent; Touch ID still worked |
+| Raw SEP mailbox first transaction | **Answered** by the publication, not by os_log. See the resolution section below. |
 
 ## Hardware / software
 
@@ -23,13 +27,18 @@ This file is the EP7 mute scoreboard from 2026-09-06. Do not read it as
 | --- | --- |
 | Machine | MacBookAir9,1 (this Air) |
 | iBridge / bridgeOS | `23.16.16068` |
-| Host (Linux park) | Omarchy / Arch, kernel `7.1.8-arch1-Watanare-T2-3-t2` |
+| Host (Linux park) | Omarchy / Arch. The September scoreboard ran on kernel `7.1.8-arch1-Watanare-T2-3-t2`. `tools/AGENT_STATUS_2026-09-30.md` records kernel `7.2.7-arch1-Watanare-T2-2-t2` after an upgrade dropped the modules and a rebuild restored them. This file does not state a later kernel. |
 | PCI SEP | `106b:1802` BAR4 (`04:00.2`) — **not** audio `04:00.3` / `106b:1803` |
 | Upstream proof | MacBookPro16,2 + bridgeOS `23P1072` only |
 | Host (macOS capture) | macOS 15.7.9 (24G830), boot session `<BOOT_UUID>` |
 | Keybags / catacomb | Prior Linux-era exports private; fresh post-enroll export optional; **not** on this branch |
 
 ## Final scoreboard
+
+Historical record of the 2026-09-03/04 cold-boot matrix, before the
+boot-state publication (`6f74efa`). The live state is the status line
+at the top of this file. The conclusion below describes that matrix,
+not a later boot.
 
 ### Cold-boot transport (research DKMS)
 
@@ -151,10 +160,18 @@ due-diligence checklist: [`docs/LAB_PROTOCOL.md`](LAB_PROTOCOL.md).
 
 Priority (do not re-burn falsified Linux framing unless paired with a new lever):
 
-1. ~~macOS os_log / Mesa / BridgeXPC enroll+unlock capture~~ — **done** (2026-09-06).
+1. ~~macOS os_log / Mesa / BridgeXPC enroll+unlock capture~~: **done** (2026-09-06).
    Opcode annotations in `docs/research/mba91/notes/MESA_OPCODE_ANNOTATIONS.md`.
-2. **Still open:** raw SEP **mailbox** first-txn / OOL bytes (only if still needed after os_log mining),
-   or map BridgeXPC bring-up to Linux without replaying the dead EP7 ABI matrix.
+2. **Answered (2026-09-26):** the raw SEP mailbox first transaction was the
+   missing boot-state publication. `t2_sep_boot_state` returned
+   `response-received:1` for bridgeOS `23.16.16068.0.0,0`, epoch 1.0, and
+   the following capabilities read returned `0x2` (`6f74efa`,
+   `NEXT_STEPS.md` standing block 2026-09-26,
+   `packaging/applesmc-t2-sep-boot/README.md`). The same boot created and
+   reloaded a Linux bag. Later boots load a bag through
+   `t2-keybag-load.service`. Those sources do not show that every
+   historical scoreboard attempt would now succeed. Do not re-burn the
+   2026-09-03/04 ABI matrix as if this publication replayed it.
 3. Use discovery/`0xfd` **only** if a recovered Intel host→disc packing appears;
    bent’s probe is passive-only; our dual-phase listen was empty.
 4. Optional: keybag/catacomb re-export after this enroll; upstream issue with scoreboard.

@@ -67,8 +67,8 @@ store. Do not start a second enroll on an unfinished journal.
 **Do not run as a test**
 
 - `bridge-xpc-enroll-native-501.py`
-- `0x40`, sensor reset, `no_catacomb`, `0x48`
-- Copying `native-501.kb` onto `user.kb`
+- Sensor reset (did not clear `0x42`, two runs), `no_catacomb(0xffffffff)` (cleared `0x42`, two runs), `0x40` alone (status 257, state preserved), and `0x48` (cleared user 501). All four stay unused while the enrolled fingers are the specimen (`RESET_THEN_LOAD40_2026-09-07.md`, `LOAD_CATACOMB_0x40_2026-09-07.md`, `EMPTY_SEP_HALT_2026-09-25.md`, `NEXT_STEPS.md`).
+- Copying `native-501.kb` onto `user.kb` (the loaded bag is the macOS-export `user.kb`; `native-501.kb` is the superseded native track)
 - `t2-inventory-ro-501.sh` into the git tree (it writes DMA into logs)
 
 ## Privacy checks

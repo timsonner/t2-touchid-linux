@@ -44,8 +44,8 @@ From `src/t2_enrollment_protocol.py`.
 ## Layer 2 — Biometric command space
 
 `in`/`out` are the `performCommand` payload and reply capacity, not
-wire sizes. **Destructive** means it has cleared identities or Catacomb
-state on this Air; do not run it as a probe.
+wire sizes. **Destructive** means it has emptied an identity count or
+Catacomb state on this Air; do not run it as a probe.
 
 | dec | hex | Name | ver | in | out | Conf | Destructive |
 | ---: | ---: | --- | --- | --- | --- | --- | --- |

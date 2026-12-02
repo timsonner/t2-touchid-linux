@@ -19,8 +19,8 @@ Start here, then follow one path.
 Dated MBA91 session notes stay under
 [`research/mba91/notes/`](research/mba91/notes/).
 They are the evidence log. [`FINDINGS.md`](FINDINGS.md) is the current
-narrative. Do not treat a September EP7-mute note as the live Touch ID
-status. Board and Wi-Fi pages are under
+narrative. Do not treat the September endpoint 7 scoreboard as the
+live Touch ID status. Board and Wi-Fi pages are under
 [`research/mba91/hardware/`](research/mba91/hardware/).
 Index: [`research/mba91/README.md`](research/mba91/README.md).
 
@@ -35,5 +35,5 @@ Index: [`research/mba91/README.md`](research/mba91/README.md).
 | `OMARCHY_PAM_PRIVILEGE_MISMATCH.md` | Omarchy sudo PAM |
 | `RELEASE.md` | Experimental release checklist |
 | `SUSPEND_REPORT.md` | `s2idle` vs `deep` |
-| `RESEARCH_MBA91_AKS.md` | EP7 mailbox mute scoreboard (historical) |
-| `HANDOFF_MBA91_AKS.md` | EP7 mute handoff for other agents |
+| `RESEARCH_MBA91_AKS.md` | EP7 scoreboard (history, superseded by the 2026-09-26 boot-state publication) |
+| `HANDOFF_MBA91_AKS.md` | Historical handoff for that scoreboard; live state is `RESEARCH_MBA91_AKS.md` |

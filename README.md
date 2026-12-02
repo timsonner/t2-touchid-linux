@@ -58,7 +58,7 @@ below, and nowhere else.
 | Enrollment from Linux (`t2-touchid-enroll`) | Yes, separate root-only CLI | Yes on MacBookPro16,2 and MacBookAir9,1; each re-proven after Linux reboot |
 | Label rename (`t2-touchid-manage rename-fprint`) | Yes, separate root-only CLI | Yes |
 | Adaptive Catacomb persistence | Yes, opt-in (`T2_TOUCHID_AUTO_SYNC_ADAPTIVE=1`) | Partly; the journaled path is installed but has no dedicated live control |
-| Single-identity deletion (`t2-touchid-manage delete`) | Yes, behind explicit acknowledgements | No; the first live hardware test has not been performed |
+| Single-identity deletion (`t2-touchid-manage delete`) | Yes, behind explicit acknowledgements | Research path confirmed on MBA91 (wire version 1); product path pending a one-line version change that needs hardware |
 | Native `fprintd-enroll` / `fprintd-delete` | No; default-off flags and an uninstalled drop-in | No |
 | Multi-user / mapped Linux accounts | No; `t2-touchid-user-map` only writes forced-disabled records | Read-only AKS gates only; no live multi-user operation |
 | Endpoint-10 / ACM transport | Opt-in research only (`T2_TOUCHID_ENABLE_ACM_RESEARCH=1`) | Preflight and one transient-context lifecycle test only |
@@ -79,7 +79,7 @@ mutation commands are separate root-only, journaled brokers.
 
 ## Related research (MacBookAir9,1)
 
-On branch [`research/mba91-aks-ep7`](https://github.com/timsonner/t2-touchid-linux/tree/research/mba91-aks-ep7), MacBookAir9,1 (bridgeOS 23P6068, BridgeXPC 39) verifies through `fprintd` and PAM, and a finger enrolled from Linux matches after reboot. Linux AppleKeyStore **endpoint 7** on that Air remains mute; Touch ID uses BridgeXPC. Narrative: [`docs/FINDINGS.md`](docs/FINDINGS.md). EP7 mute scoreboard: [`docs/RESEARCH_MBA91_AKS.md`](docs/RESEARCH_MBA91_AKS.md). Session log: [`docs/research/mba91/`](docs/research/mba91/). Track A authorization: [`docs/LAB_PROTOCOL.md`](docs/LAB_PROTOCOL.md).
+On branch [`research/mba91-aks-ep7`](https://github.com/timsonner/t2-touchid-linux/tree/research/mba91-aks-ep7), MacBookAir9,1 (bridgeOS 23P6068, BridgeXPC 39) verifies through `fprintd` and PAM, and a finger enrolled from Linux matches after reboot. Touch ID uses BridgeXPC. The September endpoint 7 silence was a cold-boot precondition (the SMC boot record had not been published), not a service-level silence. With the patched `applesmc` publishing the boot state first, endpoint 7 answers (`6f74efa`). Narrative: [`docs/FINDINGS.md`](docs/FINDINGS.md). Historical scoreboard: [`docs/RESEARCH_MBA91_AKS.md`](docs/RESEARCH_MBA91_AKS.md). Session log: [`docs/research/mba91/`](docs/research/mba91/). Track A authorization: [`docs/LAB_PROTOCOL.md`](docs/LAB_PROTOCOL.md).
 
 ## Normal operation after setup
 
@@ -849,10 +849,21 @@ Any third or ambiguous state remains blocked.
 
 ## Single-identity deletion (experimental)
 
-Single deletion is irreversible in SEP and **its first Linux hardware test has
-not yet been performed.** Back up the private Catacomb, confirm password
-fallback works, and list the current reconciled slots immediately before
-selecting one.
+Single deletion is irreversible in SEP. Back up the private Catacomb,
+confirm password fallback works, and list the current reconciled slots
+immediately before selecting one.
+
+One live delete was confirmed on MacBookAir9,1 with the research probe
+`experiments/mba91/bridge-xpc-delete-d1.py` using wire version 1 (the
+version flag was added in `88c7070`; `DELETE_D2_VERDICT_2026-09-20.md`:
+dispatch 0, identities 3 to 2, survivors exact, one survivor still
+matched, the deleted one no longer matched). The same command with wire
+version 0 was refused with status `0xe00002c2` and the state was
+unchanged (`4582f0c`, `DELETE_D1_VERDICT_2026-09-20.md`). The product
+path `src/t2_identity_delete_bridge.py` still sends version 0, which
+that D1 run showed this build refuses, and that product path has not
+been run live. A later macOS boot that removed a Linux-enrolled second
+identity (`64214c4`, `271d65b`) is an external deletion, not this path.
 
 First run the read-only preflight. It opens a fresh stable Bridge inventory and
 resolves the slot, but creates no mutation journal and sends no delete command:

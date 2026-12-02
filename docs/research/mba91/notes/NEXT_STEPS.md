@@ -72,9 +72,12 @@ question.
 - No second bag, and no copy of `native-501.kb` to `user.kb`.
 - Do not run `warm-bringup-mba91.sh` on this boot. It loads
   `native-501.kb`. The live loader is `t2-keybag-load.service`.
-- `0x40`, sensor reset, `no_catacomb`, and `0x48` cleared identities on
-  this Air in earlier approved runs. Leave them unused while these
-  fingers are the specimen.
+- Sensor reset did not clear `0x42` (two runs). `no_catacomb(0xffffffff)`
+  cleared `0x42` (two runs; the 2026-09-07 note also allows that the
+  failed `0x40` contributed). `0x40` alone returned status 257 and
+  preserved state. `0x48` cleared user 501. Leave all four unused while
+  these fingers are the specimen (`RESET_THEN_LOAD40_2026-09-07.md`,
+  `LOAD_CATACOMB_0x40_2026-09-07.md`, `EMPTY_SEP_HALT_2026-09-25.md`).
 - Opcode 74 is a closed matrix (`SESSION74_VERDICT_2026-09-17.md`).
 - This Air's `fprintd` is verify-only. It cannot enroll.
 - Do not retry unlocking this Mac, or Linux, with identity 2. SEP

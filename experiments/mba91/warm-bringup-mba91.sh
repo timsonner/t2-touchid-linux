@@ -13,8 +13,12 @@
 # Keybag: MBA91 research track uses the Linux-owned durable bag
 # /var/lib/t2-touchid/native-501.kb (SPECIAL=-501). Do NOT copy/rename
 # that bag to user.kb. The installed t2-keybag-load.sh / systemd unit
-# still expect user.kb for macOS-export flows elsewhere — this script
+# still expect user.kb for macOS-export flows elsewhere. This script
 # is the MBA91-specific override.
+#
+# This script targets the superseded native-bag track (2026-09-20 to
+# 2026-09-30). Do not run it while user.kb is the loaded bag
+# (AGENTS.md, EXPORT_RETURN_FINDINGS_2026-10-03.md).
 #
 # Usage (as root, from the repo root):
 #   experiments/mba91/warm-bringup-mba91.sh --check
