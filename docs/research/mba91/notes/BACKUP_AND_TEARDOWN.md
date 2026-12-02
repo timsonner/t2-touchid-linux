@@ -69,6 +69,14 @@ mba91-backup-20260906/
   keybags/t2-keybags.tar.gz
 ```
 
+As-run private mirror that day:
+`$T2_PRIVATE_DIR/t2-keybags/t2-keybags-20260906.tar.gz`
+(`VERIFIED_SESSION_2026-09-06.md`).
+
+`CHECKLIST.md` ejected `"$USB"` after setting that variable to the
+volume path. The as-run block above ejects `"/Volumes/NO NAME"`. Same
+volume when `USB` is that path. This file keeps the as-run line.
+
 ## Teardown / uninstall
 
 Only after USB verify (and Private copies if you want):
@@ -85,6 +93,14 @@ sudo ./uninstall.sh
 
 sudo rm -f /tmp/t2-keybags.tar.gz /private/tmp/t2-keybags.tar.gz
 sudo log config --status   # PRIVATE_DATA should be gone
+```
+
+The as-run block above already comments `--wipe-logs`. The capture-kit
+README also names an optional System plist fallback cleanup, which the
+as-run block does not:
+
+```bash
+sudo rm -f /Library/Preferences/Logging/com.apple.system.logging.plist
 ```
 
 Confirm daemon is gone:

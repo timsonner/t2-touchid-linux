@@ -1,5 +1,7 @@
 # Bridge/Mesa payload decode: GetIdentityRecords (+ neighbors)
 
+Status: live (evidence); the table is docs/OPCODES.md
+
 Mined from MBA91 captures (enroll `2489129E` raw timeline + enrolled reboot
 `28BE7F9F` logstream). os_log truncates long hex with `...`; fields below are
 only what is grounded in logs + known identity metadata.

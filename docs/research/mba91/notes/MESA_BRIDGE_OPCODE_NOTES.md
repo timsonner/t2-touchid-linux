@@ -1,5 +1,7 @@
 # Mesa / BridgeXPC sequence mining (MBA91)
 
+Status: live (evidence); the table is docs/OPCODES.md
+
 > Canonical merged table: [`docs/OPCODES.md`](../../../OPCODES.md).
 > This note is the dated evidence behind it.
 
@@ -226,4 +228,5 @@ Notable tags:
 
 ## Opcode annotations
 
-See [MESA_OPCODE_ANNOTATIONS.md](MESA_OPCODE_ANNOTATIONS.md) for verified call-site mapping and confidence.
+Moved to [MESA_OPCODE_ANNOTATIONS.md](MESA_OPCODE_ANNOTATIONS.md).
+The merged table is [docs/OPCODES.md](../../../OPCODES.md).

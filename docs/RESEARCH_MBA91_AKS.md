@@ -21,6 +21,43 @@ as "Air has no Touch ID."
 | ESP `FDRData` | **N/A** on this Air after wipe: absent; Touch ID still worked |
 | Raw SEP mailbox first transaction | **Answered** by the publication, not by os_log. See the resolution section below. |
 
+## Resolution (2026-09-26)
+
+`6f74efa` added `packaging/applesmc-t2-sep-boot/`. Cold Linux boots left
+SMC `EFMV` at the `0xfe` sentinel and endpoint 7 silent. The publication
+returned `response-received:1` for bridgeOS `23.16.16068.0.0,0`, epoch
+1.0, and the following capabilities read returned `0x2` (that README,
+and the 2026-09-26 standing block in `NEXT_STEPS.md`). The same boot
+created and reloaded a Linux bag (operation `0x01` version 5, export,
+reload, `set-system-keybag` onto `-501`, all status 0). Later,
+`t2-keybag-load.service` loads the macOS-export bag through the
+transport. `INVENTORY_RO_501_20260930-174149_PUBLIC_SUMMARY.md` and
+`tools/AGENT_STATUS_2026-09-30.md` record `/dev/t2-aks` present with
+`t2_sep_transport` plus the patched `applesmc`.
+
+That answers the open item "raw SEP mailbox first transaction." It does
+not show that every historical scoreboard attempt would now succeed.
+
+## Handoff for other agents (historical)
+
+Machine for this scoreboard: MacBookAir9,1, bridgeOS `23.16.16068` /
+`23P6068`, SEP PCI `106b:1802`. Track A scope is
+[`LAB_PROTOCOL.md`](LAB_PROTOCOL.md). Air Touch ID via BridgeXPC is a
+separate result (`FINDINGS.md`).
+
+What another agent can reuse from the September handoff
+(`HANDOFF_MBA91_AKS.md`, kept as a pointer):
+
+1. Do not burn the same AKS wire and ABI matrix on this Air without a new lever.
+2. The handoff's own takeaway was: the silence is service-level, not a dead SEP mailbox, because ACM proves the transport. The scoreboard conclusion below says the opposite about the service traffic: no mailbox reply and no OOL DMA write. A later note disagrees with both "fully silent" readings: on 2026-09-13, with the minimal warm module, `load-keybag`, `set-system-keybag`, and password unlock returned status 0, while the `0x19` device-state canary and the capabilities query still timed out (`NEXT_STEPS.md`, the paragraph that calls endpoint 7 selective). The 2026-09-26 publication is the live resolution above. All three statements are kept. They conflict.
+3. The lab header path was ruled out against the bent codec (bent exact wires still timed out).
+4. macOS os_log / Mesa / BridgeXPC cold-boot, enroll, and unlock capture is done (2026-09-06). It is not raw mailbox OOL bytes.
+5. Do not invent SBIO app or xART payloads. EP8 already NACKs SET_OOL.
+6. Suggested reuse: cite the Air / `23.16.16068` negative matrix in compatibility notes, reuse the `aks_lab` / `t2-sep-lab` idea for other silent-endpoint bring-up, and cross-check the bent MacBook Pro startCPU and MSI path. The scoreboard already says that path was aligned and AppleKeyStore still diverged on this Air.
+7. Capture kit: `tools/macos/capture-kit/`. ESP `FDRData` was absent after wipe and is not required here. Lane B ordering is `CATACOMB_BRIDGE_SEQUENCE.md`.
+
+No keybags, Catacomb archives, or host sudoers helpers are in git.
+
 ## Hardware / software
 
 | Item | Value |

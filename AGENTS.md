@@ -1,19 +1,14 @@
 # Agent entry
 
-Start here, then follow one path. Current narrative:
-[`docs/FINDINGS.md`](docs/FINDINGS.md). Map: [`docs/README.md`](docs/README.md).
-
-| Need | Read |
-| --- | --- |
-| What is proven | [`docs/FINDINGS.md`](docs/FINDINGS.md) |
-| Operator standing on this Air | [`docs/research/mba91/notes/NEXT_STEPS.md`](docs/research/mba91/notes/NEXT_STEPS.md) |
-| Tests | [`docs/TESTING.md`](docs/TESTING.md) |
-| Enrollment protocol ledger | [`enrollment_research/PROTOCOL_LEDGER.md`](enrollment_research/PROTOCOL_LEDGER.md) |
-| Lab authorization | [`docs/LAB_PROTOCOL.md`](docs/LAB_PROTOCOL.md) |
-| EP7 scoreboard (history, superseded) | [`docs/RESEARCH_MBA91_AKS.md`](docs/RESEARCH_MBA91_AKS.md) |
+Start here. Map: [`docs/README.md`](docs/README.md).
+What is proven: [`docs/FINDINGS.md`](docs/FINDINGS.md).
+Where things stand: [`docs/research/mba91/STANDING.md`](docs/research/mba91/STANDING.md).
+Tests: [`docs/TESTING.md`](docs/TESTING.md).
 
 Dated MBA91 notes under `docs/research/mba91/notes/` are the evidence
-log. `docs/FINDINGS.md` is the live story.
+log. `docs/FINDINGS.md` is the live story. The endpoint 7 scoreboard
+is history, superseded for the live state (`6f74efa`):
+[`docs/RESEARCH_MBA91_AKS.md`](docs/RESEARCH_MBA91_AKS.md).
 
 ## This Air (MacBookAir9,1)
 

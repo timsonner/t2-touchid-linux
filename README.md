@@ -74,8 +74,7 @@ mutation commands are separate root-only, journaled brokers.
 | [`docs/README.md`](docs/README.md) | Map of all docs |
 | [`docs/FINDINGS.md`](docs/FINDINGS.md) | What is proven, what is not |
 | [`docs/TESTING.md`](docs/TESTING.md) | Unit tests, CI, live hardware |
-| [`AGENTS.md`](AGENTS.md) | Entry point for future agents |
-| [`docs/research/mba91/notes/NEXT_STEPS.md`](docs/research/mba91/notes/NEXT_STEPS.md) | Operator standing on the Air |
+| [`docs/research/mba91/STANDING.md`](docs/research/mba91/STANDING.md) | Where things stand on MacBookAir9,1 |
 
 ## Related research (MacBookAir9,1)
 

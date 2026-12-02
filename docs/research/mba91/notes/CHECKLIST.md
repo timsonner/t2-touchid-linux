@@ -47,28 +47,8 @@ Never commit raw logs / FDR / keybags / catacomb.
 
 ## Backup + teardown (verified)
 
-Full write-up: [BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md).
-
-```bash
-# after enroll+unlock, with USB mounted e.g. "/Volumes/NO NAME"
-USB="/Volumes/NO NAME"
-DEST="$USB/mba91-backup-$(date +%Y%m%d)"
-CAT="/Library/Catacomb/<HW_UUID>"
-mkdir -p "$DEST/t2-aks-capture" "$DEST/catacomb" "$DEST/keybags"
-rsync -a $T2_PRIVATE_DIR/t2-aks-capture/ "$DEST/t2-aks-capture/"
-rsync -a "$CAT/" "$DEST/catacomb/<HW_UUID>/"
-
-# keybags: script may write /private/tmp/t2-keybags.tar.gz
-cd /tmp && curl -fsSL -o macos-export-keybags.sh \
-  https://raw.githubusercontent.com/timsonner/t2-touchid-linux/research/mba91-aks-ep7/tools/macos/macos-export-keybags.sh
-chmod +x macos-export-keybags.sh
-sudo ./macos-export-keybags.sh "$DEST/keybags"
-sudo cp -p /private/tmp/t2-keybags.tar.gz "$DEST/keybags/t2-keybags.tar.gz"
-sudo chown "$(whoami)" "$DEST/keybags/t2-keybags.tar.gz"
-chmod 600 "$DEST/keybags/t2-keybags.tar.gz"
-
-diskutil eject "$USB"
-cd "${KIT:-$HOME/Downloads/capture-kit}" && sudo ./uninstall.sh
-# Device Management → remove private-data profile
-sudo rm -f /tmp/t2-keybags.tar.gz /private/tmp/t2-keybags.tar.gz
-```
+Moved to [BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md). That file is
+the as-run procedure, including the optional private mirror and the
+verify step. This checklist keeps the capture commands above and the
+"Never use" warnings. The checklist used to eject `"$USB"`; the as-run
+file ejects `"/Volumes/NO NAME"`.

@@ -1,5 +1,7 @@
 # MBA91 Mesa opcodes ↔ bent `biometric-command` codecs
 
+Status: live (evidence); the table is docs/OPCODES.md
+
 > Canonical merged table: [`docs/OPCODES.md`](../../../OPCODES.md).
 > This note is the dated evidence behind it.
 

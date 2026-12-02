@@ -86,11 +86,6 @@ See [MESA_OPCODE_ANNOTATIONS.md](MESA_OPCODE_ANNOTATIONS.md) for verified call-s
 
 ## USB backup + teardown (same session)
 
-Backed up to `/Volumes/NO NAME/mba91-backup-20260906/`:
-
-- `t2-aks-capture/` (cold-boot stream, logshow backfill, notes)
-- `catacomb/<HW_UUID>/`
-- `keybags/t2-keybags.tar.gz` (export wrote `/private/tmp/` first; copied to USB)
-- Private mirror: `$T2_PRIVATE_DIR/t2-keybags/t2-keybags-20260906.tar.gz`
-
-Procedure: [BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md).
+Backed up to `/Volumes/NO NAME/mba91-backup-20260906/`. The file list,
+the private mirror, and the commands are in
+[BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md).

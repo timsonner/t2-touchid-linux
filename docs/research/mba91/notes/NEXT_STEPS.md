@@ -580,31 +580,6 @@ EP7 AKS stays muted (separate transport dead-end); fingerprint path is BridgeXPC
 
 ## Doc index
 
-| Note | Topic |
-| --- | --- |
-| `MACOS_IDENTITY2_LINUX_HANDOFF_2026-10-04.md` | Confirm Linux still restores identity 2 after the macOS boot delete |
-| `MACOS_IDENTITY2_UNLOCK_2026-10-04.md` | macOS boot deleted the Linux SEP identity; unlock is Finger 1 |
-| `GENERIC_STATE_LINUX_PATCH_2026-10-04.md` | Linux client teaches 60/61 and the six remaining finishes |
-| `LINUX_ENROLL_IDENTITY_2026-10-03.md` | Linux enroll saved a second uid-501 identity; E4 and verify-match done |
-| `STATUS80_LINUX_HANDOFF_2026-10-03.md` | Linux patch for status 80, then one enroll |
-| `BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md` | How the 24G830 status arms were read |
-| `GENERIC_STATE_SELECTORS_2026-10-03.md` | Eight fail-closed ordinals: finish reasons, or `changeState:` |
-| `STATUS80_SELECTOR_2026-10-03.md` | Status 80 calls `operationEndsWithReason:` 2, state 4 |
-| `STATUS80_HANDOFF_2026-10-03.md` | Linux enroll froze on BKOperation status 80 |
-| `EXPORT_RETURN_FINDINGS_2026-10-03.md` | macOS `user.kb` and Catacomb return |
-| `WARM_IDENTITY_AB_2026-09-07.md` | smoke + warm |
-| `WARM_CATACOMB_PROBES_2026-09-07.md` | store API split |
-| `COLD_*_AB_2026-09-07.md` | preserve ladder |
-| `LOAD_CATACOMB_0x40_2026-09-07.md` | no-reset 257 |
-| `RESET_THEN_LOAD40_2026-09-07.md` | reset + still 257 |
-| `MESA_BENT_OPCODE_CROSSWALK.md` | opcodes |
-| `ACCESSORY_0x54_NOTES.md` | accessoryInfo / all-zero reply |
-| `ACCESSORY_MACOS_CONTRAST_2026-09-07.md` | Sequoia cacheAccessories → loadCatacomb |
-| `ACCESSORY_PRIVATE_OPCODES_2026-09-07.md` | private 82→84; 84 all-zero on macOS |
-| `HOST_PARITY_CANARIES_2026-09-07.md` | Omarchy ready/prov5/cal-present |
-| `LOAD40_HOST_PARITY_2026-09-07.md` | preflight OK, 0x40 still 257 |
-| `MSR_CAL_LOAD_MAP_2026-09-07.md` | FDR method 11 + Mesa 0x20 map |
-| `MSR_CAL_SEQUOIA_CONFIRM_2026-09-07.md` | calBLOBSource 0 vs 3; no captured 32 |
-| `LOAD_CAL_0x20_2026-09-07.md` | 0x20 OK; 0x40 still 257 |
-| `LOAD40_ENVELOPE_MAP_2026-09-07.md` | Common load A vs Mesa 0x40 B |
-| `PARKED_2026-09-08.md` | authorization record; forks unblocked |
+Moved to the generated note index: [INDEX.md](INDEX.md). The 27 note
+names this table used to list are in that index (the `COLD_*` row is
+the two cold A/B notes).

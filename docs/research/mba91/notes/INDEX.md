@@ -123,12 +123,12 @@ A dash means the note predates the convention, not that it is current.
 | - | [BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md) | MBA91 backup + teardown (verified 2026-09-06) | - |
 | - | [BRIDGEXPC_CAPTURE.md](BRIDGEXPC_CAPTURE.md) | MBA91 BridgeXPC `en3` capture (Private) | - |
 | - | [BRIDGEXPC_PATH.md](BRIDGEXPC_PATH.md) | BridgeXPC biometric path (MBA91 exploration map) | - |
-| - | [BRIDGE_GETIDENTITY_DECODE.md](BRIDGE_GETIDENTITY_DECODE.md) | Bridge/Mesa payload decode: GetIdentityRecords (+ neighbors) | - |
+| - | [BRIDGE_GETIDENTITY_DECODE.md](BRIDGE_GETIDENTITY_DECODE.md) | Bridge/Mesa payload decode: GetIdentityRecords (+ neighbors) | live (evidence); the table is docs/OPCODES.md |
 | - | [CATACOMB_BRIDGE_SEQUENCE.md](CATACOMB_BRIDGE_SEQUENCE.md) | MBA91 catacomb + Bridge/Mesa sequence (mined 2026-09-06 capture) | - |
 | - | [CATACOMB_ONDISK.md](CATACOMB_ONDISK.md) | Catacomb on-disk layout (MBA91, public-safe) | - |
 | - | [CHECKLIST.md](CHECKLIST.md) | MBA91 AKS capture - command checklist | - |
 | - | [EP7_FROM_MACOS_NOTES.md](EP7_FROM_MACOS_NOTES.md) | Can we wake Linux EP7 from macOS? (MBA91 notes) | - |
 | - | [MATCH74_CREDENTIAL_IN_PAYLOAD_DESIGN.md](MATCH74_CREDENTIAL_IN_PAYLOAD_DESIGN.md) | 74 credential-in-payload - design only (no code, no live dispatch) | **review-only design**. Nothing here has been built or sent. Any |
-| - | [MESA_BENT_OPCODE_CROSSWALK.md](MESA_BENT_OPCODE_CROSSWALK.md) | MBA91 Mesa opcodes ↔ bent `biometric-command` codecs | - |
-| - | [MESA_BRIDGE_OPCODE_NOTES.md](MESA_BRIDGE_OPCODE_NOTES.md) | Mesa / BridgeXPC sequence mining (MBA91) | - |
-| - | [MESA_OPCODE_ANNOTATIONS.md](MESA_OPCODE_ANNOTATIONS.md) | Mesa `performCommand` opcode annotations (MBA91) | - |
+| - | [MESA_BENT_OPCODE_CROSSWALK.md](MESA_BENT_OPCODE_CROSSWALK.md) | MBA91 Mesa opcodes ↔ bent `biometric-command` codecs | live (evidence); the table is docs/OPCODES.md |
+| - | [MESA_BRIDGE_OPCODE_NOTES.md](MESA_BRIDGE_OPCODE_NOTES.md) | Mesa / BridgeXPC sequence mining (MBA91) | live (evidence); the table is docs/OPCODES.md |
+| - | [MESA_OPCODE_ANNOTATIONS.md](MESA_OPCODE_ANNOTATIONS.md) | Mesa `performCommand` opcode annotations (MBA91) | live (evidence); the table is docs/OPCODES.md |
