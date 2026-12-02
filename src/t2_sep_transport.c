@@ -5,7 +5,12 @@
  * The default mode maps BAR4 and reports status only.  Setting register_ool=1
  * explicitly enables bus mastering, allocates the two 16 KiB AppleKeyStore
  * endpoint-7 buffers, and registers them through SEP endpoint 0.  It does not
- * issue an AppleKeyStore operation.
+ * issue an AppleKeyStore operation.  Research parameters are opt-in and
+ * default off: aks_cap_zero_time, aks_cap_trace, aks_cap_accept_any_ep7,
+ * aks_cap_timeout_sec (0 selects the stock timeout), aks_cap_variant,
+ * aks_ool_dma32, aks_msi, aks_start_cpu, aks_ep0_nop, aks_discover,
+ * aks_discover_ms (10000, unused while aks_discover is off),
+ * aks_acm_canary, aks_device_state_canary, and aks_lab.
  */
 
 #include <linux/atomic.h>
@@ -134,26 +139,26 @@ module_param(probe_capabilities, bool, 0400);
 MODULE_PARM_DESC(probe_capabilities,
 	"Issue one read-only AppleKeyStore capability query (default: false)");
 
-/* research/mba91-aks-ep7: MacBookAir9,1 EP7 bring-up knobs (defaults on). */
-static bool aks_cap_zero_time = true;
+/* research/mba91-aks-ep7: MacBookAir9,1 EP7 bring-up knobs (defaults off). */
+static bool aks_cap_zero_time;
 module_param(aks_cap_zero_time, bool, 0400);
 MODULE_PARM_DESC(aks_cap_zero_time,
-	"Stamp usec_time=0 on the capability request (research default: true)");
+	"Stamp usec_time=0 on the capability request (research; default: false)");
 
-static bool aks_cap_trace = true;
+static bool aks_cap_trace;
 module_param(aks_cap_trace, bool, 0400);
 MODULE_PARM_DESC(aks_cap_trace,
-	"Log non-secret mailbox words/status around capability probe (research default: true)");
+	"Log non-secret mailbox words/status around capability probe (research; default: false)");
 
-static bool aks_cap_accept_any_ep7 = true;
+static bool aks_cap_accept_any_ep7;
 module_param(aks_cap_accept_any_ep7, bool, 0400);
 MODULE_PARM_DESC(aks_cap_accept_any_ep7,
-	"Accept any endpoint-7 mailbox reply during capability probe (research default: true)");
+	"Accept any endpoint-7 mailbox reply during capability probe (research; default: false)");
 
-static uint aks_cap_timeout_sec = 30;
+static uint aks_cap_timeout_sec;
 module_param(aks_cap_timeout_sec, uint, 0400);
 MODULE_PARM_DESC(aks_cap_timeout_sec,
-	"Mailbox wait seconds for capability probe only (research default: 30)");
+	"Mailbox wait seconds for capability probe only (research; default: 0, stock timeout)");
 
 /* Research ABI matrix for Air EP7 silence (aks_cap_variant):
  * 0 = stock V1 selector=1 len=0x5c (baseline)
@@ -170,50 +175,50 @@ module_param(aks_cap_variant, uint, 0400);
 MODULE_PARM_DESC(aks_cap_variant,
 	"Research capability ABI variant 0..6 (default: 0)");
 
-static bool aks_ool_dma32 = true;
+static bool aks_ool_dma32;
 module_param(aks_ool_dma32, bool, 0400);
 MODULE_PARM_DESC(aks_ool_dma32,
-	"Force 32-bit coherent OOL buffers (research default: true; Air DMA hypothesis)");
+	"Force 32-bit coherent OOL buffers (research; default: false; Air DMA hypothesis)");
 
-static bool aks_msi = true;
+static bool aks_msi;
 module_param(aks_msi, bool, 0400);
 MODULE_PARM_DESC(aks_msi,
-	"Allocate Apple's two SEP MSI vectors before start/OOL (research default: true)");
+	"Allocate Apple's two SEP MSI vectors before start/OOL (research; default: false)");
 
-static bool aks_start_cpu = true;
+static bool aks_start_cpu;
 module_param(aks_start_cpu, bool, 0400);
 MODULE_PARM_DESC(aks_start_cpu,
-	"Issue Apple _startCPUGated MMIO sequence before OOL (research default: true)");
+	"Issue Apple _startCPUGated MMIO sequence before OOL (research; default: false)");
 
-static bool aks_ep0_nop = true;
+static bool aks_ep0_nop;
 module_param(aks_ep0_nop, bool, 0400);
 MODULE_PARM_DESC(aks_ep0_nop,
-	"Send one EP0 control NOP and wait for reply after start (research default: true)");
+	"Send one EP0 control NOP and wait for reply after start (research; default: false)");
 
-static bool aks_discover = true;
+static bool aks_discover;
 module_param(aks_discover, bool, 0400);
 MODULE_PARM_DESC(aks_discover,
-	"Passive inbox listen for 0xfd/other ads (research default: true)");
+	"Passive inbox listen for 0xfd/other ads (research; default: false)");
 
 static uint aks_discover_ms = 10000;
 module_param(aks_discover_ms, uint, 0400);
 MODULE_PARM_DESC(aks_discover_ms,
 	"Passive discovery listen window in ms (research default: 10000)");
 
-static bool aks_acm_canary = true;
+static bool aks_acm_canary;
 module_param(aks_acm_canary, bool, 0400);
 MODULE_PARM_DESC(aks_acm_canary,
-	"Register EP10 OOL and send ACM SCRD init as non-AKS canary (research default: true)");
+	"Register EP10 OOL and send ACM SCRD init as non-AKS canary (research; default: false)");
 
-static bool aks_device_state_canary = true;
+static bool aks_device_state_canary;
 module_param(aks_device_state_canary, bool, 0400);
 MODULE_PARM_DESC(aks_device_state_canary,
-	"Send AKS get_device_state (0x19) before capabilities as EP7 canary (research default: true)");
+	"Send AKS get_device_state (0x19) before capabilities as EP7 canary (research; default: false)");
 
-static bool aks_lab = true;
+static bool aks_lab;
 module_param(aks_lab, bool, 0400);
 MODULE_PARM_DESC(aks_lab,
-	"Register research /dev/t2-sep-lab even if capability probe fails (research default: true)");
+	"Register research /dev/t2-sep-lab even if capability probe fails (research; default: false)");
 
 static bool register_acm;
 module_param(register_acm, bool, 0400);
@@ -1935,7 +1940,104 @@ static const struct file_operations t2_acm_fops = {
 	.compat_ioctl = compat_ptr_ioctl,
 };
 
-static int t2_aks_probe_capabilities(struct t2_sep_transport *sep)
+/*
+ * Upstream capability probe.  Used when no research capability parameter
+ * is set (aks_cap_variant == 0 and aks_cap_trace, aks_cap_accept_any_ep7,
+ * aks_cap_timeout_sec, and aks_cap_zero_time are all off).  The body matches
+ * upstream main.  Research frames and the traced wait stay in
+ * t2_aks_probe_capabilities_research.
+ */
+static int t2_aks_probe_capabilities_stock(struct t2_sep_transport *sep)
+{
+	struct t2_aks_header_v1 *header;
+	struct t2_sep_message request = { };
+	struct t2_sep_message reply;
+	u8 *payload;
+	u16 reply_length;
+	u8 transaction = 1;
+	unsigned int skipped = 0;
+	int ret;
+
+	memset(sep->ool_in, 0, T2_SEP_OOL_SIZE);
+	memset(sep->ool_out, 0, T2_SEP_OOL_SIZE);
+	put_unaligned_le32(T2_SEP_AKS_HEADER_V1_SIZE, sep->ool_in);
+	header = sep->ool_in + sizeof(__le32);
+	header->version = cpu_to_le32(T2_SEP_AKS_HEADER_V1);
+	header->usec_time = cpu_to_le64(ktime_get_boottime_ns() /
+					   NSEC_PER_USEC);
+
+	/* Request payload: result=0, selector=1, empty input blob. */
+	payload = sep->ool_in + T2_SEP_AKS_V1_WIRE_SIZE;
+	put_unaligned_le32(0, payload);
+	put_unaligned_le64(1, payload + sizeof(__le32));
+	put_unaligned_le32(0, payload + sizeof(__le32) + sizeof(__le64));
+	ret = t2_aks_digest(sep->ool_in, T2_SEP_AKS_CAP_REQ_SIZE);
+	if (ret)
+		return ret;
+
+	/* EP7 descriptor: endpoint, operation, transaction, OOL length at +6. */
+	request.word[0] = T2_SEP_AKS_ENDPOINT |
+		(T2_SEP_AKS_GET_CAPABILITIES << 8) | (transaction << 16);
+	request.word[1] = T2_SEP_AKS_CAP_REQ_SIZE << 16;
+	ret = t2_sep_send(sep, &request);
+	if (ret)
+		return ret;
+
+	for (;;) {
+		ret = t2_sep_receive(sep, &reply);
+		if (ret)
+			return ret;
+		if ((reply.word[0] & 0xff) == T2_SEP_AKS_ENDPOINT &&
+		    (((reply.word[0] >> 8) & 0x7f) ==
+		     T2_SEP_AKS_GET_CAPABILITIES) &&
+		    ((reply.word[0] >> 16) & 0xff) == transaction)
+			break;
+		if (++skipped == 32)
+			return -EOVERFLOW;
+	}
+
+	reply_length = reply.word[1] >> 16;
+	if (reply_length < T2_SEP_AKS_V1_WIRE_SIZE ||
+	    reply_length > T2_SEP_OOL_SIZE)
+		return -EPROTO;
+	if (get_unaligned_le32(sep->ool_out) != T2_SEP_AKS_HEADER_V1_SIZE ||
+	    get_unaligned_le32(sep->ool_out + sizeof(__le32) + 0x10) !=
+	    T2_SEP_AKS_HEADER_V1)
+		return -EPROTO;
+
+	/* Recompute in a scratch copy so malformed replies never look valid. */
+	{
+		u8 expected[16];
+
+		memcpy(expected, sep->ool_out + sizeof(__le32), sizeof(expected));
+		memset(sep->ool_out + sizeof(__le32), 0, sizeof(expected));
+		ret = t2_aks_digest(sep->ool_out, reply_length);
+		if (!ret && memcmp(expected,
+				sep->ool_out + sizeof(__le32), sizeof(expected)))
+			ret = -EBADMSG;
+		memzero_explicit(expected, sizeof(expected));
+	}
+	if (ret)
+		return ret;
+	if (reply_length < T2_SEP_AKS_CAP_REQ_SIZE)
+		return -EPROTO;
+	payload = sep->ool_out + T2_SEP_AKS_V1_WIRE_SIZE;
+	if (get_unaligned_le32(payload)) {
+		dev_warn(&sep->pdev->dev,
+			 "AppleKeyStore capability query returned status %#x\n",
+			 get_unaligned_le32(payload));
+		return -EREMOTEIO;
+	}
+
+	dev_info(&sep->pdev->dev,
+		 "AppleKeyStore capability reply passed integrity check: value=%#llx length=%u\n",
+		 (unsigned long long)get_unaligned_le64(payload + sizeof(__le32)),
+		 reply_length);
+	return 0;
+}
+
+
+static int t2_aks_probe_capabilities_research(struct t2_sep_transport *sep)
 {
 	struct t2_aks_header_v1 *header;
 	struct t2_sep_message request = { };
@@ -2207,6 +2309,21 @@ got_reply:
 	return 0;
 }
 
+
+static bool t2_aks_cap_use_stock(void)
+{
+	return aks_cap_variant == 0 && !aks_cap_trace &&
+	       !aks_cap_accept_any_ep7 && !aks_cap_timeout_sec &&
+	       !aks_cap_zero_time;
+}
+
+static int t2_aks_probe_capabilities(struct t2_sep_transport *sep)
+{
+	if (t2_aks_cap_use_stock())
+		return t2_aks_probe_capabilities_stock(sep);
+	return t2_aks_probe_capabilities_research(sep);
+}
+
 static void t2_sep_free_ool(struct t2_sep_transport *sep)
 {
 	if (sep->acm_ool_out)
@@ -2258,7 +2375,8 @@ static int t2_sep_probe(struct pci_dev *pdev,
 	dev_info(&pdev->dev, "mailbox inbox=%#x empty=%u outbox=%#x full=%u\n",
 		 inbox, !!(inbox & T2_SEP_INBOX_EMPTY),
 		 outbox, !!(outbox & T2_SEP_OUTBOX_FULL));
-	t2_sep_log_cpu_controls(sep, "probe-entry");
+	if (aks_cap_trace)
+		t2_sep_log_cpu_controls(sep, "probe-entry");
 
 	if (aks_msi) {
 		ret = t2_sep_setup_msi(sep);
@@ -2425,13 +2543,16 @@ static int t2_sep_probe(struct pci_dev *pdev,
 			if (ret) {
 				/*
 				 * DMA registrations stay pinned.  Do not expose
-				 * /dev/t2-aks (whitelist path) after a failed
-				 * negotiation, but continue so research lab can
-				 * still iterate mailbox/OOL probes in-session.
+				 * /dev/t2-aks after a failed negotiation.  With
+				 * aks_lab off, return here the way the stock probe
+				 * does.  With aks_lab on, continue so the research
+				 * lab device can still iterate mailbox probes.
 				 */
 				dev_err(&pdev->dev,
 					"AppleKeyStore capability negotiation failed: %d; /dev/t2-aks disabled until reboot\n",
 					ret);
+				if (!aks_lab)
+					return 0;
 				caps_ok = false;
 			} else {
 				sep->next_transaction = 1;

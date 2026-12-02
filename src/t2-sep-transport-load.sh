@@ -28,9 +28,13 @@ fi
 # MacBookAir9,1 survives only the pinned warm set. A capability probe is not
 # part of that set: failure pins DMA and leaves /dev/t2-aks disabled until
 # reboot. Other machines still negotiate before the first keybag exchange.
+# Research parameters default off, so the warm modprobe lists every one
+# this machine needs.
 mba91_warm_sep=$(sed -n 's/^T2_TOUCHID_MBA91_WARM_SEP=//p' /etc/t2-touchid.conf 2>/dev/null | tail -n 1)
 if [[ $mba91_warm_sep == 1 ]]; then
-  /usr/bin/modprobe "$module" register_ool=1 register_acm=1 \
+  /usr/bin/modprobe "$module" \
+    register_ool=1 register_acm=1 aks_msi=1 aks_ool_dma32=1 \
+    aks_acm_canary=1 aks_lab=1 aks_cap_trace=1 \
     aks_start_cpu=0 aks_ep0_nop=0 aks_discover=0 aks_device_state_canary=0
 else
   # Pass probe_capabilities explicitly: modprobe.d must stay observation-only by

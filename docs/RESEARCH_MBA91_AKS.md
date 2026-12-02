@@ -137,24 +137,28 @@ finger. See [`FINDINGS.md`](FINDINGS.md).
 
 ## Research module parameters (this branch)
 
-Defaults are research-oriented (on). Do not ship these as upstream defaults.
+These knobs were added for MacBookAir9,1 endpoint 7 bring-up. They
+defaulted on while that work was in progress. Since A6 they default off.
+Do not ship the on values as upstream defaults.
+`T2_TOUCHID_MBA91_WARM_SEP=1` writes the MBA91 profile column.
+`probe_capabilities` is not part of that profile.
 
-| Param | Default | Meaning |
-| --- | --- | --- |
-| `aks_cap_zero_time` | true | Stamp `usec_time=0` on capability |
-| `aks_cap_trace` | true | Log non-secret mailbox / DMA / status |
-| `aks_cap_accept_any_ep7` | true | Accept mismatched EP7 replies |
-| `aks_cap_timeout_sec` | 30 | Capability mailbox wait |
-| `aks_ool_dma32` | true | Force 32-bit coherent OOL |
-| `aks_cap_variant` | 0 | 0 stock; 1–5 framing A/B; 6 bent-compat |
-| `aks_msi` | true | 2× MSI before start/OOL |
-| `aks_start_cpu` | true | Apple `_startCPUGated` |
-| `aks_ep0_nop` | true | EP0 NOP (tag `0xfe`) after start |
-| `aks_discover` | true | Passive inbox listen for ads |
-| `aks_discover_ms` | 10000 | Listen window; phases `pre-ool` and `post-acm` |
-| `aks_acm_canary` | true | EP10 OOL + SCRD init canary |
-| `aks_device_state_canary` | true | AKS `0x19` before capabilities |
-| `aks_lab` | true | Register `/dev/t2-sep-lab` even if capability fails |
+| Param | Default | MBA91 profile | Meaning |
+| --- | --- | --- | --- |
+| `aks_cap_zero_time` | off (since A6) | omitted | Stamp `usec_time=0` on capability |
+| `aks_cap_trace` | off (since A6) | on | Log non-secret mailbox / DMA / status |
+| `aks_cap_accept_any_ep7` | off (since A6) | omitted | Accept mismatched EP7 replies |
+| `aks_cap_timeout_sec` | off (since A6); 0 uses the stock timeout | omitted | Capability mailbox wait |
+| `aks_ool_dma32` | off (since A6) | on | Force 32-bit coherent OOL |
+| `aks_cap_variant` | 0 (unchanged) | omitted | 0 stock; 1-5 framing A/B; 6 bent-compat |
+| `aks_msi` | off (since A6) | on | 2x MSI before start/OOL |
+| `aks_start_cpu` | off (since A6) | off | Apple `_startCPUGated` |
+| `aks_ep0_nop` | off (since A6) | off | EP0 NOP (tag `0xfe`) after start |
+| `aks_discover` | off (since A6) | off | Passive inbox listen for ads |
+| `aks_discover_ms` | 10000 (unchanged; inert while discover is off) | omitted | Listen window; phases `pre-ool` and `post-acm` |
+| `aks_acm_canary` | off (since A6) | on | EP10 OOL + SCRD init canary |
+| `aks_device_state_canary` | off (since A6) | off | AKS `0x19` before capabilities |
+| `aks_lab` | off (since A6) | on | Register `/dev/t2-sep-lab` even if capability fails |
 
 ## In-session lab
 

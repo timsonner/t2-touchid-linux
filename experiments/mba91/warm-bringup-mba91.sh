@@ -4,11 +4,11 @@
 #
 # Re-establishes the warm SEP session after a reboot with the ONLY
 # module parameter set proven to survive warm SEP on this Air:
-#   register_ool=1 register_acm=1 aks_start_cpu=0 aks_ep0_nop=0
-#   aks_discover=0 aks_device_state_canary=0
-# Default params kill the machine (journal-proven 2/2) — this script
-# accepts NO parameter overrides by design. Any new set is a new
-# staged experiment with its own verdict note, never a flag tweak here.
+#   register_ool=1 register_acm=1 aks_msi=1 aks_ool_dma32=1 aks_acm_canary=1 aks_lab=1 aks_cap_trace=1 aks_start_cpu=0 aks_ep0_nop=0 aks_discover=0 aks_device_state_canary=0
+# Research parameters default off in the module, so every one this
+# machine needs is listed above. This script accepts NO parameter
+# overrides by design. Any new set is a new staged experiment with
+# its own verdict note, never a flag tweak here.
 #
 # Keybag: MBA91 research track uses the Linux-owned durable bag
 # /var/lib/t2-touchid/native-501.kb (SPECIAL=-501). Do NOT copy/rename
@@ -76,9 +76,10 @@ case $mode in
   --bring-up)
     [[ -d /sys/module/t2_sep_transport ]] \
       && fail "module already loaded; reboot before replacing it"
-    # Pinned set — the only warm-surviving configuration. No overrides.
+    # Pinned set. The only warm-surviving configuration. No overrides.
     insmod "$KO" \
-      register_ool=1 register_acm=1 \
+      register_ool=1 register_acm=1 aks_msi=1 aks_ool_dma32=1 \
+      aks_acm_canary=1 aks_lab=1 aks_cap_trace=1 \
       aks_start_cpu=0 aks_ep0_nop=0 aks_discover=0 \
       aks_device_state_canary=0
     echo "insmod ok, waiting past the 9 s death mark..."

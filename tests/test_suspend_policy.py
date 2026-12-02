@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 import tempfile
 import unittest
@@ -102,21 +103,29 @@ class SuspendPolicyTests(unittest.TestCase):
     def test_installer_negotiates_applekeystore_before_keybag_loading(self):
         installer = (ROOT / "install.sh").read_text(encoding="utf-8")
         loader = (ROOT / "src/t2-sep-transport-load.sh").read_text(encoding="utf-8")
-        # Non-Air installs still negotiate from the service load. The Air
-        # flag selects the warm set and does not send that probe.
-        self.assertIn(
+        profile = (
+            "register_ool=1 register_acm=1 aks_msi=1 aks_ool_dma32=1 "
+            "aks_acm_canary=1 aks_lab=1 aks_cap_trace=1 aks_start_cpu=0 "
+            "aks_ep0_nop=0 aks_discover=0 aks_device_state_canary=0"
+        )
+        # Non-Air installs stay observation-only in modprobe.d. The service
+        # loader still negotiates. The Air flag writes the explicit warm set.
+        self.assertNotIn(
             "options t2_sep_transport register_ool=1 probe_capabilities=1",
             installer,
         )
         self.assertIn(
-            "options t2_sep_transport register_ool=1 register_acm=1 aks_start_cpu=0 aks_ep0_nop=0 aks_discover=0 aks_device_state_canary=0",
+            "module_options='# observation-only by default; "
+            "t2-sep-transport-load passes register_ool=1 explicitly'",
             installer,
         )
-        self.assertIn("register_ool=1 probe_capabilities=1", loader)
+        self.assertIn("options t2_sep_transport " + profile, installer)
         self.assertIn(
-            "aks_start_cpu=0 aks_ep0_nop=0 aks_discover=0 aks_device_state_canary=0",
+            '/usr/bin/modprobe "$module" register_ool=1 probe_capabilities=1',
             loader,
         )
+        collapsed = re.sub(r"\s+", " ", loader.replace("\\\n", " "))
+        self.assertIn(profile, collapsed)
         self.assertIn("options applesmc t2_sep_boot_state=1", installer)
 
 

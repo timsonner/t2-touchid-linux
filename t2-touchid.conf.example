@@ -12,6 +12,10 @@ T2_TOUCHID_ENROLLED_FINGER=right-index-finger
 T2_TOUCHID_AUTO_SYNC_ADAPTIVE=0
 # Research-only endpoint-10 registration. It does not enable enrollment.
 T2_TOUCHID_ENABLE_ACM_RESEARCH=0
+# MacBookAir9,1 opt-in. It selects the module parameter profile and
+# installs the patched applesmc and the verify-only daemon drop-in.
+# All other machines leave it 0.
+T2_TOUCHID_MBA91_WARM_SEP=0
 # Research-only macOS audit-session ID. This is not the numeric user ID.
 # Leave zero unless the enrollment research procedure explicitly supplies it.
 T2_TOUCHID_AKS_PLATFORM_ASID=0
