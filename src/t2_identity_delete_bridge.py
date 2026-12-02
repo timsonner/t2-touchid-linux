@@ -11,6 +11,12 @@ from typing import Protocol
 import t2_bridge_wire
 
 
+# Version 1 is the wire version this build accepts for 0x0d.
+# Version 0 was refused with 0xe00002c2 (DELETE_D1_VERDICT_2026-09-20.md, 4582f0c).
+# Version 1 deleted one identity with exact survivors (DELETE_D2_VERDICT_2026-09-20.md, 88c7070).
+DELETE_WIRE_VERSION = 1
+
+
 class IdentityDeleteBridgeError(RuntimeError):
     pass
 
@@ -84,7 +90,7 @@ class IdentityDeleteBridge:
         try:
             reply, events = self._lease.biometric_command(
                 0x0D,
-                version=0,
+                version=DELETE_WIRE_VERSION,
                 value=0,
                 data=request,
                 output_capacity=0,

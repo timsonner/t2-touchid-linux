@@ -54,6 +54,7 @@ Catacomb state on this Air; do not run it as a probe.
 | 4 | `0x04` | unannotated histogram sample (not the layer-3 state word) | n/a | n/a | n/a | low | no |
 | 8 | `0x08` | GetIdentityRecords | 1 | empty | 40 B/record | high | no |
 | 12 | `0x0c` | cancel / stop | 1 | empty | 0 | high | no |
+| 13 | `0x0d` | delete one identity | 1 (0 refused with `0xe00002c2` on this build) | one 20 B identity record, value 0, output capacity 0 | status, zero events | high on MBA91 research path | yes |
 | 14 | `0x0e` | enrollContinue | — | empty | 0 | high | no |
 | 15 | `0x0f` | maximum capacity | 1 | empty | 4 (`5` here) | high | no |
 | 17 | `0x11` | getNodeTopology | — | ~20 B | 3060 B | high | no |
@@ -81,6 +82,8 @@ Catacomb state on this Air; do not run it as a probe.
 | 81 | `0x51` | global identity list | — | empty | N × 40 B | medium | no |
 | 82 | `0x52` | GetBioDeviceList A | 1 | empty | ≤ 264 (6 × 44) | high | no |
 | 84 | `0x54` | GetBioDeviceList B / I/O | — | ~20 B | ~83 B | high | no |
+
+`0x0d` outcome is decided from the stable inventory, not the command status.
 
 Decimal 4, 26, and 38 are the single unannotated samples in
 [`MESA_OPCODE_ANNOTATIONS.md`](research/mba91/notes/MESA_OPCODE_ANNOTATIONS.md)
@@ -165,3 +168,5 @@ unlock   0x30 -> 0x27 -> 0x52/0x54 -> match (0x54, 0x4a, 0x0c)
 | [`ACCESSORY_PRIVATE_OPCODES_2026-09-07.md`](research/mba91/notes/ACCESSORY_PRIVATE_OPCODES_2026-09-07.md) | `0x52`/`0x54` accessory shapes |
 | `src/bridge-xpc-probe.py` | read-only inventory opcodes |
 | `src/t2_*_protocol.py` | framing, constants, fail-closed parsers |
+| [`DELETE_D1_VERDICT_2026-09-20.md`](research/mba91/notes/DELETE_D1_VERDICT_2026-09-20.md) | `0x0d` version 0 refused with `0xe00002c2`, identity count unchanged |
+| [`DELETE_D2_VERDICT_2026-09-20.md`](research/mba91/notes/DELETE_D2_VERDICT_2026-09-20.md) | `0x0d` version 1 deleted one identity; survivors exact |

@@ -108,7 +108,7 @@ class IdentityDeleteReconciliationTests(unittest.TestCase):
                 "identity_uuid": target.identity_uuid,
                 "request_sha256": hashlib.sha256(target.request).hexdigest(),
                 "command": 0x0D,
-                "protocol_version": 0,
+                "protocol_version": 1,
             },
         )
         self.append(

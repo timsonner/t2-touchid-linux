@@ -95,7 +95,7 @@ def run(
             "identity_uuid": plan.identity_uuid,
             "request_sha256": history.request_sha256,
             "command": 0x0D,
-            "protocol_version": 0,
+            "protocol_version": t2_identity_delete_bridge.DELETE_WIRE_VERSION,
         },
     )
     try:
