@@ -12,10 +12,11 @@ The notes are the evidence log. The current narrative is
 Use `live`, `superseded` or `closed` plus a one-line reason.
 A dash means the note predates the convention, not that it is current.
 
-116 notes.
+117 notes.
 
 | Date | Note | Title | Status |
 | --- | --- | --- | --- |
+| 2026-12-01 | [SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md](SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md) | Owner-reported SEP-orphan purpose of product delete (2026-12-01) | owner-reported 2026-12-01, not machine-log verified |
 | 2026-10-24 | [CATACOMB_DECODER_FIXTURE_2026-10-24.md](CATACOMB_DECODER_FIXTURE_2026-10-24.md) | Catacomb decoder fixture, first run - MBA91 (2026-10-24) | live - harness validated on a macOS component; the Linux archive is untested |
 | 2026-10-24 | [CATACOMB_BLOB_STATEFUL_2026-10-24.md](CATACOMB_BLOB_STATEFUL_2026-10-24.md) | The Catacomb secure blob is stateful, not derivable - MBA91 (2026-10-24) | live - measured 2026-10-24; replay open |
 | 2026-10-04 | [MACOS_IDENTITY2_UNLOCK_2026-10-04.md](MACOS_IDENTITY2_UNLOCK_2026-10-04.md) | macOS unlock of the Linux-enrolled finger, MBA91 (2026-10-04) | closed, macOS removed identity 2 from SEP |

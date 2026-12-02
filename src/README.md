@@ -294,7 +294,13 @@ exact unchanged baseline. Proven absence is followed by a user-component only
 Catacomb save, independent read-back, and a different-boot verification. The
 companion `plan-delete --slot N` runs the same reconciled target planner but
 does not create a journal, dispatch `0x0d`, or write a Catacomb component. It
-reports only the selected label and before/after counts.
+reports only the selected label and before/after counts. Its purpose,
+from a 2026-12-01 owner report that is not machine-log verified, is
+cleaning a Linux-enrolled identity that a macOS boot or firmware event
+left registered in SEP but no longer matching (Shape B). It is not
+needed for normal use. Shape A, the 2026-10-04 external SEP deletion
+plus a host Catacomb leftover (`64214c4`, `271d65b`), is not this
+command.
 
 Deletion recovery never replays command `0x0d`. It records the local
 transaction direction before resolving it and uses a fresh Bridge generation to

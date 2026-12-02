@@ -62,7 +62,57 @@ and a visible terminal. After start, reboot and run
 If start freezes with `ENROLL_OUTCOME_UNKNOWN`, run
 `t2-touchid-enroll recover-outcome`. If host and SEP identity counts
 diverge, `recover-observed` persists the SEP identity into the local
-store. Do not start a second enroll on an unfinished journal.
+store. Do not start a second enroll on an unfinished journal. A
+2026-10-03 start followed that freeze-then-recover path and then
+matched after a Linux reboot. A 2026-12-01 owner report, not
+machine-log verified, also had a successful Linux enroll.
+
+**Product delete of an orphaned Linux enrollment (pending)**
+
+Not yet run live. The first product-path run, when the owner does it,
+targets Shape B only: a Linux-enrolled spare that is still listed in
+the live SEP inventory and no longer matches. Never a macOS-enrolled
+finger. Record shapes and counts only. No identifiers.
+
+Sudo belongs in a terminal the owner types a password into. One
+numbered SEP step at a time.
+
+1. Prerequisites. Known-good boot (the A6 reboot test passed, if that
+   change is in use). A7 code installed (`DELETE_WIRE_VERSION` is 1
+   under `/opt/t2-touchid/src`). Catacomb backup taken. Baseline count
+   N recorded. The macOS-enrolled slot identified. Every existing
+   finger verifies. If the list is empty after the 2026-11-30
+   bridgeOS change, do the documented macOS Touch ID unlock and reboot
+   first.
+2. Enroll a spare finger from Linux (`t2-touchid-enroll start` with
+   its acknowledgements). A 2026-10-03 start froze at progress 355,
+   then `recover-observed` persisted the identity and both fingers
+   matched after a Linux reboot
+   ([`research/mba91/notes/LINUX_ENROLL_IDENTITY_2026-10-03.md`](research/mba91/notes/LINUX_ENROLL_IDENTITY_2026-10-03.md)).
+   A 2026-12-01 owner report, not machine-log verified, also had a
+   successful Linux enroll. Never a second start on an unfinished
+   journal.
+3. Verify the spare matches in Linux, and that older fingers still
+   match.
+4. Boot macOS once. No enroll, delete, or Catacomb copy there. Return
+   to Linux.
+5. Confirm the Shape B orphan: the spare is still listed in the live
+   SEP inventory and no longer matches; older fingers still match. If
+   instead you see Shape A (live SEP count back to N, only the local
+   Catacomb still lists the spare), stop. Do not run product delete.
+   Report the shape. Path L (`reconcile-external-deletion`) is a
+   different command and only if the operator asks.
+6. `plan-delete` on that orphan slot only, then `delete` with both
+   acknowledgements. Never a macOS-enrolled finger. If the slot is
+   unclear, stop. No retry on `0xe00002c2`. `recover-delete` once if
+   the outcome is ambiguous, as the README already describes.
+7. Verify the list, `fprintd-verify`, and `sudo` with the remaining
+   fingers. Reboot. `verify-delete-post-reboot`.
+
+Shape A is the 2026-10-04 external deletion (`64214c4`, `271d65b`).
+Shape B is the 2026-12-01 owner report
+([`research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`](research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md)),
+not machine-log verified.
 
 **Do not run as a test**
 

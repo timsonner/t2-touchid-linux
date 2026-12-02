@@ -58,7 +58,7 @@ below, and nowhere else.
 | Enrollment from Linux (`t2-touchid-enroll`) | Yes, separate root-only CLI | Yes on MacBookPro16,2 and MacBookAir9,1; each re-proven after Linux reboot |
 | Label rename (`t2-touchid-manage rename-fprint`) | Yes, separate root-only CLI | Yes |
 | Adaptive Catacomb persistence | Yes, opt-in (`T2_TOUCHID_AUTO_SYNC_ADAPTIVE=1`) | Partly; the journaled path is installed but has no dedicated live control |
-| Single-identity deletion (`t2-touchid-manage delete`) | Yes, behind explicit acknowledgements | Product path sends wire version 1 (research path confirmed on MBA91, `88c7070`); product-path live test pending |
+| Single-identity deletion (`t2-touchid-manage delete`) | Yes, behind explicit acknowledgements | Product path sends wire version 1 (research path confirmed on MBA91, `88c7070`); product-path live test pending. Intended use, owner-reported 2026-12-01 and not machine-log verified: cleaning a Linux-enrolled identity that a macOS boot or firmware event has orphaned in SEP. The product path has not been run live. |
 | Native `fprintd-enroll` / `fprintd-delete` | No; default-off flags and an uninstalled drop-in | No |
 | Multi-user / mapped Linux accounts | No; `t2-touchid-user-map` only writes forced-disabled records | Read-only AKS gates only; no live multi-user operation |
 | Endpoint-10 / ACM transport | Opt-in research only (`T2_TOUCHID_ENABLE_ACM_RESEARCH=1`) | Preflight and one transient-context lifecycle test only |
@@ -142,7 +142,11 @@ select only their corresponding identity.
 That Linux-only thumb did not appear in macOS Touch ID settings. After macOS
 booted, the next Linux boot found one stable SEP identity but two records in
 the Linux-local Catacomb. fprintd correctly failed closed. This cross-OS
-boundary and its host-only recovery are documented below.
+boundary and its host-only recovery are documented below. A 2026-12-01 owner
+report, not machine-log verified, describes a different shape: the
+Linux-enrolled identity can remain in SEP and stop matching
+([`docs/research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`](docs/research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md),
+[`docs/FINDINGS.md`](docs/FINDINGS.md)).
 
 ## Prerequisites
 
@@ -863,7 +867,19 @@ matched). The same command with wire version 0 was refused with status
 (`t2-touchid-manage delete`, with its journal and Catacomb persistence)
 has not yet been run live, and the first run is the owner's manual
 test. A later macOS boot that removed a Linux-enrolled second identity
-(`64214c4`, `271d65b`) is an external deletion, not this path.
+(`64214c4`, `271d65b`) is Shape A: an external deletion plus a host
+Catacomb leftover, not this command. Product delete is for a different
+shape. A 2026-12-01 owner report, not machine-log verified, says a
+Linux-enrolled identity can remain in the SEP as a dead slot after a
+macOS boot or a firmware event, stop matching, and that this command
+exists to clean that slot up. It is not needed for normal use. That
+report is Shape B
+([`docs/research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`](docs/research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md)).
+
+The pending manual checklist is in [`docs/TESTING.md`](docs/TESTING.md),
+under "Product delete of an orphaned Linux enrollment (pending)". It is
+the first product-path live test, and it is still pending. It targets
+only an orphaned spare finger.
 
 First run the read-only preflight. It opens a fresh stable Bridge inventory and
 resolves the slot, but creates no mutation journal and sends no delete command:
@@ -922,7 +938,10 @@ macOS and this project currently use separate host Catacombs. On the proven
 dual-boot machine, macOS did not import a fingerprint enrolled only from Linux;
 instead, its next boot reconciled SEP back to the identity present in macOS's
 host Catacomb. Linux then retained one stale local-only record and refused to
-expose an inventory.
+expose an inventory. That is Shape A. A 2026-12-01 owner report, not
+machine-log verified, describes Shape B, a Linux-enrolled identity that
+remains in SEP and no longer matches
+([`docs/research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`](docs/research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md)).
 
 Do not run adaptive Catacomb sync while the identity sets disagree. Repair only
 the exact one-record external-deletion shape with:

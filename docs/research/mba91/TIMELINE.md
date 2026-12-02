@@ -25,11 +25,13 @@ installer was proven on MacBookPro16,1, not on this Air.
 | 2026-10-01 to 2026-10-03 | milestone | macOS export installed on Linux. `user.kb` loaded. Verify-match works. `native-501.kb` was not copied onto it. | [`notes/MACOS_EXPORT_HANDOFF_2026-10-01.md`](notes/MACOS_EXPORT_HANDOFF_2026-10-01.md), [`notes/EXPORT_RETURN_FINDINGS_2026-10-03.md`](notes/EXPORT_RETURN_FINDINGS_2026-10-03.md) |
 | 2026-10-03 to 2026-10-04 | change | Enrollment status 80 freeze, handled in `ddfcdf6` (2026-10-03 23:51). Generic state statuses in `0b81657` (2026-10-04 00:26). The generic-state live enroll has not been re-run. | [`notes/STATUS80_SELECTOR_2026-10-03.md`](notes/STATUS80_SELECTOR_2026-10-03.md), [`../../FINDINGS.md`](../../FINDINGS.md) |
 | 2026-10-03 to 2026-10-04 | milestone | Second finger enrolled from Linux and verified after a Linux reboot. | [`notes/LINUX_ENROLL_IDENTITY_2026-10-03.md`](notes/LINUX_ENROLL_IDENTITY_2026-10-03.md) |
-| 2026-10-04 | regression | A following macOS boot removed that Linux-enrolled SEP identity. Linux still listed two. This is an external deletion, not the delete command. | `64214c4`, `271d65b`, [`notes/MACOS_IDENTITY2_UNLOCK_2026-10-04.md`](notes/MACOS_IDENTITY2_UNLOCK_2026-10-04.md), [`notes/MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md`](notes/MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md) |
+| 2026-10-04 | regression | Shape A: a following macOS boot removed that Linux-enrolled SEP identity. Linux still listed two. This is an external deletion, not the delete command. | `64214c4`, `271d65b`, [`notes/MACOS_IDENTITY2_UNLOCK_2026-10-04.md`](notes/MACOS_IDENTITY2_UNLOCK_2026-10-04.md), [`notes/MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md`](notes/MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md) |
 | 2026-10-24 | reversal | Cross-OS persistence closed at 13:58 (`0323d51`) and reopened at 14:22, 23 minutes later (`f4c6a57`). The load of an older component had succeeded. | `0323d51`, `f4c6a57`, [`notes/IDENTITY2_NEXT_HANDOFF_2026-10-04.md`](notes/IDENTITY2_NEXT_HANDOFF_2026-10-04.md) |
 | 2026-10-27 | change | Fail-closed match fix: a UUID in the match body is not a verify-match. | `11705d1`, [`../../FINDINGS.md`](../../FINDINGS.md) |
 | 2026-11-30 | regression | bridgeOS `23P6068` to `24P6005` left the Linux fingerprint list empty after keybag unlock. Booting macOS, unlocking with Touch ID once, and rebooting restored it. Observed, not stated here as the machine's current bridgeOS. | [`../../TESTING.md`](../../TESTING.md), [`../../../README.md`](../../../README.md) |
 | 2026-12-01 | change | Pacman hook and greetd-safe PAM fix (`92c4db0`, PR #2). Privacy scrub (`ddb8eb3`, PR #3). Notes reorg (`79e283b`, PR #4). | `92c4db0`, `ddb8eb3`, `79e283b` |
+| 2026-12-01 | change | Product path sends wire version 1 (`2bba85d`, PR #6). Product-path live test pending. | `2bba85d` |
+| 2026-12-01 | observation | Owner report, not machine-log verified: a Linux-enrolled finger can remain in SEP after a macOS boot or firmware event, stop matching, and product delete is for cleaning that dead slot, not for normal use. This is Shape B. It does not replace Shape A. | [`notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`](notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md) |
 
 ## Regressions and blockers at a glance
 
@@ -39,6 +41,7 @@ installer was proven on MacBookPro16,1, not on this Air.
 - Native-bag password unlock failed: row 2026-09-20.
 - Enroll status 22 on a scratch or new bag: row 2026-09-24 to 2026-09-25.
 - Kernel upgrade dropped modules: row 2026-09-30, mitigation in the 2026-12-01 row.
-- macOS boot removed a Linux-enrolled identity: row 2026-10-04.
+- macOS boot removed a Linux-enrolled identity (Shape A): row 2026-10-04.
+- A macOS boot has two recorded shapes (A removed the SEP identity, B may leave a dead SEP slot): rows 2026-10-04 and 2026-12-01. Shape B is owner-reported, not machine-log verified.
 - Cross-OS persistence reopened: row 2026-10-24.
 - bridgeOS update emptied the Linux fingerprint list: row 2026-11-30.
