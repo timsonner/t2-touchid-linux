@@ -9,7 +9,10 @@ Start here, then follow one path.
 | What is proven, and what is not | [`FINDINGS.md`](FINDINGS.md) |
 | Every opcode, in one table | [`OPCODES.md`](OPCODES.md) |
 | How to run tests | [`TESTING.md`](TESTING.md) |
-| Operator standing on this Air | [`research/mba91/notes/NEXT_STEPS.md`](research/mba91/notes/NEXT_STEPS.md) |
+| Where things stand on MacBookAir9,1 | [`research/mba91/STANDING.md`](research/mba91/STANDING.md) |
+| Dated testing timeline | [`research/mba91/TIMELINE.md`](research/mba91/TIMELINE.md) |
+| MBA91 section index | [`research/mba91/README.md`](research/mba91/README.md) |
+| Dated operator log | [`research/mba91/notes/NEXT_STEPS.md`](research/mba91/notes/NEXT_STEPS.md) |
 | Enrollment protocol ledger | [`../enrollment_research/README.md`](../enrollment_research/README.md) |
 | Dated MBA91 note index | [`research/mba91/notes/INDEX.md`](research/mba91/notes/INDEX.md) |
 | Internal, unexposed code | [`DEVELOPMENT_STATUS.md`](DEVELOPMENT_STATUS.md) |

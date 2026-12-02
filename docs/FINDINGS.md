@@ -7,7 +7,8 @@ This is the current narrative for humans and agents. The protocol ledger
 is [`enrollment_research/PROTOCOL_LEDGER.md`](../enrollment_research/PROTOCOL_LEDGER.md).
 Dated MBA91 session notes are under
 [`docs/research/mba91/notes/`](research/mba91/notes/).
-Operator standing is
+Where things stand is
+[`STANDING.md`](research/mba91/STANDING.md). The dated operator log is
 [`NEXT_STEPS.md`](research/mba91/notes/NEXT_STEPS.md).
 
 No identity UUIDs, keybag handles, DMA addresses, or biometric payloads
@@ -107,6 +108,10 @@ Write-ups: `LINUX_ENROLL_IDENTITY_2026-10-03.md`,
 `BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md`.
 
 ## What does not work (do not retry as a new question)
+
+The canonical do-not-run list is
+[`research/mba91/STANDING.md`](research/mba91/STANDING.md). This table
+keeps the evidence rows.
 
 | Halt | Evidence |
 | --- | --- |

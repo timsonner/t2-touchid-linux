@@ -56,38 +56,11 @@ persisted the SEP identity into the local Catacomb.
 ## Measured halts
 
 These shots have answered. Another copy of the same shot is not a new
-question.
-
-- Do not name the post-355 freeze from the 2026-10-03 live log. The
-  eight generic ordinals are taught from the 24G830 selectors, not
-  from that journal.
-- Do not map 60 or 61 onto `operation-finished`, and do not map 61
-  onto status 64.
-- Do not run `bridge-xpc-enroll-native-501.py`. Its creation-reference
-  `0x21` option `0x100` was accepted, and the zero-group start returned
-  status **1** (`STATUS1_DIAG_2026-09-30.md`).
-- Password unlock of `native-501.kb` returned SEP **-5** on 2026-09-20
-  and again on 2026-10-01. That file stays unloaded. The macOS
-  `user.kb` unlock is a different shot and returned 0.
-- No second bag, and no copy of `native-501.kb` to `user.kb`.
-- Do not run `warm-bringup-mba91.sh` on this boot. It loads
-  `native-501.kb`. The live loader is `t2-keybag-load.service`.
-- Sensor reset did not clear `0x42` (two runs). `no_catacomb(0xffffffff)`
-  cleared `0x42` (two runs; the 2026-09-07 note also allows that the
-  failed `0x40` contributed). `0x40` alone returned status 257 and
-  preserved state. `0x48` cleared user 501. Leave all four unused while
-  these fingers are the specimen (`RESET_THEN_LOAD40_2026-09-07.md`,
-  `LOAD_CATACOMB_0x40_2026-09-07.md`, `EMPTY_SEP_HALT_2026-09-25.md`).
-- Opcode 74 is a closed matrix (`SESSION74_VERDICT_2026-09-17.md`).
-- This Air's `fprintd` is verify-only. It cannot enroll.
-- Do not retry unlocking this Mac, or Linux, with identity 2. SEP
-  no longer holds it (`MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md`).
-- Do not copy the Linux Catacomb onto `/Library/Catacomb`, except the
-  M2 replay in `docs/CATACOMB_REPLAY_MBA91.md` after M1 passes and the
-  operator approves it.
-- Do not copy `user.kb` or `native-501.kb` onto macOS as a restore.
-- Do not enroll the Linux finger in System Settings as a debug step.
-- Do not run `reconcile-external-deletion` unless the operator asks.
+question. The command list moved to
+[`../STANDING.md`](../STANDING.md). Every item that was in the list
+below is in that page, including the 2026-09-20 and 2026-10-01 native
+bag unlock, the status-1 enroll, the split reset / `no_catacomb` /
+`0x40` / `0x48` results, and the Catacomb replay exception.
 
 ## Next
 

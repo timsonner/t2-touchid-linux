@@ -42,20 +42,15 @@ to use `user.kb` are superseded.
 
 ## Parked shots
 
-These already answered. Another copy is not a new question.
+Do not run these unprompted. They touch the SEP or the bags. The full
+list, with the measured effect of each command, is
+[`docs/research/mba91/STANDING.md`](docs/research/mba91/STANDING.md).
 
-- `bridge-xpc-enroll-native-501.py` (creation-reference `0x21` / `0x100`)
-- Password unlock of `native-501.kb` (SEP **-5**)
-- Copying `native-501.kb` onto `user.kb`
-- `warm-bringup-mba91.sh` while `user.kb` is loaded
-- Sensor reset (did not clear `0x42`, two runs), `no_catacomb(0xffffffff)` (cleared `0x42`, two runs), `0x40` alone (status 257, state preserved), and `0x48` (cleared user 501), while the enrolled fingers are the specimen (`RESET_THEN_LOAD40_2026-09-07.md`, `LOAD_CATACOMB_0x40_2026-09-07.md`, `EMPTY_SEP_HALT_2026-09-25.md`, `NEXT_STEPS.md`)
-- Empty-SEP / macintog installer on this Air
-- Unloading `t2_sep_transport` or `applesmc`
-- Naming a live enroll ordinal from an unjournaled freeze
-- Unlocking this Mac, or Linux, with identity 2 after the macOS boot
-- Copying the Linux Catacomb onto `/Library/Catacomb`
-- Copying `user.kb` or `native-501.kb` onto macOS as a restore
-- `reconcile-external-deletion` unless the operator asks
+- Do not unload `t2_sep_transport` or `applesmc`.
+- Do not run `warm-bringup-mba91.sh` while `user.kb` is loaded. It loads `native-501.kb`.
+- Do not copy `native-501.kb` onto `user.kb`, and do not copy either bag onto macOS.
+- Do not run `bridge-xpc-enroll-native-501.py`, sensor reset, `no_catacomb`, `0x40`, or `0x48`.
+- Do not copy the Linux Catacomb onto `/Library/Catacomb`.
 
 Linux enroll is `t2-touchid-enroll` (password-bound policy 1007) and
 needs exactly one hashed Catacomb backup. One numbered T2/SEP step at
