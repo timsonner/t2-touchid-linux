@@ -182,13 +182,15 @@ def validate_history(records: list[dict[str, Any]]) -> IdentityDeleteHistory:
                 },
                 milestone,
             )
+            protocol_version = evidence["protocol_version"]
             if (
                 evidence["connection_generation"]
                 != baseline["connection_generation"]
                 or evidence["identity_uuid"] != target_uuid
                 or evidence["request_sha256"] != request_hash
                 or evidence["command"] != 0x0D
-                or evidence["protocol_version"] != 0
+                or type(protocol_version) is not int
+                or protocol_version not in (0, 1)
             ):
                 raise IdentityDeleteJournalError("delete dispatch binding is invalid")
             phase = IdentityDeletePhase.DISPATCH_INTENT

@@ -143,6 +143,26 @@ class IdentityDeleteOperationTests(unittest.TestCase):
             journal.IdentityDeletePhase.OUTCOME_UNKNOWN,
         )
 
+    def test_dispatch_intent_records_bridge_wire_version(self):
+        survivors = codec.decode_user_catacomb(self.plan.archive, 501)
+        result = self.execute(
+            FakeBridge(self.value["connection_generation"], status=0),
+            self.live(survivors),
+        )
+        self.assertEqual(result.outcome, "sep-deleted")
+        self.assertEqual(delete_bridge.DELETE_WIRE_VERSION, 1)
+        records = mutation.read(self.path)
+        dispatch = [
+            record
+            for record in records
+            if record.get("milestone") == "DELETE_DISPATCH_INTENT"
+        ]
+        self.assertEqual(len(dispatch), 1)
+        self.assertEqual(
+            dispatch[0]["evidence"]["protocol_version"],
+            delete_bridge.DELETE_WIRE_VERSION,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -38,6 +38,7 @@ class IdentityDeleteBridgeTests(unittest.TestCase):
         )
         request = b"x" * 20
         result = adapter.delete(request)
+        self.assertEqual(bridge.DELETE_WIRE_VERSION, 1)
         self.assertEqual(result.status, -7)
         self.assertEqual(
             lease.calls,
@@ -45,7 +46,7 @@ class IdentityDeleteBridgeTests(unittest.TestCase):
                 (
                     0x0D,
                     {
-                        "version": 0,
+                        "version": 1,
                         "value": 0,
                         "data": request,
                         "output_capacity": 0,
@@ -55,6 +56,28 @@ class IdentityDeleteBridgeTests(unittest.TestCase):
         )
         with self.assertRaises(bridge.IdentityDeleteBridgeError):
             adapter.delete(request)
+
+    def test_refused_status_is_one_result_and_is_not_retried(self):
+        refused = -536870206
+        lease = Lease(reply=[refused, b""])
+        adapter = bridge.IdentityDeleteBridge(
+            lease, connection_generation=lease.connection_generation
+        )
+        request = b"y" * 20
+        result = adapter.delete(request)
+        self.assertIsInstance(result, bridge.IdentityDeleteCommandResult)
+        self.assertEqual(result.status, refused)
+        self.assertEqual(len(lease.calls), 1)
+        self.assertEqual(lease.calls[0][0], 0x0D)
+        self.assertEqual(lease.calls[0][1]["version"], bridge.DELETE_WIRE_VERSION)
+        with self.assertRaises(bridge.IdentityDeleteBridgeError):
+            adapter.delete(request)
+        self.assertEqual(len(lease.calls), 1)
+
+    def test_bridge_source_does_not_dispatch_version_zero(self):
+        source = Path(bridge.__file__).read_text(encoding="utf-8")
+        self.assertNotIn("version=0", source)
+        self.assertIn("version=DELETE_WIRE_VERSION", source)
 
     def test_malformed_reply_or_event_poison_generation(self):
         for reply, events in (([0, b"unexpected"], []), ([0, b""], ["event"])):

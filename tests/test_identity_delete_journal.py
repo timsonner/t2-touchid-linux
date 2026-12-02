@@ -62,7 +62,7 @@ class IdentityDeleteJournalTests(unittest.TestCase):
                 "identity_uuid": self.target["uuid"],
                 "request_sha256": self.intent["request_sha256"],
                 "command": 0x0D,
-                "protocol_version": 0,
+                "protocol_version": 1,
             },
         )
         return self.append(
@@ -145,7 +145,7 @@ class IdentityDeleteJournalTests(unittest.TestCase):
                 "identity_uuid": self.target["uuid"],
                 "request_sha256": self.intent["request_sha256"],
                 "command": 0x0D,
-                "protocol_version": 0,
+                "protocol_version": 1,
             },
         )
         history = self.append(
@@ -158,6 +158,78 @@ class IdentityDeleteJournalTests(unittest.TestCase):
             },
         )
         self.assertEqual(history.phase, delete_journal.IdentityDeletePhase.OUTCOME_UNKNOWN)
+
+    def _fresh_intent(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        path = Path(directory.name) / "delete.jsonl"
+        operation_id, _record = mutation.create(path, "delete-one", self.value)
+        delete_journal.append_checked(path, operation_id, "DELETE_INTENT", self.intent)
+        return path, operation_id
+
+    def _dispatch_evidence(self, protocol_version, *, include_version=True):
+        evidence = {
+            "connection_generation": self.value["connection_generation"],
+            "identity_uuid": self.target["uuid"],
+            "request_sha256": self.intent["request_sha256"],
+            "command": 0x0D,
+        }
+        if include_version:
+            evidence["protocol_version"] = protocol_version
+        return evidence
+
+    def test_dispatch_intent_accepts_current_and_legacy_wire_versions(self):
+        for protocol_version in (1, 0):
+            with self.subTest(protocol_version=protocol_version):
+                path, operation_id = self._fresh_intent()
+                history = delete_journal.append_checked(
+                    path,
+                    operation_id,
+                    "DELETE_DISPATCH_INTENT",
+                    self._dispatch_evidence(protocol_version),
+                )
+                self.assertEqual(
+                    history.phase, delete_journal.IdentityDeletePhase.DISPATCH_INTENT
+                )
+                if protocol_version == 0:
+                    history = delete_journal.append_checked(
+                        path,
+                        operation_id,
+                        "DELETE_COMMAND_OBSERVED",
+                        {
+                            "connection_generation": self.value["connection_generation"],
+                            "identity_uuid": self.target["uuid"],
+                            "status": -1,
+                            "output_length": 0,
+                            "service_event_count": 0,
+                        },
+                    )
+                    self.assertEqual(
+                        history.phase,
+                        delete_journal.IdentityDeletePhase.COMMAND_OBSERVED,
+                    )
+
+    def test_dispatch_intent_rejects_other_protocol_versions(self):
+        for protocol_version in (2, True, "1"):
+            with self.subTest(protocol_version=protocol_version):
+                path, operation_id = self._fresh_intent()
+                with self.assertRaises(delete_journal.IdentityDeleteJournalError):
+                    delete_journal.append_checked(
+                        path,
+                        operation_id,
+                        "DELETE_DISPATCH_INTENT",
+                        self._dispatch_evidence(protocol_version),
+                    )
+
+    def test_dispatch_intent_rejects_missing_protocol_version(self):
+        path, operation_id = self._fresh_intent()
+        with self.assertRaises(delete_journal.IdentityDeleteJournalError):
+            delete_journal.append_checked(
+                path,
+                operation_id,
+                "DELETE_DISPATCH_INTENT",
+                self._dispatch_evidence(1, include_version=False),
+            )
 
 
 if __name__ == "__main__":

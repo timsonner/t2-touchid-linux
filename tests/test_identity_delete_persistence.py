@@ -112,7 +112,7 @@ class IdentityDeletePersistenceTests(unittest.TestCase):
                 "identity_uuid": self.plan.identity_uuid,
                 "request_sha256": hashlib.sha256(self.plan.request).hexdigest(),
                 "command": 0x0D,
-                "protocol_version": 0,
+                "protocol_version": 1,
             },
         )
         journal.append_checked(

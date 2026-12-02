@@ -128,7 +128,7 @@ keeps the evidence rows.
 | `0x48` for user 501 | cleared that user: `0x42` 2 to 0, user no longer listed, macOS bag still installed (`EMPTY_SEP_HALT_2026-09-25.md`) |
 | Opcode 74 as a match path | closed matrix |
 | `deep` sleep | T2 communication dies until reboot; use `s2idle` |
-| Single-identity deletion | research probe `experiments/mba91/bridge-xpc-delete-d1.py` wire version 1 confirmed on this Air (`88c7070`, `DELETE_D2_VERDICT_2026-09-20.md`: dispatch 0, identities 3 to 2, survivors exact). Wire version 0 refused `0xe00002c2`, state unchanged (`4582f0c`, `DELETE_D1_VERDICT_2026-09-20.md`). Product path `src/t2_identity_delete_bridge.py` still sends version 0 and has not been run live. |
+| Single-identity deletion | research probe `experiments/mba91/bridge-xpc-delete-d1.py` wire version 1 confirmed on this Air (`88c7070`, `DELETE_D2_VERDICT_2026-09-20.md`: dispatch 0, identities 3 to 2, survivors exact). Wire version 0 refused `0xe00002c2`, state unchanged (`4582f0c`, `DELETE_D1_VERDICT_2026-09-20.md`). Product path `src/t2_identity_delete_bridge.py` sends version 1 since A7; product-path live test pending. Needs hardware. |
 | Enroll without a Catacomb backup | broker refuses |
 | Unlock this Mac with the Linux-enrolled finger | macOS `loadCatacomb` then `syncTemplateListForUser:` deletes the SEP identity that is missing from `/Library/Catacomb`. `bioutil` count 1. Finger 1 still unlocks. |
 | Match identity 2 on Linux after that macOS boot | SEP no longer holds it. Linux Catacomb still lists two. `t2-touchid-enroll list` disagrees. Finger 1 still matches. |
@@ -182,7 +182,7 @@ not contain `BiometricKit`.
   boot will delete it unless Path M has passed.
 - Native `fprintd` enrollment/deletion exposure.
 - Multi-user mapped accounts.
-- Product delete path on wire version 1 (code change, needs hardware). The research probe already confirmed version 1 (`88c7070`). `src/t2_identity_delete_bridge.py` still sends version 0.
+- Product delete path sends version 1 since A7; product-path live test pending. Needs hardware. The research probe already confirmed version 1 (`88c7070`).
 - Endpoint 7 mailbox first transaction: answered by the boot-state publication (`6f74efa`, `NEXT_STEPS.md` 2026-09-26). Capabilities `0x2`, a created and reloaded Linux bag, and later bag loads are what the sources show. Not every historical scoreboard attempt is thereby shown to succeed.
 - `deep` sleep.
 

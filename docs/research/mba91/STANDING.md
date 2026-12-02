@@ -16,7 +16,7 @@ Written 2026-12-02 against `79e283b` on `research/mba91-aks-ep7`
 ## What is blocked or unproven
 
 - Cross-OS persistence of a Linux-enrolled identity. Closed in `0323d51` and reopened 23 minutes later in `f4c6a57`. The Linux component has not been presented to macOS ([`notes/IDENTITY2_NEXT_HANDOFF_2026-10-04.md`](notes/IDENTITY2_NEXT_HANDOFF_2026-10-04.md)).
-- Product delete path on wire version 1. Research probe confirmed version 1 (`88c7070`). `src/t2_identity_delete_bridge.py` still sends version 0, which D1 showed this build refuses (`4582f0c`). Follow-up A7. Needs hardware.
+- Product delete path sends version 1 since A7; product-path live test pending. Research probe confirmed version 1 (`88c7070`). D1 showed this build refuses version 0 (`4582f0c`). Needs hardware.
 - macOS removes a Linux-enrolled identity on its next boot (`64214c4`, `271d65b`). Finger 1 remains.
 - Behavior after the bridgeOS update, beyond the 2026-11-30 observation that the fingerprint list was empty until one macOS Touch ID unlock and a reboot ([`../../TESTING.md`](../../TESTING.md)). Not stated as the current bridgeOS.
 - Native-bag password unlock. [`notes/NEXT_STEPS.md`](notes/NEXT_STEPS.md) says SEP -5 on 2026-09-20 and 2026-10-01. [`notes/NATIVE_PASSWORD_HUNT_2026-09-20.md`](notes/NATIVE_PASSWORD_HUNT_2026-09-20.md) records `EREMOTEIO` and does not print -5. `native-501.kb` stays unloaded.
@@ -29,7 +29,7 @@ The September "Open items" block in [`notes/NEXT_STEPS.md`](notes/NEXT_STEPS.md)
 - Path L, only if the operator asks: `reconcile-external-deletion` drops the stale local identity 2 and sends no SEP mutation ([`notes/IDENTITY2_NEXT_HANDOFF_2026-10-04.md`](notes/IDENTITY2_NEXT_HANDOFF_2026-10-04.md)).
 - Path M, cross-OS replay. Needs hardware. Runbook [`../../CATACOMB_REPLAY_MBA91.md`](../../CATACOMB_REPLAY_MBA91.md). Reopened `f4c6a57`.
 - One enroll with the generic-state patch, to see whether the host Catacomb persists without `recover-observed`. Needs hardware. It mints a new identity, and the next macOS boot deletes a Linux-only SEP identity unless Path M has passed ([`../../FINDINGS.md`](../../FINDINGS.md)).
-- Product delete on wire version 1 (A7). Needs hardware. Research path already confirmed.
+- Product delete sends version 1 since A7; product-path live test pending. Needs hardware. Research path already confirmed.
 - Native `fprintd` enrollment and deletion exposure. Not exposed ([`../../FINDINGS.md`](../../FINDINGS.md)).
 - Multi-user mapped accounts. No live multi-user operation ([`../../../README.md`](../../../README.md) status table).
 - `deep` sleep. T2 communication dies until reboot. Use `s2idle` ([`../../FINDINGS.md`](../../FINDINGS.md)).
@@ -74,5 +74,5 @@ Not in this PR:
 - Splitting [`notes/NEXT_STEPS.md`](notes/NEXT_STEPS.md) into a live standing page and a dated archive. This file is the live page. The note stays the log.
 - The prior-standing blocks in `NEXT_STEPS.md` versus `tools/NEXT_STEPS_STANDING_2026-09-30.md`, and the other 2026-09-30 files under `tools/`.
 - Collapsing the repeated inventory summaries.
-- The delete bridge version change (A7). Needs hardware. The bridge still sends version 0.
+- The delete bridge sends version 1 since A7; product-path live test pending. Needs hardware.
 - Module parameter defaults, and any upstream PR.

@@ -58,7 +58,7 @@ below, and nowhere else.
 | Enrollment from Linux (`t2-touchid-enroll`) | Yes, separate root-only CLI | Yes on MacBookPro16,2 and MacBookAir9,1; each re-proven after Linux reboot |
 | Label rename (`t2-touchid-manage rename-fprint`) | Yes, separate root-only CLI | Yes |
 | Adaptive Catacomb persistence | Yes, opt-in (`T2_TOUCHID_AUTO_SYNC_ADAPTIVE=1`) | Partly; the journaled path is installed but has no dedicated live control |
-| Single-identity deletion (`t2-touchid-manage delete`) | Yes, behind explicit acknowledgements | Research path confirmed on MBA91 (wire version 1); product path pending a one-line version change that needs hardware |
+| Single-identity deletion (`t2-touchid-manage delete`) | Yes, behind explicit acknowledgements | Product path sends wire version 1 (research path confirmed on MBA91, `88c7070`); product-path live test pending |
 | Native `fprintd-enroll` / `fprintd-delete` | No; default-off flags and an uninstalled drop-in | No |
 | Multi-user / mapped Linux accounts | No; `t2-touchid-user-map` only writes forced-disabled records | Read-only AKS gates only; no live multi-user operation |
 | Endpoint-10 / ACM transport | Opt-in research only (`T2_TOUCHID_ENABLE_ACM_RESEARCH=1`) | Preflight and one transient-context lifecycle test only |
@@ -852,17 +852,18 @@ Single deletion is irreversible in SEP. Back up the private Catacomb,
 confirm password fallback works, and list the current reconciled slots
 immediately before selecting one.
 
-One live delete was confirmed on MacBookAir9,1 with the research probe
-`experiments/mba91/bridge-xpc-delete-d1.py` using wire version 1 (the
-version flag was added in `88c7070`; `DELETE_D2_VERDICT_2026-09-20.md`:
-dispatch 0, identities 3 to 2, survivors exact, one survivor still
-matched, the deleted one no longer matched). The same command with wire
-version 0 was refused with status `0xe00002c2` and the state was
-unchanged (`4582f0c`, `DELETE_D1_VERDICT_2026-09-20.md`). The product
-path `src/t2_identity_delete_bridge.py` still sends version 0, which
-that D1 run showed this build refuses, and that product path has not
-been run live. A later macOS boot that removed a Linux-enrolled second
-identity (`64214c4`, `271d65b`) is an external deletion, not this path.
+The research probe `experiments/mba91/bridge-xpc-delete-d1.py` confirmed
+one live delete on MacBookAir9,1 with wire version 1 (`88c7070`,
+`DELETE_D2_VERDICT_2026-09-20.md`: dispatch 0, identities 3 to 2,
+survivors exact, one survivor still matched, the deleted one no longer
+matched). The same command with wire version 0 was refused with status
+`0xe00002c2` and the state was unchanged (`4582f0c`,
+`DELETE_D1_VERDICT_2026-09-20.md`). Since this change,
+`src/t2_identity_delete_bridge.py` sends version 1. The product path
+(`t2-touchid-manage delete`, with its journal and Catacomb persistence)
+has not yet been run live, and the first run is the owner's manual
+test. A later macOS boot that removed a Linux-enrolled second identity
+(`64214c4`, `271d65b`) is an external deletion, not this path.
 
 First run the read-only preflight. It opens a fresh stable Bridge inventory and
 resolves the slot, but creates no mutation journal and sends no delete command:
