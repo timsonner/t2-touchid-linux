@@ -167,6 +167,9 @@ boundary and its host-only recovery are documented below.
   `/etc/pacman.d/hooks/t2-touchid-modules.hook` rebuilds `t2_sep_transport`
   for each kernel pacman installs or upgrades. On a MacBookAir9,1 with
   `T2_TOUCHID_MBA91_WARM_SEP=1` it also rebuilds the patched `applesmc`.
+  That opt-in writes the MacBookAir9,1 module parameter profile, and
+  `install.sh` must be re-run on that machine after this change so the
+  new module is not left on the research-off defaults.
   The hook does not unload either module. The new files are used on the
   next boot. If that kernel's headers are missing, the hook warns and the
   pacman transaction still succeeds.

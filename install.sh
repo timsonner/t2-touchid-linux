@@ -200,12 +200,20 @@ chmod 0644 \
   /etc/systemd/system/t2-touchid-adaptive-sync.service.d/05-account-home.conf
 install -d -o root -g root -m 0755 /etc/modprobe.d
 if [[ $mba91_warm_sep == 1 ]]; then
-  # Proven MacBookAir9,1 warm set. probe_capabilities is omitted: a failed
-  # negotiation pins DMA and disables /dev/t2-aks until reboot, and the
-  # warm-surviving load does not send that probe.
-  module_options='options t2_sep_transport register_ool=1 register_acm=1 aks_start_cpu=0 aks_ep0_nop=0 aks_discover=0 aks_device_state_canary=0'
+  # MacBookAir9,1 warm set. probe_capabilities is omitted on purpose.
+  # Research parameters default off in the module, so every one this
+  # machine needs is listed here.
+  module_options='options t2_sep_transport register_ool=1 register_acm=1 aks_msi=1 aks_ool_dma32=1 aks_acm_canary=1 aks_lab=1 aks_cap_trace=1 aks_start_cpu=0 aks_ep0_nop=0 aks_discover=0 aks_device_state_canary=0'
 else
-  module_options='options t2_sep_transport register_ool=1 probe_capabilities=1'
+  # Do NOT force register_ool=1 / probe_capabilities=1 here. Those apply to
+  # EVERY load including the early PCI-modalias auto-load (~7s, before bridgeOS
+  # is ready): the capability probe then times out (-110), DMA stays pinned,
+  # and /dev/t2-aks is disabled until reboot while the loader correctly refuses
+  # to replace a register_ool=1 instance (observed MacBookPro15,2 2026-09-06).
+  # Leave the driver observation-only by default (BAR4 map, status only); the
+  # service loader passes register_ool=1 explicitly on its own modprobe line.
+  # Probe negotiation stays off unless ACM research opts in below.
+  module_options='# observation-only by default; t2-sep-transport-load passes register_ool=1 explicitly'
 fi
 if [[ $acm_research == 1 ]]; then
   module_options+=$'\n'"options t2_sep_transport register_acm=1 aks_platform_asid=$aks_platform_asid aks_platform_proc_uniqueid=1"

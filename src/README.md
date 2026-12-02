@@ -10,6 +10,7 @@ no DMA allocation and no MMIO writes.
 - [Safety and build](#safety-and-build)
 - [Kernel transport](#kernel-transport)
   - [OOL registration (`register_ool=1`)](#ool-registration-register_ool1)
+  - [Research parameters](#research-parameters)
   - [The `/dev/t2-aks` exchange device](#the-devt2-aks-exchange-device)
   - [The `/dev/t2-acm` endpoint-10 device](#the-devt2-acm-endpoint-10-device)
 - [AppleKeyStore commands (`t2-aks-tool`)](#applekeystore-commands-t2-aks-tool)
@@ -64,13 +65,48 @@ for AppleKeyStore endpoint 7:
 - sends endpoint-0 `SET_REMOTE_DMA_IN` and `SET_REMOTE_DMA_OUT` control calls;
 - validates the matching transaction tag and zero SEP result.
 
-The installer supplies `probe_capabilities=1`, which issues exactly one
-read-only opcode `0x4d` capability query after both OOL registrations succeed.
+The service loader passes `probe_capabilities=1` explicitly on non-MBA
+machines. That issues exactly one read-only opcode `0x4d` capability query
+after both OOL registrations succeed.
 The recovered v1 request is 92 bytes and uses SHA-256 truncated to 16 bytes for
 its integrity field. It does not request a fingerprint, modify SKS lock state,
 or read/write enrollment records. A failed negotiation leaves `/dev/t2-aks`
 disabled rather than exposing an exchange device whose requests will time out;
 the pinned DMA registration then requires a reboot before another attempt.
+
+### Research parameters
+
+Fourteen research parameters default off. A load with no parameters maps
+BAR4 and reads mailbox status only. Set one on the modprobe command line,
+or in `/etc/modprobe.d/t2-sep-transport.conf`, to opt in. `aks_discover_ms`
+stays 10000 and does nothing while `aks_discover` is off. `aks_cap_variant`
+stays 0. `aks_cap_timeout_sec` 0 selects the stock mailbox timeout.
+
+| Parameter | Default | When on |
+| --- | --- | --- |
+| `aks_cap_zero_time` | false | Stamp `usec_time=0` on the capability request |
+| `aks_cap_trace` | false | Log non-secret mailbox words, DMA addresses, and status |
+| `aks_cap_accept_any_ep7` | false | Accept a mismatched endpoint-7 reply during the capability probe |
+| `aks_cap_timeout_sec` | 0 | Capability-probe mailbox wait, in seconds |
+| `aks_cap_variant` | 0 | Capability frame variant 0 through 6 |
+| `aks_ool_dma32` | false | 32-bit DMA mask and `GFP_DMA32` for OOL buffers |
+| `aks_msi` | false | Allocate two SEP MSI vectors before start or OOL |
+| `aks_start_cpu` | false | Apple `_startCPUGated` MMIO sequence |
+| `aks_ep0_nop` | false | One endpoint-0 NOP after start |
+| `aks_discover` | false | Passive inbox listen |
+| `aks_discover_ms` | 10000 | Listen window, used only when `aks_discover` is on |
+| `aks_acm_canary` | false | Endpoint-10 OOL plus the ACM SCRD init canary |
+| `aks_device_state_canary` | false | AKS `0x19` canary before capabilities |
+| `aks_lab` | false | Register `/dev/t2-sep-lab` even if the capability probe fails |
+
+The MacBookAir9,1 opt-in `T2_TOUCHID_MBA91_WARM_SEP=1` writes this profile
+from `install.sh` into `/etc/modprobe.d/t2-sep-transport.conf`.
+`src/t2-sep-transport-load.sh` passes the same set on its modprobe line.
+`probe_capabilities` is omitted on purpose.
+
+```
+register_ool=1 register_acm=1 aks_msi=1 aks_ool_dma32=1 aks_acm_canary=1 aks_lab=1 aks_cap_trace=1 aks_start_cpu=0 aks_ep0_nop=0 aks_discover=0 aks_device_state_canary=0
+```
 
 ### The `/dev/t2-aks` exchange device
 
