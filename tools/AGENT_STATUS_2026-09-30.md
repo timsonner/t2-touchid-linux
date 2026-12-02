@@ -2,7 +2,7 @@
 
 Historical night-of note. Current narrative:
 [`docs/FINDINGS.md`](../docs/FINDINGS.md). Live standing:
-[`mba91-aks-macos-capture/NEXT_STEPS.md`](mba91-aks-macos-capture/NEXT_STEPS.md).
+[`docs/research/mba91/notes/NEXT_STEPS.md`](../docs/research/mba91/notes/NEXT_STEPS.md).
 
 ## Transport: FIXED for 7.2.7
 
@@ -32,7 +32,7 @@ Earlier oneshot failures (no port / private-gate raise) are kept as
 ## NEXT_STEPS.md
 
 This file is the 2026-09-30 17:50 handoff. The live standing state is the
-top block of `tools/mba91-aks-macos-capture/NEXT_STEPS.md`.
+top block of `docs/research/mba91/notes/NEXT_STEPS.md`.
 
 ## Next (operator)
 

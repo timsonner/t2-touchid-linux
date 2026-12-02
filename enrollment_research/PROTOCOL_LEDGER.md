@@ -5808,7 +5808,7 @@ generic state transitions were later recovered and taught (`ddfcdf6`,
 
 The same three-class walk was repeated for the nine ordinals the reducer
 still froze. The procedure is
-`tools/mba91-aks-macos-capture/BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md`.
+`docs/research/mba91/notes/BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md`.
 The cache family is `dyld_v1 x86_64h`, cache UUID
 `FDD97301-9818-3865-A1D2-FEC1D3914796`, BiometricKit image UUID
 `099725C6-A182-39C2-8104-DA810DE9EDD7`. Touch ID and enroll forward all
@@ -5842,7 +5842,7 @@ After reboot that Linux finger returned `verify-match`
 (`LINUX_ENROLL_IDENTITY_2026-10-03.md`). The other eight are taught
 (`GENERIC_STATE_LINUX_PATCH_2026-10-04.md`): 60 and 61 stay running;
 the finishes join status 80. The status-80 handoff is
-`tools/mba91-aks-macos-capture/STATUS80_LINUX_HANDOFF_2026-10-03.md`.
+`docs/research/mba91/notes/STATUS80_LINUX_HANDOFF_2026-10-03.md`.
 No other ordinal in this chain changes `BKOperation` state without an
 existing protocol arm or a row in this table. The checked domain is
 `BKEnrollTouchIDOperation` -> `BKEnrollOperation` -> `BKOperation`

@@ -56,7 +56,7 @@ class OperatorPrivateRootTests(unittest.TestCase):
 
     def test_listed_probes_read_the_helper(self):
         for name in PROBES:
-            text = (ROOT / "src" / name).read_text(encoding="utf-8")
+            text = (ROOT / "experiments" / "mba91" / name).read_text(encoding="utf-8")
             self.assertIn("operator_private_root", text)
             self.assertNotIn("PRIVATE_ROOT", text)
             self.assertNotRegex(text, r"/home/[A-Za-z0-9]")

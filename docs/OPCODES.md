@@ -1,7 +1,7 @@
 # Opcode reference — canonical
 
 One table per protocol layer. Dated notes under
-`tools/mba91-aks-macos-capture/` are the evidence; this file is the
+`docs/research/mba91/notes/` are the evidence; this file is the
 index. Where the two disagree, the dated note wins and this file is
 wrong.
 
@@ -21,7 +21,7 @@ the same command.
 | SEP/Catacomb state | command replies and on-disk `.cat` | state word `3`, `0x04` |
 
 Two known traps, both recorded in
-[`MESA_BENT_OPCODE_CROSSWALK.md`](../tools/mba91-aks-macos-capture/MESA_BENT_OPCODE_CROSSWALK.md):
+[`MESA_BENT_OPCODE_CROSSWALK.md`](research/mba91/notes/MESA_BENT_OPCODE_CROSSWALK.md):
 
 - `0x08` (macOS `GetIdentityRecords`) and `0x42` (Linux identity list)
   do the same job with different commands. Not aliases.
@@ -81,7 +81,7 @@ state on this Air; do not run it as a probe.
 The 24-byte Catacomb context is `<II16s>`: uid, group, zero UUID.
 `0x3d` returns the exact blob length that `0x3e` must return, and
 `0x3f` commits. The full pipeline is in
-[`CATACOMB_BRIDGE_SEQUENCE.md`](../tools/mba91-aks-macos-capture/CATACOMB_BRIDGE_SEQUENCE.md).
+[`CATACOMB_BRIDGE_SEQUENCE.md`](research/mba91/notes/CATACOMB_BRIDGE_SEQUENCE.md).
 
 ## Layer 3 — Catacomb and identity shapes
 
@@ -98,7 +98,7 @@ The 24-byte Catacomb context is `<II16s>`: uid, group, zero UUID.
 
 The blob is **stateful**: the same identity re-seals to a different
 length and hash. It cannot be computed or edited into agreement —
-see [`CATACOMB_BLOB_STATEFUL_2026-10-24.md`](../tools/mba91-aks-macos-capture/CATACOMB_BLOB_STATEFUL_2026-10-24.md).
+see [`CATACOMB_BLOB_STATEFUL_2026-10-24.md`](research/mba91/notes/CATACOMB_BLOB_STATEFUL_2026-10-24.md).
 
 ## Layer 4 — Enrollment statuses
 
@@ -127,11 +127,11 @@ unlock   0x30 -> 0x27 -> 0x52/0x54 -> match (0x54, 0x4a, 0x0c)
 
 | Source | What it is |
 | --- | --- |
-| [`MESA_BENT_OPCODE_CROSSWALK.md`](../tools/mba91-aks-macos-capture/MESA_BENT_OPCODE_CROSSWALK.md) | our capture vs the bent codec, with match tags |
-| [`MESA_OPCODE_ANNOTATIONS.md`](../tools/mba91-aks-macos-capture/MESA_OPCODE_ANNOTATIONS.md) | histogram and caller co-occurrence |
-| [`MESA_BRIDGE_OPCODE_NOTES.md`](../tools/mba91-aks-macos-capture/MESA_BRIDGE_OPCODE_NOTES.md) | mining method and session histogram |
-| [`BRIDGE_GETIDENTITY_DECODE.md`](../tools/mba91-aks-macos-capture/BRIDGE_GETIDENTITY_DECODE.md) | `0x08` record layout |
-| [`CATACOMB_BRIDGE_SEQUENCE.md`](../tools/mba91-aks-macos-capture/CATACOMB_BRIDGE_SEQUENCE.md) | load/save timeline |
-| [`ACCESSORY_PRIVATE_OPCODES_2026-09-07.md`](../tools/mba91-aks-macos-capture/ACCESSORY_PRIVATE_OPCODES_2026-09-07.md) | `0x52`/`0x54` accessory shapes |
+| [`MESA_BENT_OPCODE_CROSSWALK.md`](research/mba91/notes/MESA_BENT_OPCODE_CROSSWALK.md) | our capture vs the bent codec, with match tags |
+| [`MESA_OPCODE_ANNOTATIONS.md`](research/mba91/notes/MESA_OPCODE_ANNOTATIONS.md) | histogram and caller co-occurrence |
+| [`MESA_BRIDGE_OPCODE_NOTES.md`](research/mba91/notes/MESA_BRIDGE_OPCODE_NOTES.md) | mining method and session histogram |
+| [`BRIDGE_GETIDENTITY_DECODE.md`](research/mba91/notes/BRIDGE_GETIDENTITY_DECODE.md) | `0x08` record layout |
+| [`CATACOMB_BRIDGE_SEQUENCE.md`](research/mba91/notes/CATACOMB_BRIDGE_SEQUENCE.md) | load/save timeline |
+| [`ACCESSORY_PRIVATE_OPCODES_2026-09-07.md`](research/mba91/notes/ACCESSORY_PRIVATE_OPCODES_2026-09-07.md) | `0x52`/`0x54` accessory shapes |
 | `src/bridge-xpc-probe.py` | read-only inventory opcodes |
 | `src/t2_*_protocol.py` | framing, constants, fail-closed parsers |

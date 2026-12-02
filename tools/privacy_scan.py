@@ -23,7 +23,7 @@ HOME_RE = re.compile(r"/(?:home|Users)/([A-Za-z_][A-Za-z0-9._-]*)")
 SENTINEL_SOURCES = (
     ("src/t2_bridge_wire.py", "BIOMETRIC_NIL_OUTPUT_SENTINEL"),
     (
-        "tools/mba91-aks-macos-capture/sanitize-bridgexpc-pcap.py",
+        "tools/macos/capture-kit/sanitize-bridgexpc-pcap.py",
         "NIL_OUTPUT_SENTINEL",
     ),
 )

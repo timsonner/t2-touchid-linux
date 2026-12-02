@@ -13,5 +13,5 @@ A floating Omarchy terminal is already open waiting for sudo -v.
 Or run the command above in any terminal.
 
 After reboot: t2-inventory-ro-501.service should write
-  tools/mba91-aks-macos-capture/INVENTORY_RO_501_*_REPORT.txt
+  docs/research/mba91/notes/INVENTORY_RO_501_*_REPORT.txt
 No enroll / bag create / 0x21 / second bag.

@@ -1,6 +1,6 @@
 # NEXT_STEPS standing-state addendum — 2026-09-30 inventory (updated 22:28 MDT)
 
-> Folded into the top of `tools/mba91-aks-macos-capture/NEXT_STEPS.md` on
+> Folded into the top of `docs/research/mba91/notes/NEXT_STEPS.md` on
 > 2026-10-01. This file remains the night's record. The live standing
 > state is the 2026-10-01 block in `NEXT_STEPS.md`.
 
@@ -22,7 +22,7 @@ uid 501 survived warm reboot. RO inventory public+private complete
 | BridgeXPC port **49183** | same |
 
 The live orders are the standing block in
-`tools/mba91-aks-macos-capture/NEXT_STEPS.md`. This file does not add a
+`docs/research/mba91/notes/NEXT_STEPS.md`. This file does not add a
 permission gate. The 2026-10-01 canary is recorded there: handle-1
 unlock returned SEP `-5`, and the match stopped.
 

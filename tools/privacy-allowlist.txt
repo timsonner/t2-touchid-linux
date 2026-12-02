@@ -16,7 +16,7 @@
 # digests are written as <ARCHIVE_SHA256>. These stay as public digests:
 # the t2touch applesmc publisher source hash in
 # packaging/applesmc-t2-sep-boot/README.md and the same sentence in
-# tools/mba91-aks-macos-capture/NEXT_STEPS.md, the kernelcache digest in
+# docs/research/mba91/notes/NEXT_STEPS.md, the kernelcache digest in
 # EP7_FROM_MACOS_NOTES.md, and Apple-binary digests in the protocol ledger.
 #
 # Standard T2 NCM link-local addresses and the universal T2 NCM MAC are
@@ -32,7 +32,7 @@ exact-uuid 00000000-0000-0000-0000-000000000000
 uuid-dir tests
 
 # Configuration-profile payload identifiers, not hardware or biometric ids.
-uuid-file tools/mba91-aks-macos-capture/EnablePrivateLogging.mobileconfig
+uuid-file tools/macos/capture-kit/EnablePrivateLogging.mobileconfig
 
 # Apple image / Mach-O / dyld-cache / kernelcache / AKS SOURCE_VERSION
 # lines. A UUID or UUID prefix is allowed in these files when a context
@@ -41,13 +41,13 @@ uuid-file tools/mba91-aks-macos-capture/EnablePrivateLogging.mobileconfig
 # so an AKS SOURCE_VERSION prefix can stay without allowlisting the file.
 context-file docs/FINDINGS.md
 context-file enrollment_research/PROTOCOL_LEDGER.md
-context-file tools/mba91-aks-macos-capture/BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md
-context-file tools/mba91-aks-macos-capture/GENERIC_STATE_SELECTORS_2026-10-03.md
-context-file tools/mba91-aks-macos-capture/STATUS80_HANDOFF_2026-10-03.md
-context-file tools/mba91-aks-macos-capture/STATUS80_LINUX_HANDOFF_2026-10-03.md
-context-file tools/mba91-aks-macos-capture/STATUS80_SELECTOR_2026-10-03.md
-context-file tools/mba91-aks-macos-capture/EP7_FROM_MACOS_NOTES.md
-context-file tools/mba91-aks-macos-capture/LEVERS_2026-09-07.md
+context-file docs/research/mba91/notes/BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md
+context-file docs/research/mba91/notes/GENERIC_STATE_SELECTORS_2026-10-03.md
+context-file docs/research/mba91/notes/STATUS80_HANDOFF_2026-10-03.md
+context-file docs/research/mba91/notes/STATUS80_LINUX_HANDOFF_2026-10-03.md
+context-file docs/research/mba91/notes/STATUS80_SELECTOR_2026-10-03.md
+context-file docs/research/mba91/notes/EP7_FROM_MACOS_NOTES.md
+context-file docs/research/mba91/notes/LEVERS_2026-09-07.md
 
 context-word image uuid
 context-word mach-o

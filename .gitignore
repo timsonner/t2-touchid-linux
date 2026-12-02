@@ -23,7 +23,9 @@ summary.txt
 linux-bringup-steps.md
 macSteps.md
 .build/
-tools/mba91-aks-macos-capture/mba91-bag-session-discovery-*.log
-tools/mba91-aks-macos-capture/INVENTORY_RO_*.json
-tools/mba91-aks-macos-capture/INVENTORY_RO_*.log
-tools/mba91-aks-macos-capture/INVENTORY_RO_*.txt
+# Inventory and discovery logs stay untracked in any directory, including
+# the former capture-notes path and the notes and experiments paths.
+mba91-bag-session-discovery-*.log
+INVENTORY_RO_*.json
+INVENTORY_RO_*.log
+INVENTORY_RO_*.txt

@@ -15,7 +15,7 @@ length; `0x3e` returns the blob. **SEP produces the blob from its own
 state.** The Linux component already contains a genuine, SEP-sealed
 two-identity blob, so replay is a byte copy into `0x40`, not a crypto
 problem. See [`OPCODES.md`](OPCODES.md) and
-[`CATACOMB_BLOB_STATEFUL_2026-10-24.md`](../tools/mba91-aks-macos-capture/CATACOMB_BLOB_STATEFUL_2026-10-24.md).
+[`CATACOMB_BLOB_STATEFUL_2026-10-24.md`](research/mba91/notes/CATACOMB_BLOB_STATEFUL_2026-10-24.md).
 
 What is unknown is SEP's load policy: whether it accepts a seal older
 than its current state. The 2026-10-04 boot is the reason this is worth
@@ -59,7 +59,7 @@ On macOS, on a copy. This never touches `/Library/Catacomb`.
 cp /Volumes/<label>/user_000001f5.cat /tmp/replay.cat
 shasum -a 256 /tmp/replay.cat
 cd ~/Projects/t2-linux
-./tools/catacomb-decode-fixture.swift /tmp/replay.cat
+./experiments/mba91/catacomb-decode-fixture.swift /tmp/replay.cat
 ```
 
 Pass: `identityCount` 2, `decode` ok, `secureDecode` ok, the same six
