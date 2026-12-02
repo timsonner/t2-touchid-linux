@@ -357,6 +357,15 @@ Native mutation remains disabled until all of these are demonstrated:
   `fprintd-verify` is not an all-identity control once multiple canonical
   names are listed: the upstream utility selects the first listed name.
 
+The named-delete gate above is the unexposed native `fprintd-delete`
+path. The product CLI `t2-touchid-manage delete` is a different command.
+A 2026-12-01 owner report, not machine-log verified, says that CLI is
+for cleaning a Linux-enrolled SEP identity orphaned by a macOS boot or
+firmware event, not for normal use. See [`README.md`](../README.md),
+[`FINDINGS.md`](FINDINGS.md), and
+[`research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`](research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md).
+Native `fprintd-delete` stays unexposed.
+
 ## Next implementation order
 
 1. Use the read-only slot matcher plus separately acknowledged renames to make

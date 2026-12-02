@@ -1176,6 +1176,8 @@ Minimum non-mutating recovery classification is therefore:
 | UUID/hash present | valid but tuple/hash differs | any | Divergent or rollback candidate; do not load, confirm, overwrite, or invoke Apple's destructive error-269 repair |
 | UUID/hash present | valid and all bindings/read-back agree | absent | Reconciled generation; matching may be enabled, mutation still requires its separate gates |
 
+A later owner-reported shape (2026-12-01, not machine-log verified), a Linux-enrolled identity that remains in SEP but no longer matches, is a SEP-identity orphan and is not this host-component orphan; see `docs/research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`.
+
 This table is deliberately asymmetric: ambiguity never authorizes a write,
 delete, SEP confirmation, or `no Catacomb` declaration. Recovery promotion
 requires a journaled expected generation and exact SEP/host reconciliation,
@@ -2606,6 +2608,8 @@ read-back. A restart must classify, never guess:
 | Top-level file present, APFS record absent | Divergent top-level identity; do not synthesize an unlock record or claim successful teardown |
 | Host identity/APFS records absent, keybag status unknown | Report keybag retention unknown; never label the user cryptographically erased |
 | Requested terminal inventory stable | Seal a final manifest of removed, retained, unknown, and recoverable objects; only then complete the workflow |
+
+A later owner-reported shape (2026-12-01, not machine-log verified), a Linux-enrolled identity that remains in SEP but no longer matches, is a SEP-identity orphan and is not this host-component orphan; see `docs/research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`.
 
 Neither a service exit code nor a filesystem absence closes a decommission
 journal. The final statement must be scoped—for example, “Linux mapping

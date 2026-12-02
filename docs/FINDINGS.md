@@ -1,7 +1,7 @@
 # Findings
 
-Last updated 2026-10-27 (MBA91 verify fail-closed). Branch
-`research/mba91-aks-ep7`.
+Last updated 2026-12-02 (owner-reported SEP-orphan purpose of product
+delete; not a new machine log). Branch `research/mba91-aks-ep7`.
 
 This is the current narrative for humans and agents. The protocol ledger
 is [`enrollment_research/PROTOCOL_LEDGER.md`](../enrollment_research/PROTOCOL_LEDGER.md).
@@ -39,7 +39,7 @@ Catacomb export.
 | --- | --- | --- |
 | MacBookPro16,2 | 23P1072 | Full research: verify, Linux enroll, rename, post-reboot proof, PAM |
 | MacBookPro15,2 | 23P350 | Authentication path only (network, keybag, sudo/lock Touch ID) |
-| MacBookAir9,1 | 23P6068 / 23.16.16068, BridgeXPC 39, observed | Keybag unlock, PAM, Linux enroll of a second finger, both fingers `verify-match` after a Linux reboot. A following macOS boot deletes that second SEP identity. Observed 2026-11-30: after bridgeOS went `23P6068` to `24P6005`, keybag unlock still worked and the Linux fingerprint list was empty; booting macOS, unlocking with Touch ID once, and rebooting restored it (`docs/TESTING.md` "Observed 2026-11-30", `README.md`). This row does not say the machine is currently on the newer bridgeOS. |
+| MacBookAir9,1 | 23P6068 / 23.16.16068, BridgeXPC 39, observed | Keybag unlock, PAM, Linux enroll of a second finger, both fingers `verify-match` after a Linux reboot. A following macOS boot deletes that second SEP identity (Shape A). A 2026-12-01 owner report, not machine-log verified, describes a different shape: the identity remains in SEP and no longer matches (`research/mba91/notes/SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`). Observed 2026-11-30: after bridgeOS went `23P6068` to `24P6005`, keybag unlock still worked and the Linux fingerprint list was empty; booting macOS, unlocking with Touch ID once, and rebooting restored it (`docs/TESTING.md` "Observed 2026-11-30", `README.md`). This row does not say the machine is currently on the newer bridgeOS. |
 
 Touch ID on this Air uses BridgeXPC. The September endpoint 7 silence
 was a cold-boot precondition (the SMC boot record had not been
@@ -83,7 +83,10 @@ now succeed.
 8. The remaining generic ordinals from the same 24G830 walk are taught
    (`0b81657`): 60 and 61 stay running (`operation-state-changed`);
    51, 58, 62, 65, 80, 99, 502 finish like 80. Journals record the
-   event ordinal. That live enroll has not been re-run.
+   event ordinal. That later enroll, the one that would use the
+   generic-state patch after `0b81657`, has not been re-run. Items 6
+   and 7 already record that the 2026-10-03 start enrolled and then
+   matched.
 9. Booting this Mac after the Linux enroll, `biometrickitd` loaded
    the one-finger `/Library/Catacomb` and
    `syncTemplateListForUser:` removed the extra SEP identity because
@@ -98,6 +101,10 @@ now succeed.
     `MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md`. Next:
     `IDENTITY2_NEXT_HANDOFF_2026-10-04.md`.
 
+A 2026-12-01 owner report, not machine-log verified, records a later
+successful Linux enrollment on this Air. It is not a second dated
+hardware note. See `SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`.
+
 Write-ups: `LINUX_ENROLL_IDENTITY_2026-10-03.md`,
 `MACOS_IDENTITY2_UNLOCK_2026-10-04.md`,
 `MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md`,
@@ -105,7 +112,8 @@ Write-ups: `LINUX_ENROLL_IDENTITY_2026-10-03.md`,
 `GENERIC_STATE_LINUX_PATCH_2026-10-04.md`,
 `STATUS80_SELECTOR_2026-10-03.md`,
 `GENERIC_STATE_SELECTORS_2026-10-03.md`,
-`BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md`.
+`BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md`,
+`SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`.
 
 ## What does not work (do not retry as a new question)
 
@@ -128,10 +136,11 @@ keeps the evidence rows.
 | `0x48` for user 501 | cleared that user: `0x42` 2 to 0, user no longer listed, macOS bag still installed (`EMPTY_SEP_HALT_2026-09-25.md`) |
 | Opcode 74 as a match path | closed matrix |
 | `deep` sleep | T2 communication dies until reboot; use `s2idle` |
-| Single-identity deletion | research probe `experiments/mba91/bridge-xpc-delete-d1.py` wire version 1 confirmed on this Air (`88c7070`, `DELETE_D2_VERDICT_2026-09-20.md`: dispatch 0, identities 3 to 2, survivors exact). Wire version 0 refused `0xe00002c2`, state unchanged (`4582f0c`, `DELETE_D1_VERDICT_2026-09-20.md`). Product path `src/t2_identity_delete_bridge.py` sends version 1 since A7; product-path live test pending. Needs hardware. |
+| Single-identity deletion | research probe `experiments/mba91/bridge-xpc-delete-d1.py` wire version 1 confirmed on this Air (`88c7070`, `DELETE_D2_VERDICT_2026-09-20.md`: dispatch 0, identities 3 to 2, survivors exact). Wire version 0 refused `0xe00002c2`, state unchanged (`4582f0c`, `DELETE_D1_VERDICT_2026-09-20.md`). Product path `src/t2_identity_delete_bridge.py` sends version 1 since A7; product-path live test pending. Needs hardware. The intended first product-path use is an orphaned Linux enrollment (Shape B), not normal use. |
 | Enroll without a Catacomb backup | broker refuses |
 | Unlock this Mac with the Linux-enrolled finger | macOS `loadCatacomb` then `syncTemplateListForUser:` deletes the SEP identity that is missing from `/Library/Catacomb`. `bioutil` count 1. Finger 1 still unlocks. |
-| Match identity 2 on Linux after that macOS boot | SEP no longer holds it. Linux Catacomb still lists two. `t2-touchid-enroll list` disagrees. Finger 1 still matches. |
+| Match identity 2 on Linux after that macOS boot (Shape A) | SEP no longer holds it. Linux Catacomb still lists two. `t2-touchid-enroll list` disagrees. Finger 1 still matches. Machine-logged 2026-10-04 (`64214c4`, `271d65b`). |
+| Linux-enrolled identity remains in SEP but no longer matches (Shape B) | Owner-reported 2026-12-01, not machine-log verified. The identity stays registered as a dead slot. Owner wording: the SEP refuses any non-signed keys. Not a correction of Shape A. `SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`. |
 | Copy Linux keybag onto macOS | Linux already uses the macOS `user.kb`. Identity 2 lives in the Catacomb. |
 | Copy Linux Catacomb onto `/Library/Catacomb` | **untested, not proven closed.** The 2026-10-04 boot loaded macOS's *older* one-identity component with status 0 and then removed the extra SEP identity by list reconciliation, so SEP did not enforce a newer generation. The Linux component has never been presented to macOS. |
 | Rebuild or edit a Catacomb blob to match | not possible. The blob is stateful, not a function of the identity set: the same identity re-sealed from 21440 to 28394 B and changed hash. Only SEP produces one. `CATACOMB_BLOB_STATEFUL_2026-10-24.md` |
@@ -178,11 +187,14 @@ not contain `BiometricKit`.
   Runbook: [`CATACOMB_REPLAY_MBA91.md`](CATACOMB_REPLAY_MBA91.md).
 - One enroll with the generic-state patch, to see whether the host
   Catacomb persists without `recover-observed`, and to journal the
-  ordinal after 355. That start mints a new identity. The next macOS
-  boot will delete it unless Path M has passed.
+  ordinal after 355. That start mints a new identity. A following
+  macOS boot has two recorded shapes: Shape A removed the SEP identity
+  (items 9 and 10); Shape B, a 2026-12-01 owner report and not
+  machine-log verified, may leave a dead SEP slot. Path M is still
+  untested. See `SEP_ORPHAN_DELETE_PURPOSE_2026-12-01.md`.
 - Native `fprintd` enrollment/deletion exposure.
 - Multi-user mapped accounts.
-- Product delete path sends version 1 since A7; product-path live test pending. Needs hardware. The research probe already confirmed version 1 (`88c7070`).
+- Product delete path sends version 1 since A7 (`2bba85d`); product-path live test pending. Needs hardware. The research probe already confirmed version 1 (`88c7070`). Purpose is cleaning orphaned SEP identities (a Linux-enrolled finger that remains in SEP but no longer matches), not normal use. The checklist is in `docs/TESTING.md`. Shape B is owner-reported 2026-12-01, not machine-log verified.
 - Endpoint 7 mailbox first transaction: answered by the boot-state publication (`6f74efa`, `NEXT_STEPS.md` 2026-09-26). Capabilities `0x2`, a created and reloaded Linux bag, and later bag loads are what the sources show. Not every historical scoreboard attempt is thereby shown to succeed.
 - `deep` sleep.
 
