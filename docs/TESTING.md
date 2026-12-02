@@ -8,12 +8,14 @@ CI runs this on Python 3.12 and 3.14 for every pull request:
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 T2_TOUCHID_USER=test .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m py_compile src/*.py tests/*.py
+.venv/bin/python -m py_compile src/*.py tests/*.py experiments/mba91/*.py \
+  tools/macos/capture-kit/*.py
 tools/privacy-check.sh
 enrollment_research/scripts/check-public-tree.sh
 shellcheck install.sh uninstall.sh src/*.sh tools/*.sh tools/macos/*.sh \
   packaging/pacman-hook/t2-touchid-rebuild-modules \
-  tests/test_pam_install.sh tests/test_rebuild_modules.sh
+  tests/test_pam_install.sh tests/test_rebuild_modules.sh \
+  experiments/mba91/build-t2-sep-lab.sh
 make -C src t2-aks-tool t2-pam-fingerprint-prompt
 ```
 

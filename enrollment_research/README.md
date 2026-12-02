@@ -440,7 +440,7 @@ finger returned `verify-match`. The other eight are taught:
 60 and 61 stay running (`operation-state-changed`); the finishes join
 status 80 (`operation-finished`). The table is in
 [PROTOCOL_LEDGER.md](PROTOCOL_LEDGER.md), and the disassembly procedure is
-`tools/mba91-aks-macos-capture/BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md`.
+`docs/research/mba91/notes/BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md`.
 Accessory authorization status `501` remains on its separately blocked path.
 This exhaustive boundary removes the need for another live attempt merely to
 classify a harmless phase ordinal.

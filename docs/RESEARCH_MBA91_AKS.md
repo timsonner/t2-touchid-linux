@@ -5,7 +5,7 @@ Status: **EP7 mailbox mute; BridgeXPC Touch ID proven** (updated 2026-10-04)
 
 Linux Touch ID on this Air works over **BridgeXPC**, not EP7. Current
 narrative: [`FINDINGS.md`](FINDINGS.md). Operator standing:
-[`../tools/mba91-aks-macos-capture/NEXT_STEPS.md`](../tools/mba91-aks-macos-capture/NEXT_STEPS.md).
+[`docs/research/mba91/notes/NEXT_STEPS.md`](research/mba91/notes/NEXT_STEPS.md).
 This file is the EP7 mute scoreboard from 2026-09-06. Do not read it as
 "Air has no Touch ID."
 
@@ -120,7 +120,7 @@ until reboot.
 ```bash
 # Install the lab binary somewhere writable (any username):
 LAB="$T2_PRIVATE_DIR/t2-touchid/t2-sep-lab"
-tools/build-t2-sep-lab.sh "$LAB"
+experiments/mba91/build-t2-sep-lab.sh "$LAB"
 sudo "$LAB" status
 sudo "$LAB" aks --op 0x4d --ver 2 --zero-time --timeout-ms 5000
 sudo "$LAB" ep0 --endpoint 12 --opcode 2 --tag 20 --size 16384 --dma in
@@ -152,7 +152,7 @@ due-diligence checklist: [`docs/LAB_PROTOCOL.md`](LAB_PROTOCOL.md).
 Priority (do not re-burn falsified Linux framing unless paired with a new lever):
 
 1. ~~macOS os_log / Mesa / BridgeXPC enroll+unlock capture~~ — **done** (2026-09-06).
-   Opcode annotations in `tools/mba91-aks-macos-capture/MESA_OPCODE_ANNOTATIONS.md`.
+   Opcode annotations in `docs/research/mba91/notes/MESA_OPCODE_ANNOTATIONS.md`.
 2. **Still open:** raw SEP **mailbox** first-txn / OOL bytes (only if still needed after os_log mining),
    or map BridgeXPC bring-up to Linux without replaying the dead EP7 ABI matrix.
 3. Use discovery/`0xfd` **only** if a recovered Intel host→disc packing appears;
@@ -174,8 +174,9 @@ Verified on MBA91 (2026-09-06): early LaunchDaemon + unified-log stream for
 AppleKeyStore / SEP / BiometricKit, plus Device Management profile for
 `PRIVATE_DATA`.
 
-Kit path: [`tools/mba91-aks-macos-capture/`](../tools/mba91-aks-macos-capture/)
-(see README + CHECKLIST there).
+Kit path: [`tools/macos/capture-kit/`](../tools/macos/capture-kit/)
+(procedure: [`README.md`](research/mba91/notes/README.md) and
+[`CHECKLIST.md`](research/mba91/notes/CHECKLIST.md)).
 
 Canonical flow: install daemon → `chmod 755` / `chmod a+r` on
 `/var/log/t2-aks-capture` (so user/agent can verify without sudo) → confirm
@@ -199,8 +200,8 @@ os_log sequence is insufficient.
 
 Status: **verified** on this Air (macOS 15.7.9). ESP FDR checked afterward — absent / N/A.
 
-Kit: [`tools/mba91-aks-macos-capture/`](../tools/mba91-aks-macos-capture/) —
-see [`VERIFIED_SESSION_2026-09-06.md`](../tools/mba91-aks-macos-capture/VERIFIED_SESSION_2026-09-06.md).
+Kit: [`tools/macos/capture-kit/`](../tools/macos/capture-kit/) —
+see [`VERIFIED_SESSION_2026-09-06.md`](research/mba91/notes/VERIFIED_SESSION_2026-09-06.md).
 
 | Step | Result |
 | --- | --- |
@@ -233,12 +234,12 @@ Private capture logs remain under `$T2_PRIVATE_DIR/t2-aks-capture/` (not in git)
 
 Verified USB backup of capture logs, catacomb UUID tree, and keybags, plus
 LaunchDaemon uninstall: see
-[`tools/mba91-aks-macos-capture/BACKUP_AND_TEARDOWN.md`](../tools/mba91-aks-macos-capture/BACKUP_AND_TEARDOWN.md).
+[`docs/research/mba91/notes/BACKUP_AND_TEARDOWN.md`](research/mba91/notes/BACKUP_AND_TEARDOWN.md).
 
 ## Catacomb + Bridge sequence (lane B)
 
 Mined load/save ordering from the verified macOS capture:
-[`tools/mba91-aks-macos-capture/CATACOMB_BRIDGE_SEQUENCE.md`](../tools/mba91-aks-macos-capture/CATACOMB_BRIDGE_SEQUENCE.md).
+[`docs/research/mba91/notes/CATACOMB_BRIDGE_SEQUENCE.md`](research/mba91/notes/CATACOMB_BRIDGE_SEQUENCE.md).
 
 Next A/B without dual-boot: cold reboot **with** enrollment present and compare
 `loadCatacomb` / `restoreAndSyncTemplates` to the empty-store Phase A.
@@ -249,7 +250,7 @@ Boot `<BOOT_UUID>`: `restoreAndSyncTemplates identities 1`, hash len=32, identit
 
 ## EP7 wake from macOS?
 
-See [`tools/mba91-aks-macos-capture/EP7_FROM_MACOS_NOTES.md`](../tools/mba91-aks-macos-capture/EP7_FROM_MACOS_NOTES.md).
+See [`docs/research/mba91/notes/EP7_FROM_MACOS_NOTES.md`](research/mba91/notes/EP7_FROM_MACOS_NOTES.md).
 
 Installed 24G830 AKS is SOURCE_VERSION `1827.120.2.703.1` (UUID `ef0c4f28-…`).
 bent’s analysis already says capabilities is the first protected call; MBA91’s

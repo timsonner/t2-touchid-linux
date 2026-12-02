@@ -6,9 +6,9 @@ Last updated 2026-10-27 (MBA91 verify fail-closed). Branch
 This is the current narrative for humans and agents. The protocol ledger
 is [`enrollment_research/PROTOCOL_LEDGER.md`](../enrollment_research/PROTOCOL_LEDGER.md).
 Dated MBA91 session notes are under
-[`tools/mba91-aks-macos-capture/`](../tools/mba91-aks-macos-capture/).
+[`docs/research/mba91/notes/`](research/mba91/notes/).
 Operator standing is
-[`NEXT_STEPS.md`](../tools/mba91-aks-macos-capture/NEXT_STEPS.md).
+[`NEXT_STEPS.md`](research/mba91/notes/NEXT_STEPS.md).
 
 No identity UUIDs, keybag handles, DMA addresses, or biometric payloads
 belong in this file.
@@ -171,5 +171,5 @@ not contain `BiometricKit`.
 
 Do not commit keybags, Catacomb archives, mutation journals, inventory
 logs, or DMA addresses. Inventory captures under
-`tools/mba91-aks-macos-capture/INVENTORY_RO_*` are gitignored except
+`docs/research/mba91/notes/INVENTORY_RO_*` are gitignored except
 public summaries.

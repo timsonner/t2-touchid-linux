@@ -21,7 +21,7 @@ the EP7 mute result only.
 - EP0 NOP, MSI (2), Apple `_startCPUGated`, AKS OOL register (16 KiB)
 - ACM EP10 SCRD (~1 ms)
 - EP12 SET_OOL ACK (SSE-class; no app traffic sent)
-- Research `/dev/t2-sep-lab` + `tools/t2-sep-lab.c` (in-session probes without rebuild)
+- Research `/dev/t2-sep-lab` + `experiments/mba91/t2-sep-lab.c` (in-session probes without rebuild)
 
 ## What does not
 
@@ -36,7 +36,7 @@ the EP7 mute result only.
 2. Mute is **service-level**, not dead SEP mailbox (ACM proves transport).
 3. Lab header path is ruled out vs bent codec.
 4. macOS **os_log / Mesa / BridgeXPC** cold-boot+enroll+unlock capture: **done** (2026-09-06).
-   Not the same as raw mailbox EP7 OOL bytes — see `tools/mba91-aks-macos-capture/`.
+   Not the same as raw mailbox EP7 OOL bytes — see `docs/research/mba91/notes/`.
 5. Next Linux-side levers: map BridgeXPC/Mesa bring-up, or true mailbox capture if still required —
    **do not** reburn the EP7 ABI matrix alone.
 6. Do **not** invent SBIO app / xART payloads; EP8 already NACKs SET_OOL.
@@ -53,7 +53,7 @@ Keybags, catacomb, host sudoers/LUKS helpers — intentionally off-git.
 
 ## macOS capture kit
 
-`tools/mba91-aks-macos-capture/` — boot/enroll/unlock unified-log LaunchDaemon +
+`tools/macos/capture-kit/` — boot/enroll/unlock unified-log LaunchDaemon +
 private-data profile. Captures Mesa/BridgeXPC + AKS kernel notifications; not
 raw SEP mailbox OOL.
 
@@ -61,9 +61,9 @@ raw SEP mailbox OOL.
 ## macOS capture — verified (2026-09-06)
 
 Cold boot + enroll + lock-screen unlock captured on MBA91 with
-`tools/mba91-aks-macos-capture/`. Private logs under Tim’s
+`tools/macos/capture-kit/`. Private logs under Tim’s
 `$T2_PRIVATE_DIR/t2-aks-capture/` (not in git). ESP FDR backup was attempted next; path was absent and is not required on this T2 Air. Details:
-[`VERIFIED_SESSION_2026-09-06.md`](../tools/mba91-aks-macos-capture/VERIFIED_SESSION_2026-09-06.md).
+[`VERIFIED_SESSION_2026-09-06.md`](research/mba91/notes/VERIFIED_SESSION_2026-09-06.md).
 
 
 ## ESP FDR — MBA91 finding
@@ -71,12 +71,12 @@ Cold boot + enroll + lock-screen unlock captured on MBA91 with
 After wipe + macOS reinstall, ESP had **no** `EFI/APPLE/EMBEDDEDOS/FDRData`.
 Touch ID still worked. Treat T1-style FDR preserve as **non-blocking** for this
 T2 Air; do not expect Linux install to recreate it. See RESEARCH +
-`tools/mba91-aks-macos-capture/VERIFIED_SESSION_2026-09-06.md`.
+`docs/research/mba91/notes/VERIFIED_SESSION_2026-09-06.md`.
 
 ## Lane B progress
 
 Catacomb load/save + Bridge/Mesa ordering documented in
-`tools/mba91-aks-macos-capture/CATACOMB_BRIDGE_SEQUENCE.md`.
+`docs/research/mba91/notes/CATACOMB_BRIDGE_SEQUENCE.md`.
 Recommended next: enrolled cold-boot reload capture (still on macOS).
 
 Enrolled cold-reboot A/B (`<BOOT_UUID>`) confirms non-empty load vs empty Phase A; see `CATACOMB_BRIDGE_SEQUENCE.md` Phase A′.

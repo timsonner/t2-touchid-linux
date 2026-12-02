@@ -7,7 +7,7 @@
 # the driver is exposing an SAE path and the join is worth attempting; exit 1
 # means something above the supplicant has to change first.
 #
-# Runbook: docs/WIFI_WPA3_OMARCHY.md
+# Runbook: docs/research/mba91/hardware/WIFI_WPA3_OMARCHY.md
 #
 #   ./tools/wifi-wpa3-check.sh
 #
@@ -121,12 +121,12 @@ journalctl -b -k --no-pager 2>/dev/null | grep -i brcmf | tail -5 |
 hdr "verdict"
 if ((rc == 0)); then
   printf '  ready: an SAE path is exposed. Attempt the join per\n'
-  printf '  docs/WIFI_WPA3_OMARCHY.md step 5.\n'
+  printf '  docs/research/mba91/hardware/WIFI_WPA3_OMARCHY.md step 5.\n'
 else
   printf '  not ready: see the FAIL lines above.\n'
   if [[ -n ${fd:-} ]] && ((fd & 0xa000)); then
     printf '  If the SAE/FWSUP bits are the only failures, clear the Omarchy\n'
-    printf '  quirk (docs/WIFI_WPA3_OMARCHY.md step 2) and re-run after reboot.\n'
+    printf '  quirk (docs/research/mba91/hardware/WIFI_WPA3_OMARCHY.md step 2) and re-run after reboot.\n'
   fi
 fi
 exit "$rc"

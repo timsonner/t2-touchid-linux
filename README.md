@@ -75,11 +75,11 @@ mutation commands are separate root-only, journaled brokers.
 | [`docs/FINDINGS.md`](docs/FINDINGS.md) | What is proven, what is not |
 | [`docs/TESTING.md`](docs/TESTING.md) | Unit tests, CI, live hardware |
 | [`AGENTS.md`](AGENTS.md) | Entry point for future agents |
-| [`tools/mba91-aks-macos-capture/NEXT_STEPS.md`](tools/mba91-aks-macos-capture/NEXT_STEPS.md) | Operator standing on the Air |
+| [`docs/research/mba91/notes/NEXT_STEPS.md`](docs/research/mba91/notes/NEXT_STEPS.md) | Operator standing on the Air |
 
 ## Related research (MacBookAir9,1)
 
-On branch [`research/mba91-aks-ep7`](https://github.com/timsonner/t2-touchid-linux/tree/research/mba91-aks-ep7), MacBookAir9,1 (bridgeOS 23P6068, BridgeXPC 39) verifies through `fprintd` and PAM, and a finger enrolled from Linux matches after reboot. Linux AppleKeyStore **endpoint 7** on that Air remains mute; Touch ID uses BridgeXPC. Narrative: [`docs/FINDINGS.md`](docs/FINDINGS.md). EP7 mute scoreboard: [`docs/RESEARCH_MBA91_AKS.md`](docs/RESEARCH_MBA91_AKS.md). Session log: [`tools/mba91-aks-macos-capture/`](tools/mba91-aks-macos-capture/). Track A authorization: [`docs/LAB_PROTOCOL.md`](docs/LAB_PROTOCOL.md).
+On branch [`research/mba91-aks-ep7`](https://github.com/timsonner/t2-touchid-linux/tree/research/mba91-aks-ep7), MacBookAir9,1 (bridgeOS 23P6068, BridgeXPC 39) verifies through `fprintd` and PAM, and a finger enrolled from Linux matches after reboot. Linux AppleKeyStore **endpoint 7** on that Air remains mute; Touch ID uses BridgeXPC. Narrative: [`docs/FINDINGS.md`](docs/FINDINGS.md). EP7 mute scoreboard: [`docs/RESEARCH_MBA91_AKS.md`](docs/RESEARCH_MBA91_AKS.md). Session log: [`docs/research/mba91/`](docs/research/mba91/). Track A authorization: [`docs/LAB_PROTOCOL.md`](docs/LAB_PROTOCOL.md).
 
 ## Normal operation after setup
 
@@ -1063,8 +1063,9 @@ to attach.
 - `docs/`: map, findings, testing, lab protocol, and internal status.
 - `enrollment_research/`: sanitized enrollment protocol ledger and
   collection helpers.
-- `tools/mba91-aks-macos-capture/`: MBA91 session log and operator
-  `NEXT_STEPS.md`.
+- `docs/research/mba91/`: MBA91 notes, hardware pages, and the index.
+- `tools/macos/capture-kit/`: macOS capture scripts. Not installed.
+- `experiments/mba91/`: MBA91 research probes and lab tools. Not installed.
 - `tests/`: hardware-free fail-closed lifecycle tests.
 
 Exact keybag extraction and hardware bring-up remain machine-sensitive. Read
@@ -1105,7 +1106,8 @@ hardware checks.
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 T2_TOUCHID_USER=test .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m py_compile src/*.py
+.venv/bin/python -m py_compile src/*.py tests/*.py experiments/mba91/*.py \
+  tools/macos/capture-kit/*.py
 tools/privacy-check.sh
 ```
 

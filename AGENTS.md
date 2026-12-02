@@ -6,13 +6,13 @@ Start here, then follow one path. Current narrative:
 | Need | Read |
 | --- | --- |
 | What is proven | [`docs/FINDINGS.md`](docs/FINDINGS.md) |
-| Operator standing on this Air | [`tools/mba91-aks-macos-capture/NEXT_STEPS.md`](tools/mba91-aks-macos-capture/NEXT_STEPS.md) |
+| Operator standing on this Air | [`docs/research/mba91/notes/NEXT_STEPS.md`](docs/research/mba91/notes/NEXT_STEPS.md) |
 | Tests | [`docs/TESTING.md`](docs/TESTING.md) |
 | Enrollment protocol ledger | [`enrollment_research/PROTOCOL_LEDGER.md`](enrollment_research/PROTOCOL_LEDGER.md) |
 | Lab authorization | [`docs/LAB_PROTOCOL.md`](docs/LAB_PROTOCOL.md) |
 | EP7 mailbox mute (historical) | [`docs/RESEARCH_MBA91_AKS.md`](docs/RESEARCH_MBA91_AKS.md) |
 
-Dated MBA91 notes under `tools/mba91-aks-macos-capture/` are the evidence
+Dated MBA91 notes under `docs/research/mba91/notes/` are the evidence
 log. `docs/FINDINGS.md` is the live story.
 
 ## This Air (MacBookAir9,1)
@@ -26,7 +26,7 @@ untested, not closed: the 10-04 load accepted macOS's older component
 with status 0 and then removed the extra SEP identity by list
 reconciliation, and the Linux component has never been presented to
 macOS. History:
-[`IDENTITY2_NEXT_HANDOFF_2026-10-04.md`](tools/mba91-aks-macos-capture/IDENTITY2_NEXT_HANDOFF_2026-10-04.md).
+[`IDENTITY2_NEXT_HANDOFF_2026-10-04.md`](docs/research/mba91/notes/IDENTITY2_NEXT_HANDOFF_2026-10-04.md).
 Linux AKS endpoint 7 is mute; that scoreboard is independent of
 BridgeXPC Touch ID.
 
