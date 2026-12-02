@@ -29,7 +29,7 @@ space (accessoryInfo selector), not a typo for type 1.
 No public bent note names the remaining 82 bytes. Treat them as opaque until a
 macOS/static decode lands.
 
-## Live Omarchy results (MBA19, empty `0x42`)
+## Live Omarchy results (MBA91, empty `0x42`)
 
 Session: Multiverse → method 0 → client-version 2 → method 1. No reset / load /
 enroll.

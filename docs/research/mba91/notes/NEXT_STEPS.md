@@ -56,35 +56,11 @@ persisted the SEP identity into the local Catacomb.
 ## Measured halts
 
 These shots have answered. Another copy of the same shot is not a new
-question.
-
-- Do not name the post-355 freeze from the 2026-10-03 live log. The
-  eight generic ordinals are taught from the 24G830 selectors, not
-  from that journal.
-- Do not map 60 or 61 onto `operation-finished`, and do not map 61
-  onto status 64.
-- Do not run `bridge-xpc-enroll-native-501.py`. Its creation-reference
-  `0x21` option `0x100` was accepted, and the zero-group start returned
-  status **1** (`STATUS1_DIAG_2026-09-30.md`).
-- Password unlock of `native-501.kb` returned SEP **-5** on 2026-09-20
-  and again on 2026-10-01. That file stays unloaded. The macOS
-  `user.kb` unlock is a different shot and returned 0.
-- No second bag, and no copy of `native-501.kb` to `user.kb`.
-- Do not run `warm-bringup-mba91.sh` on this boot. It loads
-  `native-501.kb`. The live loader is `t2-keybag-load.service`.
-- `0x40`, sensor reset, `no_catacomb`, and `0x48` cleared identities on
-  this Air in earlier approved runs. Leave them unused while these
-  fingers are the specimen.
-- Opcode 74 is a closed matrix (`SESSION74_VERDICT_2026-09-17.md`).
-- This Air's `fprintd` is verify-only. It cannot enroll.
-- Do not retry unlocking this Mac, or Linux, with identity 2. SEP
-  no longer holds it (`MACOS_IDENTITY2_LINUX_CONFIRM_2026-10-04.md`).
-- Do not copy the Linux Catacomb onto `/Library/Catacomb`, except the
-  M2 replay in `docs/CATACOMB_REPLAY_MBA91.md` after M1 passes and the
-  operator approves it.
-- Do not copy `user.kb` or `native-501.kb` onto macOS as a restore.
-- Do not enroll the Linux finger in System Settings as a debug step.
-- Do not run `reconcile-external-deletion` unless the operator asks.
+question. The command list moved to
+[`../STANDING.md`](../STANDING.md). Every item that was in the list
+below is in that page, including the 2026-09-20 and 2026-10-01 native
+bag unlock, the status-1 enroll, the split reset / `no_catacomb` /
+`0x40` / `0x48` results, and the Catacomb replay exception.
 
 ## Next
 
@@ -577,31 +553,6 @@ EP7 AKS stays muted (separate transport dead-end); fingerprint path is BridgeXPC
 
 ## Doc index
 
-| Note | Topic |
-| --- | --- |
-| `MACOS_IDENTITY2_LINUX_HANDOFF_2026-10-04.md` | Confirm Linux still restores identity 2 after the macOS boot delete |
-| `MACOS_IDENTITY2_UNLOCK_2026-10-04.md` | macOS boot deleted the Linux SEP identity; unlock is Finger 1 |
-| `GENERIC_STATE_LINUX_PATCH_2026-10-04.md` | Linux client teaches 60/61 and the six remaining finishes |
-| `LINUX_ENROLL_IDENTITY_2026-10-03.md` | Linux enroll saved a second uid-501 identity; E4 and verify-match done |
-| `STATUS80_LINUX_HANDOFF_2026-10-03.md` | Linux patch for status 80, then one enroll |
-| `BIOMETRICKIT_STATUS_TECHNIQUE_2026-10-03.md` | How the 24G830 status arms were read |
-| `GENERIC_STATE_SELECTORS_2026-10-03.md` | Eight fail-closed ordinals: finish reasons, or `changeState:` |
-| `STATUS80_SELECTOR_2026-10-03.md` | Status 80 calls `operationEndsWithReason:` 2, state 4 |
-| `STATUS80_HANDOFF_2026-10-03.md` | Linux enroll froze on BKOperation status 80 |
-| `EXPORT_RETURN_FINDINGS_2026-10-03.md` | macOS `user.kb` and Catacomb return |
-| `WARM_IDENTITY_AB_2026-09-07.md` | smoke + warm |
-| `WARM_CATACOMB_PROBES_2026-09-07.md` | store API split |
-| `COLD_*_AB_2026-09-07.md` | preserve ladder |
-| `LOAD_CATACOMB_0x40_2026-09-07.md` | no-reset 257 |
-| `RESET_THEN_LOAD40_2026-09-07.md` | reset + still 257 |
-| `MESA_BENT_OPCODE_CROSSWALK.md` | opcodes |
-| `ACCESSORY_0x54_NOTES.md` | accessoryInfo / all-zero reply |
-| `ACCESSORY_MACOS_CONTRAST_2026-09-07.md` | Sequoia cacheAccessories → loadCatacomb |
-| `ACCESSORY_PRIVATE_OPCODES_2026-09-07.md` | private 82→84; 84 all-zero on macOS |
-| `HOST_PARITY_CANARIES_2026-09-07.md` | Omarchy ready/prov5/cal-present |
-| `LOAD40_HOST_PARITY_2026-09-07.md` | preflight OK, 0x40 still 257 |
-| `MSR_CAL_LOAD_MAP_2026-09-07.md` | FDR method 11 + Mesa 0x20 map |
-| `MSR_CAL_SEQUOIA_CONFIRM_2026-09-07.md` | calBLOBSource 0 vs 3; no captured 32 |
-| `LOAD_CAL_0x20_2026-09-07.md` | 0x20 OK; 0x40 still 257 |
-| `LOAD40_ENVELOPE_MAP_2026-09-07.md` | Common load A vs Mesa 0x40 B |
-| `PARKED_2026-09-08.md` | authorization record; forks unblocked |
+Moved to the generated note index: [INDEX.md](INDEX.md). The 27 note
+names this table used to list are in that index (the `COLD_*` row is
+the two cold A/B notes).

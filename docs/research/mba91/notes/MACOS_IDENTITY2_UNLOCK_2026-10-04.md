@@ -1,6 +1,8 @@
-# macOS unlock of the Linux-enrolled finger — MBA91 (2026-10-04)
+# macOS unlock of the Linux-enrolled finger, MBA91 (2026-10-04)
 
-Status: closed — macOS removed identity 2 from SEP
+Status: closed, macOS removed identity 2 from SEP
+
+Banner: the "decoder gate is still closed" line below is the 2026-10-04 reading. Cross-OS persistence was reopened the same day it was closed (`f4c6a57`, 2026-10-24). See `IDENTITY2_NEXT_HANDOFF_2026-10-04.md`.
 
 Branch: `research/mba91-aks-ep7`. Normal macOS 15.7.9 build 24G830.
 One macOS finger already unlocks this Mac. The Linux-enrolled second

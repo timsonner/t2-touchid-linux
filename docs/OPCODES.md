@@ -2,8 +2,9 @@
 
 One table per protocol layer. Dated notes under
 `docs/research/mba91/notes/` are the evidence; this file is the
-index. Where the two disagree, the dated note wins and this file is
-wrong.
+index. Where one dated note and this table disagree, the Conflicts section
+cites both. Where the notes disagree with each other, this table
+records the name it kept and the citation for the other.
 
 Confidence is about **our** evidence, not about the vendor's naming:
 **high** = repeated co-occurrence or a byte-exact decode, **medium** =
@@ -44,18 +45,21 @@ From `src/t2_enrollment_protocol.py`.
 ## Layer 2 — Biometric command space
 
 `in`/`out` are the `performCommand` payload and reply capacity, not
-wire sizes. **Destructive** means it has cleared identities or Catacomb
-state on this Air; do not run it as a probe.
+wire sizes. **Destructive** means it has emptied an identity count or
+Catacomb state on this Air; do not run it as a probe.
 
 | dec | hex | Name | ver | in | out | Conf | Destructive |
 | ---: | ---: | --- | --- | --- | --- | --- | --- |
 | 3 | `0x03` | enroll start | 1–2 | ACM/policy, 48 or 68 B | status | high | yes |
-| 8 | `0x08` | GetIdentityRecords | — | empty | 40 B/record | high | no |
+| 4 | `0x04` | unannotated histogram sample (not the layer-3 state word) | n/a | n/a | n/a | low | no |
+| 8 | `0x08` | GetIdentityRecords | 1 | empty | 40 B/record | high | no |
 | 12 | `0x0c` | cancel / stop | 1 | empty | 0 | high | no |
 | 14 | `0x0e` | enrollContinue | — | empty | 0 | high | no |
 | 15 | `0x0f` | maximum capacity | 1 | empty | 4 (`5` here) | high | no |
 | 17 | `0x11` | getNodeTopology | — | ~20 B | 3060 B | high | no |
+| 26 | `0x1a` | unannotated histogram sample | n/a | n/a | n/a | low | no |
 | 33 | `0x21` | creation reference | 1 | option `0x100` | status | medium | yes |
+| 38 | `0x26` | unannotated histogram sample | n/a | n/a | n/a | low | no |
 | 39 | `0x27` | SKS lock state | 0–2 | uid u32 | 4 | high | no |
 | 40 | `0x28` | biometrickitd info | 1 | empty | 23 | high | no |
 | 44 | `0x2c` | accessory/bridge probe | — | — | — | low | no |
@@ -77,6 +81,32 @@ state on this Air; do not run it as a probe.
 | 81 | `0x51` | global identity list | — | empty | N × 40 B | medium | no |
 | 82 | `0x52` | GetBioDeviceList A | 1 | empty | ≤ 264 (6 × 44) | high | no |
 | 84 | `0x54` | GetBioDeviceList B / I/O | — | ~20 B | ~83 B | high | no |
+
+Decimal 4, 26, and 38 are the single unannotated samples in
+[`MESA_OPCODE_ANNOTATIONS.md`](research/mba91/notes/MESA_OPCODE_ANNOTATIONS.md)
+and the session histogram in
+[`MESA_BRIDGE_OPCODE_NOTES.md`](research/mba91/notes/MESA_BRIDGE_OPCODE_NOTES.md).
+Decimal 65 in that same unannotated group is `0x41`, already in this
+table; the annotations follow-up says that call matches free capacity.
+
+Evidence for the other biometric rows:
+
+- Labels and counts: [`MESA_OPCODE_ANNOTATIONS.md`](research/mba91/notes/MESA_OPCODE_ANNOTATIONS.md)
+- Bent crosswalk: [`MESA_BENT_OPCODE_CROSSWALK.md`](research/mba91/notes/MESA_BENT_OPCODE_CROSSWALK.md)
+- `0x08` record layout and the SKS name for `0x27`: [`BRIDGE_GETIDENTITY_DECODE.md`](research/mba91/notes/BRIDGE_GETIDENTITY_DECODE.md)
+- Histogram: [`MESA_BRIDGE_OPCODE_NOTES.md`](research/mba91/notes/MESA_BRIDGE_OPCODE_NOTES.md)
+
+### Conflicts
+
+- `0x27` (decimal 39): [`MESA_OPCODE_ANNOTATIONS.md`](research/mba91/notes/MESA_OPCODE_ANNOTATIONS.md) says match or bridge-status (medium) and says not to equate it with another path's SKS lock. [`MESA_BENT_OPCODE_CROSSWALK.md`](research/mba91/notes/MESA_BENT_OPCODE_CROSSWALK.md) and [`BRIDGE_GETIDENTITY_DECODE.md`](research/mba91/notes/BRIDGE_GETIDENTITY_DECODE.md) say GetSKSLockState. This table keeps the SKS name. The trap above still stands.
+- `0x08`: the annotations table first said serviceStatus (medium). A later section of that note, the crosswalk, and the decode note promote GetIdentityRecords. This table uses GetIdentityRecords. The decode note records version 1, which this row now shows. The previous cell was blank.
+- `0x2e` (46): annotations say near bridgeServiceCheck (low to medium). The crosswalk prefers bent `COMMAND_GET_PROTECTED_CONFIG`. This table uses protected config.
+- `0x38` (56): annotations say a catacomb confirm or save family (medium). The crosswalk says Catacomb UUID. This table uses Catacomb UUID.
+- `0x3c` (60): annotations say a saveCatacomb or catacomb-state family. The crosswalk says get-catacomb-state. This table uses Catacomb state list.
+- `0x3a` (58): annotations say possible catacomb-adjacent (low). The crosswalk says partial and leave unmapped. This table says Catacomb hash (high presence, low meaning), which is a stronger name than either note.
+- `0x3d` and `0x3e`: annotations group them as a load or save family (medium). The crosswalk names PrepareSaveCatacomb and CompleteSaveCatacomb. This table uses those names.
+- `0x50` (80): annotations say near protocol or version bring-up (low). The crosswalk says catacomb group state. This table uses Catacomb group state.
+- `0x0f` (15): annotations say near enroll (low, one sample). This table says maximum capacity (high). The four opcode notes do not contain that capacity measurement. The row was already here.
 
 The 24-byte Catacomb context is `<II16s>`: uid, group, zero UUID.
 `0x3d` returns the exact blob length that `0x3e` must return, and

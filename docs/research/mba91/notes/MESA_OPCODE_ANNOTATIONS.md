@@ -1,5 +1,7 @@
 # Mesa `performCommand` opcode annotations (MBA91)
 
+Status: live (evidence); the table is docs/OPCODES.md
+
 > Canonical merged table: [`docs/OPCODES.md`](../../../OPCODES.md).
 > This note is the dated evidence behind it.
 

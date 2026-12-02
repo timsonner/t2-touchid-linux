@@ -10,10 +10,11 @@ adding or renaming a note:
 
 Status is read from an optional line near the top of a note:
 
-    Status: live | superseded | closed — <one-line reason>
+    Status: live | superseded | closed, <one-line reason>
 
-A note without one shows "—". The convention is new; retrofitting all
-118 notes is not required.
+A note without one shows a dash in the index. The convention is new;
+retrofitting every existing note is not required. The index count is
+generated from the notes directory. It is not a fixed number.
 """
 
 from __future__ import annotations
@@ -56,8 +57,9 @@ def read_note(path: Path) -> tuple[str, str]:
 
 def cell(text: str, limit: int = 110) -> str:
     text = " ".join(text.split()).replace("|", "\\|")
+    text = text.replace("\u2014", "-").replace("\u2013", "-")
     if len(text) > limit:
-        text = text[: limit - 1].rstrip() + "…"
+        text = text[: limit - 1].rstrip() + "..."
     return text
 
 
@@ -109,10 +111,10 @@ def build() -> str:
     for row in dated + undated:
         lines.append(
             "| {date} | [{name}]({name}) | {title} | {status} |".format(
-                date=row["date"] or "—",
+                date=row["date"] or "-",
                 name=row["name"],
                 title=cell(row["title"]),
-                status=cell(row["status"]) or "—",
+                status=cell(row["status"]) or "-",
             )
         )
     lines.append("")

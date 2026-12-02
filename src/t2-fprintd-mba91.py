@@ -2,10 +2,12 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """MBA91 verify-only fprintd-compatible D-Bus facade for Apple T2 Touch ID.
 
-MacBookAir9,1 has no Linux-local Catacomb and no canonical per-finger
-labels: the SEP holds macOS-enrolled identities verified live through
-the token-free opcode-4 match (proven F1/F2/N1/N2/R1/K1/K2 on the
-research branch). This daemon therefore exposes exactly one
+The verify-only daemon does not use a Linux-local Catacomb store and
+exposes one compatibility alias. A store exists for t2-touchid-enroll
+since 2026-10-03 (EXPORT_RETURN_FINDINGS_2026-10-03.md,
+MBA91_DAEMON_BRINGUP_2026-09-20.md). Identities are verified live
+through the token-free opcode-4 match (proven F1/F2/N1/N2/R1/K1/K2 on
+the research branch). This daemon therefore exposes exactly one
 compatibility alias meaning "any enrolled identity owned by the
 configured Apple user". It performs verification only:
 

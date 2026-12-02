@@ -50,19 +50,7 @@ Cold boot → enroll → lock-screen unlock **confirmed** with growing
 
 ## Research notes (this branch)
 
-| Doc | What |
-| --- | --- |
-| [BRIDGEXPC_CAPTURE.md](BRIDGEXPC_CAPTURE.md) | Private `en3` pcap one-shot (HELO / method-0) |
-| [NEXT_STEPS.md](NEXT_STEPS.md) | Ordered next work after current tip |
-| [BRIDGEXPC_PATH.md](BRIDGEXPC_PATH.md) | BridgeXPC avenue map (vs mute EP7); MBA91 en3 inventory |
-| [EP7_FROM_MACOS_NOTES.md](EP7_FROM_MACOS_NOTES.md) | Why biometric logs won't wake Linux EP7; Sequoia AKS extract |
-| [LEVERS_2026-09-07.md](LEVERS_2026-09-07.md) | Remaining-lever run: AKS disasm, SKU, BridgeXPC map, raw-txn bounds |
-| [CATACOMB_ONDISK.md](CATACOMB_ONDISK.md) | On-disk `.cat` = NSKeyedArchiver → `LTFC` v10 (public-safe) |
-| [CATACOMB_BRIDGE_SEQUENCE.md](CATACOMB_BRIDGE_SEQUENCE.md) | loadCatacomb / save / ConfirmSave Bridge timeline |
-| [BRIDGE_GETIDENTITY_DECODE.md](BRIDGE_GETIDENTITY_DECODE.md) | Mesa opcode 8 GetIdentityRecords layout |
-| [MESA_BENT_OPCODE_CROSSWALK.md](MESA_BENT_OPCODE_CROSSWALK.md) | MBA91 Mesa opcodes ↔ bent biometric-command codecs |
-| [MESA_OPCODE_ANNOTATIONS.md](MESA_OPCODE_ANNOTATIONS.md) | Opcode confidence table from MBA91 capture |
-| [BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md) | USB backup + capture-kit uninstall |
+Moved to the generated index [INDEX.md](INDEX.md) and the section index [../README.md](../README.md). `NEXT_STEPS.md` stays the dated operator log and is linked from that section index. It is not a row in `INDEX.md`.
 
 
 
@@ -217,31 +205,15 @@ Then (when ready for Linux research): export keybags / catacomb per
 
 ### 6. USB backup then tear down
 
-See **[BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md)** for the verified USB layout (capture + catacomb + keybags) and uninstall steps.
-
-Short version: copy `$T2_PRIVATE_DIR/t2-aks-capture/`, `/Library/Catacomb/<UUID>/`, and `t2-keybags.tar.gz` to USB; then eject; `sudo ./uninstall.sh`; remove Device Management profile; delete `/tmp` keybag archives. ESP FDR is N/A on this wiped Air.
+Moved to **[BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md)** (capture
+logs, Catacomb tree, keybags, optional private mirror, verify, eject,
+uninstall). ESP FDR is N/A on this wiped Air.
 
 ### 7. Tear down (after copies are safe)
 
-```bash
-# stop daemon; keep logs on disk
-sudo ./uninstall.sh
-
-# or stop daemon and delete local logs
-sudo ./uninstall.sh --wipe-logs
-```
-
-Remove private logging:
-
-- **System Settings → General → Device Management** → remove the
-  **Enable Unified Log Private Data (T2 research)** profile
-
-Optional cleanup if the System plist fallback was used:
-
-```bash
-sudo rm -f /Library/Preferences/Logging/com.apple.system.logging.plist
-sudo log config --status   # PRIVATE_DATA should be gone
-```
+Moved to [BACKUP_AND_TEARDOWN.md](BACKUP_AND_TEARDOWN.md), including
+`uninstall.sh`, the optional `--wipe-logs`, Device Management profile
+removal, and the optional System plist fallback cleanup.
 
 ---
 
@@ -270,9 +242,7 @@ ls -lt /var/log/t2-aks-capture/
 # copy newest *.boot.txt *.logstream.log *.snapshot.log to USB
 # ESP FDR: skip on this Air unless path exists
 
-# teardown
-sudo ./uninstall.sh
-# remove the Device Management profile
+# teardown: see BACKUP_AND_TEARDOWN.md
 ```
 
 ---

@@ -1,4 +1,6 @@
-# MATCH canary plan — password-bound path vs surviving macOS finger (2026-09-30)
+# MATCH canary plan: password-bound path vs surviving macOS finger (2026-09-30)
+
+Status: superseded 2026-10-03 by the macOS-export user.kb track (EXPORT_RETURN_FINDINGS_2026-10-03.md)
 
 Branch: `research/mba91-aks-ep7`. Track A already approves this research
 (`docs/LAB_PROTOCOL.md`). The canary below was approved and run on

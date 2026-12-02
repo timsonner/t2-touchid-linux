@@ -7,7 +7,8 @@ This is the current narrative for humans and agents. The protocol ledger
 is [`enrollment_research/PROTOCOL_LEDGER.md`](../enrollment_research/PROTOCOL_LEDGER.md).
 Dated MBA91 session notes are under
 [`docs/research/mba91/notes/`](research/mba91/notes/).
-Operator standing is
+Where things stand is
+[`STANDING.md`](research/mba91/STANDING.md). The dated operator log is
 [`NEXT_STEPS.md`](research/mba91/notes/NEXT_STEPS.md).
 
 No identity UUIDs, keybag handles, DMA addresses, or biometric payloads
@@ -38,11 +39,17 @@ Catacomb export.
 | --- | --- | --- |
 | MacBookPro16,2 | 23P1072 | Full research: verify, Linux enroll, rename, post-reboot proof, PAM |
 | MacBookPro15,2 | 23P350 | Authentication path only (network, keybag, sudo/lock Touch ID) |
-| MacBookAir9,1 | 23P6068 / 23.16.16068, BridgeXPC 39 | Keybag unlock, PAM, Linux enroll of a second finger, both fingers `verify-match` after a Linux reboot. A following macOS boot deletes that second SEP identity |
+| MacBookAir9,1 | 23P6068 / 23.16.16068, BridgeXPC 39, observed | Keybag unlock, PAM, Linux enroll of a second finger, both fingers `verify-match` after a Linux reboot. A following macOS boot deletes that second SEP identity. Observed 2026-11-30: after bridgeOS went `23P6068` to `24P6005`, keybag unlock still worked and the Linux fingerprint list was empty; booting macOS, unlocking with Touch ID once, and rebooting restored it (`docs/TESTING.md` "Observed 2026-11-30", `README.md`). This row does not say the machine is currently on the newer bridgeOS. |
 
-Linux AppleKeyStore **endpoint 7** on the Air is mute. Touch ID on that
-Air uses BridgeXPC, not EP7. The EP7 scoreboard is
-[`RESEARCH_MBA91_AKS.md`](RESEARCH_MBA91_AKS.md).
+Touch ID on this Air uses BridgeXPC. The September endpoint 7 silence
+was a cold-boot precondition (the SMC boot record had not been
+published), not a service-level silence. With the patched `applesmc`
+publishing the boot state first, endpoint 7 answers (`6f74efa`,
+`NEXT_STEPS.md` standing block 2026-09-26). The historical scoreboard
+is [`RESEARCH_MBA91_AKS.md`](RESEARCH_MBA91_AKS.md). The sources show
+capabilities `0x2`, a created and reloaded Linux bag, and later bag
+loads. They do not show that every historical scoreboard attempt would
+now succeed.
 
 ## MBA91 path that worked (2026-10-03 / 2026-10-04)
 
@@ -51,7 +58,12 @@ Air uses BridgeXPC, not EP7. The EP7 scoreboard is
    `t2-keybag-load.service`. Unlock both handles. `fprintd-verify`
    matched the macOS finger. PAM fingerprint sudo worked.
 2. Linux-owned `native-501.kb` stays unloaded. Password unlock of that
-   file returned SEP **-5**. Do not copy it onto `user.kb`.
+   file returned SEP **-5**. Do not copy it onto `user.kb`. Both bags
+   exist because they are two dated tracks: the Linux-native bag
+   (2026-09-20 to 2026-09-30) and the macOS export installed 2026-10-01
+   to 2026-10-03, which is the track that produced verify-match, PAM,
+   and Linux enroll (`EXPORT_RETURN_FINDINGS_2026-10-03.md`). September
+   notes that say not to use `user.kb` are superseded.
 3. `bridge-xpc-enroll-native-501.py` (creation-reference `0x21` option
    `0x100`) returned status **1** on an empty inventory. That script
    stays parked (`STATUS1_DIAG_2026-09-30.md`).
@@ -97,19 +109,26 @@ Write-ups: `LINUX_ENROLL_IDENTITY_2026-10-03.md`,
 
 ## What does not work (do not retry as a new question)
 
+The canonical do-not-run list is
+[`research/mba91/STANDING.md`](research/mba91/STANDING.md). This table
+keeps the evidence rows.
+
 | Halt | Evidence |
 | --- | --- |
 | Enroll with no Catacomb | `t2-touchid-enroll` requires exactly one hashed backup and a local store. Status 22 / empty inventory was closed by a macOS first finger, not a Linux bootstrap. |
 | macintog/t2touch empty-SEP installer on this Air | Refuses while a fingerprint authority exists. Proven on MacBookPro16,1, not this Air. |
 | `native-501.kb` unlock | SEP **-5** |
 | Creation-reference enroll | status **1** |
-| AKS EP7 on this Air | mute; Touch ID is BridgeXPC |
+| AKS endpoint 7 on this Air | September silence was a cold-boot precondition. After the boot-state publication, endpoint 7 answers (`6f74efa`). Touch ID match is BridgeXPC. Not a claim that every historical scoreboard attempt would now succeed. |
 | `fprintd-enroll` / `fprintd-delete` | not exposed |
-| `warm-bringup-mba91.sh` while `user.kb` is loaded | that script loads `native-501.kb` |
-| `0x40`, sensor reset, `no_catacomb`, `0x48` | cleared identities on this Air in earlier runs |
+| `warm-bringup-mba91.sh` while `user.kb` is loaded | that script targets the superseded native-bag track and loads `native-501.kb` |
+| Sensor reset | did not clear `0x42` (count stayed 1) on 2026-09-07 and again on 2026-09-13 (`RESET_THEN_LOAD40_2026-09-07.md`, `NEXT_STEPS.md`) |
+| `no_catacomb(0xffffffff)` | cleared `0x42` (1 to 0) on 2026-09-07 and on 2026-09-13. The 2026-09-07 note also says the failed `0x40` that followed may have contributed (`RESET_THEN_LOAD40_2026-09-07.md`, `NEXT_STEPS.md`) |
+| `0x40` alone | status 257, snapshots unchanged, state preserved (`LOAD_CATACOMB_0x40_2026-09-07.md`; 2026-09-13 no-reset re-run 257/257 in `NEXT_STEPS.md`) |
+| `0x48` for user 501 | cleared that user: `0x42` 2 to 0, user no longer listed, macOS bag still installed (`EMPTY_SEP_HALT_2026-09-25.md`) |
 | Opcode 74 as a match path | closed matrix |
 | `deep` sleep | T2 communication dies until reboot; use `s2idle` |
-| Single-identity deletion | not hardware-tested |
+| Single-identity deletion | research probe `experiments/mba91/bridge-xpc-delete-d1.py` wire version 1 confirmed on this Air (`88c7070`, `DELETE_D2_VERDICT_2026-09-20.md`: dispatch 0, identities 3 to 2, survivors exact). Wire version 0 refused `0xe00002c2`, state unchanged (`4582f0c`, `DELETE_D1_VERDICT_2026-09-20.md`). Product path `src/t2_identity_delete_bridge.py` still sends version 0 and has not been run live. |
 | Enroll without a Catacomb backup | broker refuses |
 | Unlock this Mac with the Linux-enrolled finger | macOS `loadCatacomb` then `syncTemplateListForUser:` deletes the SEP identity that is missing from `/Library/Catacomb`. `bioutil` count 1. Finger 1 still unlocks. |
 | Match identity 2 on Linux after that macOS boot | SEP no longer holds it. Linux Catacomb still lists two. `t2-touchid-enroll list` disagrees. Finger 1 still matches. |
@@ -163,8 +182,8 @@ not contain `BiometricKit`.
   boot will delete it unless Path M has passed.
 - Native `fprintd` enrollment/deletion exposure.
 - Multi-user mapped accounts.
-- Hardware deletion test.
-- EP7 mailbox on Air (independent of BridgeXPC Touch ID).
+- Product delete path on wire version 1 (code change, needs hardware). The research probe already confirmed version 1 (`88c7070`). `src/t2_identity_delete_bridge.py` still sends version 0.
+- Endpoint 7 mailbox first transaction: answered by the boot-state publication (`6f74efa`, `NEXT_STEPS.md` 2026-09-26). Capabilities `0x2`, a created and reloaded Linux bag, and later bag loads are what the sources show. Not every historical scoreboard attempt is thereby shown to succeed.
 - `deep` sleep.
 
 ## Privacy

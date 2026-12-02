@@ -66,10 +66,12 @@ store. Do not start a second enroll on an unfinished journal.
 
 **Do not run as a test**
 
-- `bridge-xpc-enroll-native-501.py`
-- `0x40`, sensor reset, `no_catacomb`, `0x48`
-- Copying `native-501.kb` onto `user.kb`
-- `t2-inventory-ro-501.sh` into the git tree (it writes DMA into logs)
+- `t2-inventory-ro-501.sh` into the git tree (it writes DMA into logs).
+
+Other shots, including the bag copies and the SEP commands, are in
+[`research/mba91/STANDING.md`](research/mba91/STANDING.md). Do not run
+`warm-bringup-mba91.sh` while `user.kb` is the loaded bag. That script
+loads `native-501.kb`.
 
 ## Privacy checks
 

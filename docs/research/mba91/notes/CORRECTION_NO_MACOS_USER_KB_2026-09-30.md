@@ -1,4 +1,6 @@
-# CORRECTION — no macOS user.kb turn (2026-09-30 ~22:51 MDT)
+# CORRECTION: no macOS user.kb turn (2026-09-30 ~22:51 MDT)
+
+Status: superseded 2026-10-03 by the macOS-export user.kb track (EXPORT_RETURN_FINDINGS_2026-10-03.md)
 
 Operator correction (Tim). No enroll / create / `0x21` / second bag from
 this file.
